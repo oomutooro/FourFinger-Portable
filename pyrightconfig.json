@@ -1,0 +1,6 @@
+{
+  "include": ["manage.py", "trial", "tests"],
+  "pythonVersion": "3.14",
+  "pythonPlatform": "Windows",
+  "extraPaths": ["trial", "runtime/Lib/site-packages"]
+}

@@ -1,0 +1,23 @@
+# Per-user secrets and local machine state
+*.key
+*.pem
+!runtime/Lib/site-packages/certifi/cacert.pem
+*.pfx
+*.p12
+.env
+.env.*
+*.log
+*.log.*
+*.tmp
+*.bak
+__pycache__/
+*.py[co]
+.ruff_cache/
+.pytest_cache/
+trial/lock
+trial/STOP
+trial/*-DESKTOP-*
+trial/*-LAPTOP-*
+trial/*conflicted copy*
+trial/calendar.xml
+trial/bot_copy.sol

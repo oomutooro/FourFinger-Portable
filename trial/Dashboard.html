@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four Finger · Markets</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="insights.css">
+  <link rel="stylesheet" href="intelligence.css">
+  <link rel="stylesheet" href="boardui.css">
+  <script defer src="technicals.js"></script>
+  <script defer src="analysis.js"></script>
+  <script defer src="flow.js"></script>
+  <script defer src="backtest_data.js"></script>
+  <script defer src="strategy_stats.js"></script>
+  <script defer src="experiment_data.js"></script>
+  <script defer src="forward.js"></script>
+  <script defer src="experiments.js"></script>
+  <script defer src="intelligence.js"></script>
+  <script defer src="market_dashboard.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true" fill="currentColor">
+          <rect x="0" y="12" width="5" height="15" rx="2.5"/>
+          <rect x="7.5" y="5" width="5" height="20" rx="2.5"/>
+          <rect x="15" y="1" width="5" height="22" rx="2.5"/>
+          <rect x="22.5" y="8" width="5" height="13" rx="2.5"/>
+        </svg>
+        Four Finger <span class="paper">Paper only</span>
+      </div>
+      <nav aria-label="Dashboard views">
+        <button data-view="world" aria-pressed="true">Markets</button>
+        <button data-view="analysis" aria-pressed="false">Analysis</button>
+        <button data-view="flow" aria-pressed="false">Bot flow</button>
+        <button data-view="intelligence" aria-pressed="false">Intelligence</button>
+        <button data-view="monitor" aria-pressed="false">Crypto bots</button>
+        <button data-view="performance" aria-pressed="false">Crypto results</button>
+      </nav>
+      <div class="connection">
+        <span id="health" role="status">Loading snapshot…</span>
+        <span id="age"></span>
+        <button id="refresh" aria-label="Refresh dashboard" title="Read latest snapshot">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M21 10a9 9 0 1 0 0 5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>This local dashboard needs JavaScript enabled.</noscript>
+    <div id="warning" role="alert" hidden></div>
+    <section id="intelligence" hidden>
+      <div class="row title-row">
+        <div><h1>Strategy intelligence</h1><span class="detail" id="lab-coverage"></span></div>
+        <div class="inline tools">
+          <button id="lab-gold">Gold · XAUUSD</button>
+          <button id="lab-m1">Review M1</button>
+          <button id="lab-reset">Reset filters</button>
+        </div>
+      </div>
+      <div class="lab-filters">
+        <label>Market<select id="lab-group"></select></label>
+        <label>Instrument<select id="lab-symbol"></select></label>
+        <label>Timeframe<select id="lab-frame"></select></label>
+        <label>Entry condition<select id="lab-condition"></select></label>
+        <label>Strategy<select id="lab-agent"></select></label>
+      </div>
+      <div id="lab-summary" aria-live="polite"></div>
+      <article class="section" id="lab-experiments">
+        <div class="row">
+          <h2>Strategy experiments</h2>
+          <div class="inline tools">
+            <button id="exp-live" aria-pressed="false">Parallel tests</button>
+            <button id="exp-rules" aria-pressed="true">Rule tests</button>
+            <button id="exp-watch" aria-pressed="false">EMA watch</button>
+          </div>
+        </div>
+        <div id="exp-output"></div>
+        <div id="exp-detail"></div>
+      </article>
+      <div id="lab-costs" class="row" hidden></div>
+      <article id="cost-comparison" class="section" hidden></article>
+      <article class="section lab-results">
+        <div class="row"><h2>Strategy comparison</h2>
+          <small>Average net return per closed trade · Select a strategy to focus</small></div>
+        <div id="lab-ranking"></div>
+      </article>
+      <div class="lab-panels">
+        <article class="section">
+          <div class="row">
+            <h2>Return by setup</h2>
+            <div class="inline">
+              <select aria-label="Return source" id="lab-source">
+                <option value="history">Cost filter</option><option value="baseline">Original test</option>
+                <option value="paper">All paper</option><option value="forward">Filtered paper</option>
+              </select>
+              <select aria-label="Group returns by" id="lab-axis">
+                <option value="frame">Timeframe</option><option value="condition">Condition</option>
+                <option value="group">Market</option><option value="symbol">Instrument</option>
+              </select>
+            </div>
+          </div>
+          <div id="lab-matrix"></div>
+          <p class="detail">Select a cell to filter. Each cell shows the average after costs and trade count. A dash means no closed trades.</p>
+        </article>
+        <article class="section" id="lab-evidence"></article>
+      </div>
+      <article class="section">
+        <div class="row"><h2>Trade details</h2>
+          <select aria-label="Trade list source" id="lab-log">
+            <option value="paper">All paper trades</option><option value="forward">Filtered paper trades</option>
+            <option value="history">Cost filter tests</option><option value="baseline">Original tests</option>
+          </select>
+        </div>
+        <div id="lab-records"></div>
+        <div class="row tools" id="lab-pages">
+          <button id="lab-prev">Previous</button><small id="lab-page"></small><button id="lab-next">Next</button>
+        </div>
+      </article>
+      <article class="section lab-info"><details>
+        <summary>How to read the evidence</summary>
+        <p><b>Cost filter</b> estimates the price move needed to break even after both fills. It requires twice that move to fit in one ATR for Markets or two ATR for crypto, less any rise since the signal. ATR measures the last 14 bars of price movement. It does not predict direction. One basis point (bp) equals 0.01%.</p>
+        <p><b>Original test</b> replays long signals on the same historical candles. The main accounts test long and short entries. M1 is enabled in main crypto and supplies context for M5. The nine parallel studies enter on M5 through H1.</p>
+        <p><b>Entry conditions</b> use the last 20 completed price changes. Divide the net move by the sum of absolute moves. At least +0.30 is rising, at most −0.30 is falling, and the rest are range-bound. Earlier paper labels use saved pre-entry candles when available.</p>
+        <p><b>Historical tests</b> run each strategy independently before its paper book began. Signals use closed bars and enter at the next open. Gaps can fill beyond a stop. If a candle reaches the stop and target, the stop wins. The tests omit news, competing positions and account limits. Crypto includes the BTC filter and uses the full preceding history for its averages. The historical window varies by feed and timeframe.</p>
+        <p><b>Costs</b> include 0.10% fees and 0.05% slippage per side on crypto. Other historical tests assume a 0.02% full spread plus 0.01% slippage per side. Paper results use recorded fills and the active risk rules. Historical intrabar highs and lows can trigger exits that sampled paper quotes miss.</p>
+        <p><b>Comparisons</b> give each closed trade equal weight. Profit factor divides positive returns by the absolute sum of negative returns. Open trades and unfinished historical tests are excluded. Overlapping trades and small samples can mislead. These results cannot guarantee a profit.</p>
+        <p><b>Evidence review</b> compares cost-screened long entries with long-only historical tests. Once an exact setup meets all three minimums, both average returns must be positive for a crypto long entry. Other checks still apply. Shorts have no equivalent historical sample yet.</p>
+        <div id="lab-periods"></div>
+      </details></article>
+    </section>
+    <section id="analysis" hidden>
+      <div class="row title-row">
+        <div class="inline"><select id="study-symbol" aria-label="Instrument to analyze"></select>
+          <span id="study-last"></span></div>
+        <div class="inline"><span id="study-update" class="detail" role="status"></span>
+          <button class="action" id="reanalyze">Re-analyze</button></div>
+      </div>
+      <div class="study-grid">
+        <div class="workspace">
+          <article class="study-market">
+            <div class="row toolbar">
+              <div class="inline tabs" id="timeframes" aria-label="Analysis interval"></div>
+              <div class="inline tools">
+                <button id="zoom-in" aria-label="Zoom in">+</button>
+                <button id="zoom-out" aria-label="Zoom out">−</button>
+                <button id="expand" aria-pressed="false">Expand</button>
+              </div>
+            </div>
+            <div class="row" id="study-caption"></div>
+            <div class="inline overlays">
+              <button id="show-fast" aria-pressed="false">SMA 20</button>
+              <button id="show-slow" aria-pressed="false">SMA 50</button>
+              <button id="show-levels" aria-pressed="true">Support &amp; resistance</button>
+            </div>
+            <button class="ema-pair" id="study-chart-ema" aria-pressed="true" hidden></button>
+            <div id="study-chart"></div>
+            <button id="study-chart-zones" class="zone-key" aria-pressed="true" hidden></button>
+            <button id="study-chart-parallel" class="parallel-link" hidden></button>
+            <div id="levels"></div>
+          </article>
+          <div id="headlines"></div>
+        </div>
+        <article class="setup">
+          <div class="row"><h2>Market setup</h2><span id="study-label" class="pill"></span></div>
+          <div id="outlook"></div>
+          <div id="drivers"></div>
+          <div id="measures"></div>
+          <details><summary>Bullish and bearish factors</summary><div id="evidence"></div></details>
+        </article>
+      </div>
+    </section>
+    <section id="flow" hidden>
+      <div class="row title-row"><div><h1>Bot flow</h1><span class="detail">Markets portfolio · Recorded paper scans</span></div>
+        <div class="inline tools">
+          <button id="prior-scan" aria-label="Previous scan">←</button>
+          <button id="play-scans">Replay</button>
+          <button id="next-scan" aria-label="Next scan">→</button>
+          <button id="current-scan" aria-pressed="true">Latest</button>
+        </div>
+      </div>
+      <div class="layout">
+        <article class="network">
+          <div class="row"><h2 id="flow-time">Waiting for scan history</h2><small id="flow-count"></small></div>
+          <div id="network-map" aria-label="Select a stage to inspect it"></div>
+          <div id="scan-bars"></div>
+          <input id="scan-index" aria-label="Recorded scan" type="range" min="0" max="0" value="0">
+          <div id="flow-range" class="row detail"></div>
+        </article>
+        <article class="stage"><div id="stage-detail"></div></article>
+      </div>
+      <article class="section"><div class="row"><h2>Decision log</h2>
+        <select id="log-mode" aria-label="Decision log scope"><option value="one">Selected scan</option><option value="all">Recent decisions</option></select>
+      </div><div id="flow-events"></div></article>
+    </section>
+    <section id="world" hidden>
+      <div id="overview" class="row"></div>
+      <div class="layout">
+        <div class="workspace">
+          <article class="market">
+            <div class="row market-head">
+              <div class="inline">
+                <select id="instrument" aria-label="Global instrument"></select>
+                <div id="market-price" class="inline"></div>
+              </div>
+              <div class="inline"><div class="inline" id="intervals" aria-label="Candle interval"></div>
+                <button data-view="analysis" class="action">Analyze</button></div>
+            </div>
+            <div class="row detail" id="market-label"></div>
+            <button class="ema-pair" id="world-chart-ema" aria-pressed="true" hidden></button>
+            <div id="world-chart"></div>
+            <button id="world-chart-zones" class="zone-key" aria-pressed="true" hidden></button>
+            <button id="world-chart-parallel" class="parallel-link" hidden></button>
+            <div class="row" id="market-status"></div>
+            <div class="cost-preview" id="market-cost" hidden></div>
+          </article>
+          <div class="row subhead"><h2>Strategy checks</h2><span class="detail" id="checks-at"></span></div>
+          <div id="world-strategies"></div>
+        </div>
+        <article class="activity">
+          <div class="row"><h2>Paper activity</h2>
+            <select id="kind" aria-label="Market activity filter">
+              <option value="all">All decisions</option>
+              <option value="trades">Trades</option>
+              <option value="skip">Blocked</option>
+            </select>
+          </div>
+          <button id="follow-markets" role="switch" aria-checked="false" title="Switch to the most recent matching event">
+            <span class="switch"></span>Follow activity
+          </button>
+          <div id="coverage"></div>
+          <div id="decisions"></div>
+        </article>
+      </div>
+      <article class="section" id="holdings"></article>
+      <article class="section" id="market-list">
+        <div class="row"><h2>Market scanner</h2><div id="classes" class="inline"></div></div>
+        <div id="universe"></div>
+      </article>
+      <section class="performance-grid" id="scoreboard"></section>
+      <article class="section" id="world-history"></article>
+    </section>
+    <div id="frames" aria-label="Paper accounts by timeframe"></div>
+    <section id="monitor" hidden>
+      <div class="layout">
+        <div class="workspace">
+          <article class="market">
+            <div class="row market-head">
+              <div class="inline">
+                <select id="pair" aria-label="Trading pair"></select>
+                <div id="quote" class="inline"></div>
+              </div>
+              <div id="legend" class="inline"></div>
+            </div>
+            <button class="ema-pair" id="chart-ema" aria-pressed="true" hidden></button>
+            <div id="chart"></div>
+            <button id="chart-zones" class="zone-key" aria-pressed="true" hidden></button>
+            <button id="chart-parallel" class="parallel-link" hidden></button>
+            <div id="gates" class="row"></div>
+            <div class="cost-preview" id="crypto-cost" hidden></div>
+            <div id="focus-detail" class="row" hidden></div>
+          </article>
+          <section aria-label="Selected pair strategy checks">
+            <div class="row subhead"><h2>Strategy checks</h2><span id="bar"></span></div>
+            <div id="strategies"></div>
+          </section>
+        </div>
+        <article class="activity">
+          <div class="row"><h2>Bot activity</h2>
+            <select id="scope" aria-label="Activity timeframe">
+              <option value="all">All timeframes</option>
+              <option value="selected">Selected timeframe</option>
+            </select>
+          </div>
+          <div class="inline filters" role="group" aria-label="Activity type">
+            <button data-filter="all" aria-pressed="true">All events</button>
+            <button data-filter="trades" aria-pressed="false">Trades</button>
+            <button data-filter="blocked" aria-pressed="false">Blocked</button>
+          </div>
+          <button id="follow" role="switch" aria-checked="true" title="Switch the chart to the latest matching trade or blocked signal">
+            <span class="switch"></span>Follow activity
+          </button>
+          <div id="feed" aria-label="Recent activity"></div>
+        </article>
+      </div>
+      <article class="section" id="positions"></article>
+      <article class="section">
+        <div class="row"><h2>Market scanner</h2><span id="scan-time"></span></div>
+        <div id="scanner"></div>
+      </article>
+    </section>
+    <section id="performance" hidden></section>
+    <footer class="row"><span id="deadline"></span><span id="costs"></span></footer>
+  </main>
+</body>
+</html>

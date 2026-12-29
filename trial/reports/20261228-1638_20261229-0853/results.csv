@@ -1,0 +1,284 @@
+﻿account,scope,split,label,closed,wins,recorded_usd,net_usd,mean_trade_pct
+Main,All,Total,All,79,18,-20.731385,-24.729918,-0.312839
+Main,All,direction,Long,25,12,-0.011941,-0.011941,-0.000424
+Main,All,direction,Short,54,6,-20.719444,-24.717977,-0.457476
+Main,All,exit_reason,10 bar low,1,1,0.178575,0.078606,0.078552
+Main,All,exit_reason,Stop,7,0,-4.866341,-5.066286,-0.723441
+Main,All,exit_reason,Strategy exit,18,9,-0.123223,-0.123223,-0.006839
+Main,All,exit_reason,Target,5,5,2.834447,2.834447,0.56688
+Main,All,exit_reason,Time limit,9,3,-0.783566,-0.783566,-0.087057
+Main,All,exit_reason,below EMA50,39,0,-17.971277,-21.669896,-0.555296
+Main,All,frame,H1,4,0,-1.520543,-1.520543,-0.379834
+Main,All,frame,M15,36,4,-12.185671,-14.684448,-0.407716
+Main,All,frame,M30,13,1,-5.598933,-6.298792,-0.484198
+Main,All,frame,M5,26,13,-1.426238,-2.226134,-0.085484
+Main,All,strategy,MACD,5,2,1.317476,1.317476,0.263507
+Main,All,strategy,Pullback,6,1,-0.278662,-0.278662,-0.046432
+Main,All,strategy,Range reversal,17,9,-0.949693,-0.949693,-0.055857
+Main,All,strategy,Squeeze,8,5,0.458674,0.458674,0.057331
+Main,All,strategy,bounce,1,0,-1.123897,-1.22384,-1.223312
+Main,All,strategy,breakout,3,1,-2.184007,-2.383978,-0.794149
+Main,All,strategy,trend,39,0,-17.971277,-21.669896,-0.555296
+Main,Asia-Pacific,Total,All,5,2,-0.244591,-0.244591,-0.048896
+Main,Asia-Pacific,direction,Long,2,2,0.812521,0.812521,0.406282
+Main,Asia-Pacific,direction,Short,3,0,-1.057112,-1.057112,-0.352347
+Main,Asia-Pacific,exit_reason,Stop,2,0,-0.886851,-0.886851,-0.443394
+Main,Asia-Pacific,exit_reason,Target,1,1,0.713675,0.713675,0.713726
+Main,Asia-Pacific,exit_reason,Time limit,2,1,-0.071416,-0.071416,-0.035708
+Main,Asia-Pacific,frame,M15,1,0,-0.234268,-0.234268,-0.234254
+Main,Asia-Pacific,frame,M30,1,0,-0.652583,-0.652583,-0.652533
+Main,Asia-Pacific,frame,M5,3,2,0.642259,0.642259,0.214103
+Main,Asia-Pacific,strategy,MACD,1,1,0.713675,0.713675,0.713726
+Main,Asia-Pacific,strategy,Range reversal,3,0,-1.057112,-1.057112,-0.352347
+Main,Asia-Pacific,strategy,Squeeze,1,1,0.098846,0.098846,0.098838
+Main,Crypto,Total,All,43,1,-21.279181,-25.277714,-0.587495
+Main,Crypto,direction,Long,3,0,-2.232812,-2.232812,-0.743852
+Main,Crypto,direction,Short,40,1,-19.046369,-23.044902,-0.575768
+Main,Crypto,exit_reason,10 bar low,1,1,0.178575,0.078606,0.078552
+Main,Crypto,exit_reason,Stop,3,0,-3.486479,-3.686424,-1.228104
+Main,Crypto,exit_reason,below EMA50,39,0,-17.971277,-21.669896,-0.555296
+Main,Crypto,frame,H1,2,0,-1.256723,-1.256723,-0.627765
+Main,Crypto,frame,M15,26,0,-12.92316,-15.421938,-0.592894
+Main,Crypto,frame,M30,7,0,-4.136587,-4.836446,-0.69033
+Main,Crypto,frame,M5,8,1,-2.962711,-3.762607,-0.469903
+Main,Crypto,strategy,bounce,1,0,-1.123897,-1.22384,-1.223312
+Main,Crypto,strategy,breakout,3,1,-2.184007,-2.383978,-0.794149
+Main,Crypto,strategy,trend,39,0,-17.971277,-21.669896,-0.555296
+Main,Europe,Total,All,2,1,0.05331,0.05331,0.026663
+Main,Europe,direction,Long,2,1,0.05331,0.05331,0.026663
+Main,Europe,exit_reason,Strategy exit,1,0,-0.112222,-0.112222,-0.11222
+Main,Europe,exit_reason,Target,1,1,0.165532,0.165532,0.165545
+Main,Europe,frame,M15,1,0,-0.112222,-0.112222,-0.11222
+Main,Europe,frame,M5,1,1,0.165532,0.165532,0.165545
+Main,Europe,strategy,Squeeze,2,1,0.05331,0.05331,0.026663
+Main,Forex,Total,All,7,2,-0.22977,-0.22977,-0.032823
+Main,Forex,direction,Long,4,1,-0.198976,-0.198976,-0.049743
+Main,Forex,direction,Short,3,1,-0.030794,-0.030794,-0.010263
+Main,Forex,exit_reason,Stop,1,0,-0.21875,-0.21875,-0.21874
+Main,Forex,exit_reason,Strategy exit,4,1,-0.08366,-0.08366,-0.020913
+Main,Forex,exit_reason,Time limit,2,1,0.07264,0.07264,0.036316
+Main,Forex,frame,H1,2,0,-0.263819,-0.263819,-0.131903
+Main,Forex,frame,M15,2,1,-0.013278,-0.013278,-0.006641
+Main,Forex,frame,M30,2,1,0.100194,0.100194,0.050095
+Main,Forex,frame,M5,1,0,-0.052866,-0.052866,-0.052862
+Main,Forex,strategy,Pullback,3,0,-0.134389,-0.134389,-0.044793
+Main,Forex,strategy,Range reversal,2,1,-0.013278,-0.013278,-0.006641
+Main,Forex,strategy,Squeeze,2,1,-0.082103,-0.082103,-0.041049
+Main,Gold,Total,All,9,5,0.179922,0.179922,0.01999
+Main,Gold,direction,Long,4,2,0.220676,0.220676,0.055161
+Main,Gold,direction,Short,5,3,-0.040753,-0.040753,-0.008148
+Main,Gold,exit_reason,Stop,1,0,-0.274262,-0.274262,-0.274249
+Main,Gold,exit_reason,Strategy exit,5,4,0.52976,0.52976,0.10595
+Main,Gold,exit_reason,Target,1,1,0.35718,0.35718,0.357147
+Main,Gold,exit_reason,Time limit,2,0,-0.432756,-0.432756,-0.216372
+Main,Gold,frame,M15,4,2,0.27954,0.27954,0.069881
+Main,Gold,frame,M30,1,0,-0.314369,-0.314369,-0.314363
+Main,Gold,frame,M5,4,3,0.214751,0.214751,0.053686
+Main,Gold,strategy,MACD,1,0,-0.051772,-0.051772,-0.051769
+Main,Gold,strategy,Range reversal,7,4,-0.125486,-0.125486,-0.017925
+Main,Gold,strategy,Squeeze,1,1,0.35718,0.35718,0.357147
+Main,Markets,Total,All,36,17,0.547796,0.547796,0.015222
+Main,Markets,direction,Long,22,12,2.220871,2.220871,0.100953
+Main,Markets,direction,Short,14,5,-1.673075,-1.673075,-0.119497
+Main,Markets,exit_reason,Stop,4,0,-1.379862,-1.379862,-0.344944
+Main,Markets,exit_reason,Strategy exit,18,9,-0.123223,-0.123223,-0.006839
+Main,Markets,exit_reason,Target,5,5,2.834447,2.834447,0.56688
+Main,Markets,exit_reason,Time limit,9,3,-0.783566,-0.783566,-0.087057
+Main,Markets,frame,H1,2,0,-0.263819,-0.263819,-0.131903
+Main,Markets,frame,M15,10,4,0.737489,0.737489,0.073745
+Main,Markets,frame,M30,6,1,-1.462346,-1.462346,-0.243711
+Main,Markets,frame,M5,18,12,1.536472,1.536472,0.085368
+Main,Markets,strategy,MACD,5,2,1.317476,1.317476,0.263507
+Main,Markets,strategy,Pullback,6,1,-0.278662,-0.278662,-0.046432
+Main,Markets,strategy,Range reversal,17,9,-0.949693,-0.949693,-0.055857
+Main,Markets,strategy,Squeeze,8,5,0.458674,0.458674,0.057331
+Main,Metals,Total,All,12,7,0.040551,0.040551,0.003379
+Main,Metals,direction,Long,5,3,0.250994,0.250994,0.050193
+Main,Metals,direction,Short,7,4,-0.210443,-0.210443,-0.03006
+Main,Metals,exit_reason,Stop,1,0,-0.274262,-0.274262,-0.274249
+Main,Metals,exit_reason,Strategy exit,8,6,0.390389,0.390389,0.048799
+Main,Metals,exit_reason,Target,1,1,0.35718,0.35718,0.357147
+Main,Metals,exit_reason,Time limit,2,0,-0.432756,-0.432756,-0.216372
+Main,Metals,frame,M15,4,2,0.27954,0.27954,0.069881
+Main,Metals,frame,M30,2,0,-0.53578,-0.53578,-0.267881
+Main,Metals,frame,M5,6,5,0.29679,0.29679,0.049464
+Main,Metals,strategy,MACD,1,0,-0.051772,-0.051772,-0.051769
+Main,Metals,strategy,Pullback,1,0,-0.221412,-0.221412,-0.221399
+Main,Metals,strategy,Range reversal,9,6,-0.043446,-0.043446,-0.004826
+Main,Metals,strategy,Squeeze,1,1,0.35718,0.35718,0.357147
+Main,Stock CFDs,Total,All,10,5,0.928296,0.928296,0.092837
+Main,Stock CFDs,direction,Long,9,5,1.303022,1.303022,0.144787
+Main,Stock CFDs,direction,Short,1,0,-0.374726,-0.374726,-0.374709
+Main,Stock CFDs,exit_reason,Strategy exit,5,2,-0.317729,-0.317729,-0.063525
+Main,Stock CFDs,exit_reason,Target,2,2,1.59806,1.59806,0.798992
+Main,Stock CFDs,exit_reason,Time limit,3,1,-0.352035,-0.352035,-0.117328
+Main,Stock CFDs,frame,M15,2,1,0.817716,0.817716,0.408841
+Main,Stock CFDs,frame,M30,1,0,-0.374177,-0.374177,-0.374159
+Main,Stock CFDs,frame,M5,7,4,0.484756,0.484756,0.069264
+Main,Stock CFDs,strategy,MACD,3,1,0.655573,0.655573,0.218525
+Main,Stock CFDs,strategy,Pullback,2,1,0.077139,0.077139,0.038592
+Main,Stock CFDs,strategy,Range reversal,3,2,0.164143,0.164143,0.054727
+Main,Stock CFDs,strategy,Squeeze,2,1,0.031441,0.031441,0.015717
+Parallel,All,Total,All,1245,461,-33.412187,-33.412187,-0.026837
+Parallel,All,direction,Long,880,426,66.721472,66.721472,0.07582
+Parallel,All,direction,Short,365,35,-100.133659,-100.133659,-0.274339
+Parallel,All,exit_reason,EMA reversal,429,17,-118.468171,-118.468171,-0.27615
+Parallel,All,exit_reason,Stop,56,0,-23.849478,-23.849478,-0.425884
+Parallel,All,exit_reason,Strategy exit,240,85,-7.832005,-7.832005,-0.032633
+Parallel,All,exit_reason,Target,122,122,80.723558,80.723558,0.661669
+Parallel,All,exit_reason,Time limit,279,211,50.316826,50.316826,0.180347
+Parallel,All,exit_reason,Trailing stop,119,26,-14.302917,-14.302917,-0.120193
+Parallel,All,frame,H1,93,38,15.825434,15.825434,0.170166
+Parallel,All,frame,M15,291,121,-0.230496,-0.230496,-0.000792
+Parallel,All,frame,M30,162,53,-16.757619,-16.757619,-0.103442
+Parallel,All,frame,M5,699,249,-32.249506,-32.249506,-0.046137
+Parallel,All,strategy,EMA 20/50,40,14,-1.590134,-1.590134,-0.039753
+Parallel,All,strategy,EMA 5/8,256,66,-19.889277,-19.889277,-0.077692
+Parallel,All,strategy,EMA 5/8 + trail,256,67,-19.869679,-19.869679,-0.077616
+Parallel,All,strategy,Four EMA trend,254,78,-25.035512,-25.035512,-0.098565
+Parallel,All,strategy,Original long signals,219,119,17.158599,17.158599,0.07835
+Parallel,All,strategy,Original longs + trail,220,117,15.813818,15.813818,0.071881
+Parallel,Asia-Pacific,Total,All,379,165,17.093364,17.093364,0.045101
+Parallel,Asia-Pacific,direction,Long,299,147,29.922644,29.922644,0.100076
+Parallel,Asia-Pacific,direction,Short,80,18,-12.82928,-12.82928,-0.160366
+Parallel,Asia-Pacific,exit_reason,EMA reversal,85,5,-15.885602,-15.885602,-0.186889
+Parallel,Asia-Pacific,exit_reason,Stop,27,0,-8.588032,-8.588032,-0.318075
+Parallel,Asia-Pacific,exit_reason,Strategy exit,61,10,-3.253499,-3.253499,-0.053336
+Parallel,Asia-Pacific,exit_reason,Target,71,71,33.906939,33.906939,0.477563
+Parallel,Asia-Pacific,exit_reason,Time limit,87,68,15.148634,15.148634,0.174122
+Parallel,Asia-Pacific,exit_reason,Trailing stop,48,11,-4.235076,-4.235076,-0.088231
+Parallel,Asia-Pacific,frame,H1,16,10,4.832125,4.832125,0.302008
+Parallel,Asia-Pacific,frame,M15,69,33,6.127667,6.127667,0.088807
+Parallel,Asia-Pacific,frame,M30,25,10,0.965966,0.965966,0.038639
+Parallel,Asia-Pacific,frame,M5,269,112,5.167606,5.167606,0.01921
+Parallel,Asia-Pacific,strategy,EMA 20/50,13,6,1.938392,1.938392,0.149107
+Parallel,Asia-Pacific,strategy,EMA 5/8,68,26,0.026298,0.026298,0.000387
+Parallel,Asia-Pacific,strategy,EMA 5/8 + trail,69,26,0.451327,0.451327,0.006541
+Parallel,Asia-Pacific,strategy,Four EMA trend,77,31,0.674452,0.674452,0.008759
+Parallel,Asia-Pacific,strategy,Original long signals,76,39,7.527842,7.527842,0.099051
+Parallel,Asia-Pacific,strategy,Original longs + trail,76,37,6.475054,6.475054,0.085198
+Parallel,Crypto,Total,All,94,4,-61.80783,-61.80783,-0.65753
+Parallel,Crypto,direction,Long,15,0,-11.294649,-11.294649,-0.752977
+Parallel,Crypto,direction,Short,79,4,-50.513181,-50.513181,-0.639407
+Parallel,Crypto,exit_reason,EMA reversal,77,1,-55.404798,-55.404798,-0.719543
+Parallel,Crypto,exit_reason,Stop,2,0,-1.922094,-1.922094,-0.961047
+Parallel,Crypto,exit_reason,Trailing stop,15,3,-4.480939,-4.480939,-0.298729
+Parallel,Crypto,frame,M15,40,3,-21.857284,-21.857284,-0.546432
+Parallel,Crypto,frame,M30,21,1,-17.183523,-17.183523,-0.818263
+Parallel,Crypto,frame,M5,33,0,-22.767023,-22.767023,-0.68991
+Parallel,Crypto,strategy,EMA 20/50,6,0,-4.286847,-4.286847,-0.714475
+Parallel,Crypto,strategy,EMA 5/8,29,1,-18.701857,-18.701857,-0.644892
+Parallel,Crypto,strategy,EMA 5/8 + trail,28,1,-19.207861,-19.207861,-0.685995
+Parallel,Crypto,strategy,Four EMA trend,31,2,-19.611265,-19.611265,-0.632621
+Parallel,Europe,Total,All,53,37,1.850296,1.850296,0.034911
+Parallel,Europe,direction,Long,49,37,2.177943,2.177943,0.044448
+Parallel,Europe,direction,Short,4,0,-0.327647,-0.327647,-0.081912
+Parallel,Europe,exit_reason,EMA reversal,8,5,-0.108887,-0.108887,-0.013611
+Parallel,Europe,exit_reason,Stop,3,0,-0.442321,-0.442321,-0.14744
+Parallel,Europe,exit_reason,Strategy exit,9,2,-0.623825,-0.623825,-0.069314
+Parallel,Europe,exit_reason,Target,3,3,0.595233,0.595233,0.198411
+Parallel,Europe,exit_reason,Time limit,27,27,2.754479,2.754479,0.102018
+Parallel,Europe,exit_reason,Trailing stop,3,0,-0.324383,-0.324383,-0.108128
+Parallel,Europe,frame,H1,8,8,1.208125,1.208125,0.151016
+Parallel,Europe,frame,M15,12,9,0.25529,0.25529,0.021274
+Parallel,Europe,frame,M30,11,8,0.567999,0.567999,0.051636
+Parallel,Europe,frame,M5,22,12,-0.181119,-0.181119,-0.008233
+Parallel,Europe,strategy,EMA 5/8,4,2,-0.14972,-0.14972,-0.03743
+Parallel,Europe,strategy,EMA 5/8 + trail,4,2,-0.14972,-0.14972,-0.03743
+Parallel,Europe,strategy,Four EMA trend,13,9,0.731803,0.731803,0.056293
+Parallel,Europe,strategy,Original long signals,16,12,0.708966,0.708966,0.04431
+Parallel,Europe,strategy,Original longs + trail,16,12,0.708966,0.708966,0.04431
+Parallel,Forex,Total,All,129,29,-6.970597,-6.970597,-0.054036
+Parallel,Forex,direction,Long,86,27,-3.511024,-3.511024,-0.040826
+Parallel,Forex,direction,Short,43,2,-3.459573,-3.459573,-0.080455
+Parallel,Forex,exit_reason,EMA reversal,68,0,-5.543621,-5.543621,-0.081524
+Parallel,Forex,exit_reason,Stop,2,0,-0.428731,-0.428731,-0.214365
+Parallel,Forex,exit_reason,Strategy exit,36,16,-0.837651,-0.837651,-0.023268
+Parallel,Forex,exit_reason,Time limit,15,13,0.695115,0.695115,0.046341
+Parallel,Forex,exit_reason,Trailing stop,8,0,-0.855709,-0.855709,-0.106964
+Parallel,Forex,frame,H1,44,6,-3.831406,-3.831406,-0.087077
+Parallel,Forex,frame,M15,33,8,-1.03389,-1.03389,-0.03133
+Parallel,Forex,frame,M30,50,15,-1.999576,-1.999576,-0.039992
+Parallel,Forex,frame,M5,2,0,-0.105724,-0.105724,-0.052862
+Parallel,Forex,strategy,EMA 20/50,3,1,-0.151327,-0.151327,-0.050442
+Parallel,Forex,strategy,EMA 5/8,31,3,-2.149021,-2.149021,-0.069323
+Parallel,Forex,strategy,EMA 5/8 + trail,31,3,-2.225663,-2.225663,-0.071796
+Parallel,Forex,strategy,Four EMA trend,20,0,-1.722093,-1.722093,-0.086105
+Parallel,Forex,strategy,Original long signals,22,11,-0.378892,-0.378892,-0.017222
+Parallel,Forex,strategy,Original longs + trail,22,11,-0.343601,-0.343601,-0.015618
+Parallel,Gold,Total,All,109,42,-2.524828,-2.524828,-0.023164
+Parallel,Gold,direction,Long,75,38,0.6579,0.6579,0.008772
+Parallel,Gold,direction,Short,34,4,-3.182728,-3.182728,-0.09361
+Parallel,Gold,exit_reason,EMA reversal,35,2,-3.941673,-3.941673,-0.112619
+Parallel,Gold,exit_reason,Stop,1,0,-0.225624,-0.225624,-0.225624
+Parallel,Gold,exit_reason,Strategy exit,27,16,0.630067,0.630067,0.023336
+Parallel,Gold,exit_reason,Target,8,8,1.852546,1.852546,0.231568
+Parallel,Gold,exit_reason,Time limit,19,12,0.930918,0.930918,0.048996
+Parallel,Gold,exit_reason,Trailing stop,19,4,-1.771062,-1.771062,-0.093214
+Parallel,Gold,frame,H1,2,2,0.880883,0.880883,0.440442
+Parallel,Gold,frame,M15,21,11,0.19594,0.19594,0.00933
+Parallel,Gold,frame,M30,4,2,0.341528,0.341528,0.085382
+Parallel,Gold,frame,M5,82,27,-3.94318,-3.94318,-0.048088
+Parallel,Gold,strategy,EMA 20/50,2,2,0.191819,0.191819,0.095909
+Parallel,Gold,strategy,EMA 5/8,25,7,-1.220917,-1.220917,-0.048837
+Parallel,Gold,strategy,EMA 5/8 + trail,24,7,-1.508009,-1.508009,-0.062834
+Parallel,Gold,strategy,Four EMA trend,19,2,-1.67587,-1.67587,-0.088204
+Parallel,Gold,strategy,Original long signals,19,12,0.962409,0.962409,0.050653
+Parallel,Gold,strategy,Original longs + trail,20,12,0.725741,0.725741,0.036287
+Parallel,Markets,Total,All,1151,457,28.395643,28.395643,0.02467
+Parallel,Markets,direction,Long,865,426,78.016121,78.016121,0.090192
+Parallel,Markets,direction,Short,286,31,-49.620478,-49.620478,-0.173498
+Parallel,Markets,exit_reason,EMA reversal,352,16,-63.063373,-63.063373,-0.179157
+Parallel,Markets,exit_reason,Stop,54,0,-21.927385,-21.927385,-0.406063
+Parallel,Markets,exit_reason,Strategy exit,240,85,-7.832005,-7.832005,-0.032633
+Parallel,Markets,exit_reason,Target,122,122,80.723558,80.723558,0.661669
+Parallel,Markets,exit_reason,Time limit,279,211,50.316826,50.316826,0.180347
+Parallel,Markets,exit_reason,Trailing stop,104,23,-9.821978,-9.821978,-0.094442
+Parallel,Markets,frame,H1,93,38,15.825434,15.825434,0.170166
+Parallel,Markets,frame,M15,251,118,21.626788,21.626788,0.086163
+Parallel,Markets,frame,M30,141,52,0.425904,0.425904,0.003021
+Parallel,Markets,frame,M5,666,249,-9.482483,-9.482483,-0.014238
+Parallel,Markets,strategy,EMA 20/50,34,14,2.696713,2.696713,0.079315
+Parallel,Markets,strategy,EMA 5/8,227,65,-1.18742,-1.18742,-0.005231
+Parallel,Markets,strategy,EMA 5/8 + trail,228,66,-0.661819,-0.661819,-0.002903
+Parallel,Markets,strategy,Four EMA trend,223,76,-5.424248,-5.424248,-0.024324
+Parallel,Markets,strategy,Original long signals,219,119,17.158599,17.158599,0.07835
+Parallel,Markets,strategy,Original longs + trail,220,117,15.813818,15.813818,0.071881
+Parallel,Metals,Total,All,225,87,-5.134393,-5.134393,-0.02282
+Parallel,Metals,direction,Long,158,83,5.765071,5.765071,0.036488
+Parallel,Metals,direction,Short,67,4,-10.899464,-10.899464,-0.162679
+Parallel,Metals,exit_reason,EMA reversal,73,2,-13.313518,-13.313518,-0.182377
+Parallel,Metals,exit_reason,Stop,10,0,-5.067626,-5.067626,-0.506763
+Parallel,Metals,exit_reason,Strategy exit,51,30,0.51834,0.51834,0.010164
+Parallel,Metals,exit_reason,Target,16,16,8.893902,8.893902,0.555869
+Parallel,Metals,exit_reason,Time limit,46,32,6.284107,6.284107,0.136611
+Parallel,Metals,exit_reason,Trailing stop,29,7,-2.449598,-2.449598,-0.084469
+Parallel,Metals,frame,H1,4,3,0.592087,0.592087,0.148022
+Parallel,Metals,frame,M15,44,26,1.783263,1.783263,0.040529
+Parallel,Metals,frame,M30,10,4,1.713652,1.713652,0.171365
+Parallel,Metals,frame,M5,167,54,-9.223396,-9.223396,-0.05523
+Parallel,Metals,strategy,EMA 20/50,5,3,-0.637332,-0.637332,-0.127466
+Parallel,Metals,strategy,EMA 5/8,50,14,-2.048637,-2.048637,-0.040973
+Parallel,Metals,strategy,EMA 5/8 + trail,50,15,-1.865565,-1.865565,-0.037311
+Parallel,Metals,strategy,Four EMA trend,41,7,-4.027237,-4.027237,-0.098225
+Parallel,Metals,strategy,Original long signals,39,24,1.885953,1.885953,0.048358
+Parallel,Metals,strategy,Original longs + trail,40,24,1.558424,1.558424,0.038961
+Parallel,Stock CFDs,Total,All,365,139,21.556974,21.556974,0.05906
+Parallel,Stock CFDs,direction,Long,273,132,43.661488,43.661488,0.159932
+Parallel,Stock CFDs,direction,Short,92,7,-22.104514,-22.104514,-0.240266
+Parallel,Stock CFDs,exit_reason,EMA reversal,118,4,-28.211745,-28.211745,-0.239083
+Parallel,Stock CFDs,exit_reason,Stop,12,0,-7.400675,-7.400675,-0.616723
+Parallel,Stock CFDs,exit_reason,Strategy exit,83,27,-3.63537,-3.63537,-0.0438
+Parallel,Stock CFDs,exit_reason,Target,32,32,37.327484,37.327484,1.166484
+Parallel,Stock CFDs,exit_reason,Time limit,104,71,25.434492,25.434492,0.244562
+Parallel,Stock CFDs,exit_reason,Trailing stop,16,5,-1.957213,-1.957213,-0.122326
+Parallel,Stock CFDs,frame,H1,21,11,13.024503,13.024503,0.620214
+Parallel,Stock CFDs,frame,M15,93,42,14.494458,14.494458,0.155854
+Parallel,Stock CFDs,frame,M30,45,15,-0.822138,-0.822138,-0.01827
+Parallel,Stock CFDs,frame,M5,206,71,-5.139848,-5.139848,-0.024951
+Parallel,Stock CFDs,strategy,EMA 20/50,13,4,1.546981,1.546981,0.118999
+Parallel,Stock CFDs,strategy,EMA 5/8,74,20,3.13366,3.13366,0.042347
+Parallel,Stock CFDs,strategy,EMA 5/8 + trail,74,20,3.127802,3.127802,0.042268
+Parallel,Stock CFDs,strategy,Four EMA trend,72,29,-1.081173,-1.081173,-0.015016
+Parallel,Stock CFDs,strategy,Original long signals,66,33,7.414729,7.414729,0.112344
+Parallel,Stock CFDs,strategy,Original longs + trail,66,33,7.414975,7.414975,0.112348

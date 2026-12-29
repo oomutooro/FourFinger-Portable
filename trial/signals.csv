@@ -1,0 +1,1749 @@
+frame,epoch_utc,symbol,agent,decision,side
+M1,1798390147,BTC,trend,Enter,1
+M1,1798390447,BTC,trend,Enter,1
+M1,1798390567,BTC,trend,Enter,1
+M1,1798390749,ETH,trend,Enter,1
+M1,1798439886,DOGE,trend,BTC filter,1
+M1,1798440306,DOGE,bounce,BTC filter,1
+M1,1798440366,DOGE,trend,BTC filter,1
+M1,1798440485,ADA,trend,BTC filter,1
+M1,1798440786,DOGE,trend,BTC filter,1
+M1,1798440966,DOGE,trend,BTC filter,1
+M1,1798441266,DOGE,trend,Enter,1
+M1,1798441446,DOGE,trend,Enter,1
+M1,1798447445,SOL,breakout,Enter,1
+M1,1798447505,BTC,breakout,Enter,1
+M1,1798447565,BTC,breakout,Occupied,1
+M1,1798447565,SOL,breakout,Occupied,1
+M1,1798449725,SOL,breakout,Enter,1
+M1,1798449845,BNB,breakout,Enter,1
+M1,1798449845,ADA,breakout,Enter,1
+M1,1798449845,AVAX,breakout,Enter,1
+M1,1798449905,SOL,breakout,Occupied,1
+M1,1798449905,BNB,breakout,Occupied,1
+M1,1798449905,ADA,breakout,Occupied,1
+M1,1798450085,BTC,breakout,Cap,1
+M1,1798450085,LTC,breakout,Cap,1
+M1,1798450385,SOL,trend,Occupied,1
+M1,1798450445,ADA,trend,Occupied,1
+M1,1798450505,ADA,trend,Occupied,1
+M1,1798451705,BNB,trend,Enter,1
+M1,1798451945,ADA,trend,Enter,1
+M1,1798452065,BNB,trend,Enter,1
+M1,1798452065,ADA,trend,Enter,1
+M1,1798452245,BTC,trend,Enter,1
+M1,1798452305,ADA,trend,Enter,1
+M1,1798452427,BTC,trend,Enter,1
+M1,1798452427,SOL,trend,Enter,1
+M1,1798452427,ADA,trend,Enter,1
+M1,1798452427,AVAX,breakout,Enter,1
+M1,1798452845,ADA,trend,Enter,1
+M1,1798452905,BTC,trend,Enter,1
+M1,1798453085,BTC,trend,Enter,1
+M1,1798453085,SOL,trend,Enter,1
+M1,1798453085,AVAX,breakout,Enter,1
+M1,1798453145,DOGE,breakout,Cap,1
+M1,1798453145,AVAX,breakout,Occupied,1
+M1,1798453205,AVAX,trend,Occupied,1
+M1,1798453265,BTC,trend,Enter,1
+M1,1798453265,BNB,trend,Enter,1
+M1,1798453265,AVAX,breakout,Occupied,1
+M1,1798453385,SOL,trend,Cap,1
+M1,1798453685,BNB,trend,Enter,1
+M1,1798454045,DOGE,trend,Enter,1
+M1,1798454285,BTC,bounce,BTC filter,1
+M1,1798454405,AVAX,trend,BTC filter,1
+M1,1798454585,AVAX,trend,BTC filter,1
+M1,1798454705,ADA,trend,BTC filter,1
+M1,1798454945,ADA,trend,BTC filter,1
+M1,1798454945,AVAX,trend,BTC filter,1
+M1,1798455545,AVAX,trend,BTC filter,1
+M1,1798455726,AVAX,trend,BTC filter,1
+M1,1798455845,BTC,trend,Enter,1
+M1,1798455845,BTC,breakout,Occupied,1
+M1,1798455845,ETH,breakout,Enter,1
+M1,1798455845,SOL,breakout,Enter,1
+M1,1798455845,XRP,breakout,Enter,1
+M1,1798455845,BNB,breakout,Enter,1
+M1,1798455845,ADA,trend,Cap,1
+M1,1798455845,ADA,breakout,Cap,1
+M1,1798455845,AVAX,trend,Cap,1
+M1,1798455906,ETH,breakout,Occupied,1
+M1,1798455906,BNB,breakout,Occupied,1
+M1,1798456325,BNB,trend,Enter,1
+M1,1798456325,ADA,trend,Enter,1
+M1,1798456325,AVAX,trend,Enter,1
+M1,1798456385,BTC,breakout,Enter,1
+M1,1798456385,BNB,breakout,Occupied,1
+M1,1798456625,DOGE,trend,Cap,1
+M1,1798456745,AVAX,breakout,Occupied,1
+M1,1798456865,SOL,trend,Cap,1
+M1,1798456925,ETH,trend,Cap,1
+M1,1798456925,LTC,breakout,Cap,1
+M1,1798457465,ETH,trend,Enter,1
+M1,1798457465,SOL,trend,Enter,1
+M1,1798457886,SOL,trend,Enter,1
+M1,1798458005,SOL,trend,Enter,1
+M1,1798458005,BNB,trend,Enter,1
+M1,1798458365,DOGE,trend,BTC filter,1
+M1,1798458665,ADA,trend,BTC filter,1
+M1,1798458725,BNB,bounce,BTC filter,1
+M1,1798459686,LINK,breakout,M1 frozen,1
+M1,1798461305,BTC,breakout,M1 frozen,1
+M1,1798461305,DOGE,breakout,M1 frozen,1
+M1,1798461425,ADA,trend,M1 frozen,1
+M1,1798461545,BTC,breakout,M1 frozen,1
+M1,1798461545,AVAX,breakout,M1 frozen,1
+M1,1798461785,BTC,trend,M1 frozen,1
+M1,1798461785,SOL,trend,M1 frozen,1
+M1,1798461785,BNB,trend,M1 frozen,1
+M1,1798461965,AVAX,trend,M1 frozen,1
+M1,1798462265,DOGE,breakout,M1 frozen,1
+M1,1798462325,ADA,trend,M1 frozen,1
+M1,1798462505,ADA,trend,M1 frozen,1
+M1,1798462865,ADA,trend,M1 frozen,1
+M1,1798462925,DOGE,trend,M1 frozen,1
+M1,1798463045,ADA,trend,M1 frozen,1
+M1,1798463165,ADA,trend,M1 frozen,1
+M1,1798463286,AVAX,trend,M1 frozen,1
+M1,1798463465,SOL,breakout,M1 frozen,1
+M1,1798463465,BNB,breakout,M1 frozen,1
+M1,1798463465,AVAX,trend,M1 frozen,1
+M1,1798463645,ETH,trend,M1 frozen,1
+M1,1798463705,AVAX,trend,M1 frozen,1
+M1,1798463825,BTC,trend,M1 frozen,1
+M1,1798463945,AVAX,trend,M1 frozen,1
+M1,1798464005,BTC,breakout,M1 frozen,1
+M1,1798464005,ETH,breakout,M1 frozen,1
+M1,1798464005,ADA,trend,M1 frozen,1
+M1,1798464005,AVAX,breakout,M1 frozen,1
+M1,1798464125,BTC,breakout,M1 frozen,1
+M1,1798464125,ETH,breakout,M1 frozen,1
+M1,1798464125,SOL,breakout,M1 frozen,1
+M1,1798464125,XRP,breakout,M1 frozen,1
+M1,1798464125,BNB,breakout,M1 frozen,1
+M1,1798464125,ADA,breakout,M1 frozen,1
+M1,1798464125,DOGE,breakout,M1 frozen,1
+M1,1798464125,LINK,breakout,M1 frozen,1
+M1,1798464125,AVAX,breakout,M1 frozen,1
+M1,1798464785,ADA,trend,M1 frozen,1
+M1,1798464785,AVAX,trend,M1 frozen,1
+M1,1798464965,ADA,trend,M1 frozen,1
+M1,1798465090,BTC,breakout,M1 frozen,1
+M1,1798465090,ETH,breakout,M1 frozen,1
+M1,1798465090,SOL,breakout,M1 frozen,1
+M1,1798465090,LINK,breakout,M1 frozen,1
+M1,1798465090,AVAX,breakout,M1 frozen,1
+M1,1798465090,LTC,breakout,M1 frozen,1
+M1,1798465265,LINK,breakout,M1 frozen,1
+M1,1798465385,LINK,trend,M1 frozen,1
+M1,1798465445,XRP,trend,M1 frozen,1
+M1,1798465865,BTC,trend,M1 frozen,1
+M1,1798465865,ETH,trend,M1 frozen,1
+M1,1798465865,BNB,trend,M1 frozen,1
+M1,1798465865,LINK,trend,M1 frozen,1
+M1,1798465985,ETH,trend,M1 frozen,1
+M1,1798465985,SOL,trend,M1 frozen,1
+M1,1798465985,LINK,trend,M1 frozen,1
+M1,1798466045,XRP,trend,M1 frozen,1
+M1,1798466045,ADA,trend,M1 frozen,1
+M1,1798466045,AVAX,trend,M1 frozen,1
+M1,1798466285,BNB,trend,M1 frozen,1
+M1,1798466347,AVAX,trend,M1 frozen,1
+M1,1798466407,BTC,trend,M1 frozen,1
+M1,1798466407,SOL,trend,M1 frozen,1
+M1,1798466407,LINK,trend,M1 frozen,1
+M1,1798466585,ETH,trend,M1 frozen,1
+M1,1798466585,SOL,trend,M1 frozen,1
+M1,1798466585,LINK,trend,M1 frozen,1
+M1,1798466645,BTC,trend,M1 frozen,1
+M1,1798466765,LTC,breakout,M1 frozen,1
+M1,1798466825,BTC,trend,M1 frozen,1
+M1,1798466885,LTC,breakout,M1 frozen,1
+M1,1798466947,LTC,trend,M1 frozen,1
+M1,1798467005,BTC,trend,M1 frozen,1
+M1,1798467005,ETH,trend,M1 frozen,1
+M1,1798467065,ADA,trend,M1 frozen,1
+M1,1798467125,DOGE,trend,M1 frozen,1
+M1,1798467246,DOGE,trend,M1 frozen,1
+M1,1798467546,XRP,breakout,M1 frozen,-1
+M1,1798467546,ADA,breakout,M1 frozen,-1
+M1,1798467546,DOGE,breakout,M1 frozen,-1
+M1,1798467666,BTC,bounce,M1 frozen,1
+M1,1798467726,BTC,breakout,M1 frozen,-1
+M1,1798467726,ETH,breakout,M1 frozen,-1
+M1,1798467726,XRP,breakout,M1 frozen,-1
+M1,1798467726,AVAX,breakout,M1 frozen,-1
+M1,1798467786,BTC,bounce,M1 frozen,1
+M1,1798467786,ETH,bounce,M1 frozen,1
+M1,1798467786,SOL,bounce,M1 frozen,1
+M1,1798467786,ADA,trend,M1 frozen,-1
+M1,1798467786,LINK,bounce,M1 frozen,1
+M1,1798468026,DOGE,trend,"Costs: 21.60 bp room, 63.90 bp needed",-1
+M1,1798468268,BTC,trend,"Costs: 22.79 bp room, 64.10 bp needed",1
+M1,1798468268,ETH,trend,"Costs: 23.17 bp room, 64.10 bp needed",1
+M1,1798468268,SOL,trend,"Costs: 22.51 bp room, 64.10 bp needed",1
+M1,1798468268,BNB,trend,"Costs: 18.71 bp room, 64.10 bp needed",1
+M1,1798468268,LINK,trend,"Costs: 25.39 bp room, 64.10 bp needed",1
+M1,1798468268,AVAX,trend,"Costs: 21.94 bp room, 64.10 bp needed",1
+M1,1798468268,AVAX,breakout,"Costs: 21.94 bp room, 64.10 bp needed",1
+M1,1798468268,LTC,trend,"Costs: 21.16 bp room, 64.10 bp needed",1
+M1,1798468327,XRP,trend,BTC trend disagrees,-1
+M1,1798468327,ADA,trend,BTC trend disagrees,-1
+M1,1798468327,DOGE,trend,BTC trend disagrees,-1
+M1,1798468386,BTC,trend,"Costs: 22.60 bp room, 64.10 bp needed",1
+M1,1798468386,ETH,trend,"Costs: 22.68 bp room, 64.10 bp needed",1
+M1,1798468386,SOL,trend,"Costs: 23.21 bp room, 64.10 bp needed",1
+M1,1798468386,BNB,trend,"Costs: 17.75 bp room, 64.10 bp needed",1
+M1,1798468386,LINK,trend,"Costs: 27.08 bp room, 64.10 bp needed",1
+M1,1798468386,LTC,trend,"Costs: 28.56 bp room, 64.10 bp needed",1
+M1,1798468446,XRP,trend,BTC trend disagrees,-1
+M1,1798468506,ADA,trend,BTC trend disagrees,-1
+M1,1798468570,DOGE,trend,BTC trend disagrees,-1
+M1,1798468626,BTC,breakout,"Costs: 28.90 bp room, 63.90 bp needed",-1
+M1,1798468626,ETH,breakout,"Costs: 28.31 bp room, 63.90 bp needed",-1
+M1,1798468626,XRP,breakout,"Costs: 33.94 bp room, 63.90 bp needed",-1
+M1,1798468626,ADA,breakout,"Costs: 41.95 bp room, 63.90 bp needed",-1
+M1,1798468626,LTC,breakout,"Costs: 35.10 bp room, 63.90 bp needed",-1
+M1,1798468806,LINK,trend,"Costs: 34.49 bp room, 63.90 bp needed",-1
+M1,1798468867,LINK,trend,BTC trend disagrees,-1
+M1,1798468867,AVAX,trend,"Costs: 32.47 bp room, 64.10 bp needed",1
+M1,1798468926,DOGE,trend,BTC trend disagrees,-1
+M1,1798469046,SOL,trend,"Costs: 37.53 bp room, 64.10 bp needed",1
+M1,1798469046,AVAX,trend,"Costs: 33.72 bp room, 64.10 bp needed",1
+M1,1798469046,LTC,trend,"Costs: 33.90 bp room, 64.10 bp needed",1
+M1,1798469106,BTC,trend,"Costs: 37.21 bp room, 64.10 bp needed",1
+M1,1798469106,ETH,trend,"Costs: 31.39 bp room, 64.10 bp needed",1
+M1,1798469106,BNB,trend,"Costs: 26.82 bp room, 64.10 bp needed",1
+M1,1798469166,XRP,trend,BTC trend disagrees,-1
+M1,1798469226,LINK,trend,BTC trend disagrees,-1
+M1,1798469288,ADA,trend,"Costs: 36.03 bp room, 63.90 bp needed",-1
+M1,1798469288,DOGE,trend,"Costs: 33.06 bp room, 63.90 bp needed",-1
+M1,1798469406,SOL,trend,"Costs: 23.23 bp room, 64.10 bp needed",1
+M1,1798469469,BTC,trend,"Costs: 33.42 bp room, 64.10 bp needed",1
+M1,1798469469,BNB,trend,"Costs: 23.41 bp room, 64.10 bp needed",1
+M1,1798469469,LTC,trend,"Costs: 22.62 bp room, 64.10 bp needed",1
+M1,1798469589,DOGE,trend,BTC trend disagrees,-1
+M1,1798469708,LTC,trend,BTC trend disagrees,-1
+M1,1798469955,BTC,trend,"Costs: 19.41 bp room, 64.10 bp needed",1
+M1,1798469955,ETH,trend,"Costs: 16.22 bp room, 64.10 bp needed",1
+M1,1798469955,SOL,trend,"Costs: 19.83 bp room, 64.10 bp needed",1
+M1,1798469955,BNB,trend,"Costs: 16.84 bp room, 64.10 bp needed",1
+M1,1798470008,ADA,trend,BTC trend disagrees,-1
+M1,1798470008,LINK,trend,BTC trend disagrees,-1
+M1,1798470066,XRP,trend,BTC trend disagrees,-1
+M1,1798470186,XRP,trend,BTC trend disagrees,-1
+M1,1798470186,ADA,trend,BTC trend disagrees,-1
+M1,1798470186,DOGE,trend,"Costs: 24.51 bp room, 64.10 bp needed",1
+M1,1798470247,LINK,trend,BTC trend disagrees,-1
+M1,1798470306,AVAX,trend,"Costs: 17.39 bp room, 64.10 bp needed",1
+M1,1798470366,XRP,breakout,BTC trend disagrees,-1
+M1,1798470366,LINK,trend,BTC trend disagrees,-1
+M1,1798470366,LTC,trend,BTC trend disagrees,-1
+M1,1798470427,SOL,trend,"Costs: 26.85 bp room, 64.10 bp needed",1
+M1,1798470427,BNB,trend,"Costs: 21.83 bp room, 64.10 bp needed",1
+M1,1798470427,DOGE,trend,"Costs: 27.87 bp room, 64.10 bp needed",1
+M1,1798470487,LINK,trend,BTC trend disagrees,-1
+M1,1798470552,SOL,breakout,BTC trend disagrees,-1
+M1,1798470552,XRP,breakout,BTC trend disagrees,-1
+M1,1798470552,ADA,breakout,BTC trend disagrees,-1
+M1,1798470552,DOGE,breakout,BTC trend disagrees,-1
+M1,1798470552,LINK,breakout,BTC trend disagrees,-1
+M1,1798470552,AVAX,breakout,BTC trend disagrees,-1
+M1,1798470667,BNB,trend,"Costs: 20.90 bp room, 64.10 bp needed",1
+M1,1798470727,BTC,trend,"Costs: 27.91 bp room, 64.10 bp needed",1
+M1,1798470727,ETH,trend,"Costs: 26.83 bp room, 64.10 bp needed",1
+M1,1798470727,SOL,trend,"Costs: 27.08 bp room, 64.10 bp needed",1
+M1,1798470727,DOGE,trend,"Costs: 30.26 bp room, 64.10 bp needed",1
+M1,1798470727,AVAX,trend,"Costs: 19.17 bp room, 64.10 bp needed",1
+M1,1798470849,ADA,trend,BTC trend disagrees,-1
+M1,1798470906,LTC,trend,BTC trend disagrees,-1
+M1,1798471026,ADA,trend,BTC trend disagrees,-1
+M1,1798471088,BTC,trend,"Costs: 28.53 bp room, 64.10 bp needed",1
+M1,1798471208,BTC,trend,"Costs: 19.90 bp room, 64.10 bp needed",1
+M1,1798471208,DOGE,trend,BTC trend disagrees,-1
+M1,1798471268,ETH,trend,"Costs: 19.20 bp room, 64.10 bp needed",1
+M1,1798471268,SOL,trend,"Costs: 20.31 bp room, 64.10 bp needed",1
+M1,1798471268,LINK,trend,"Costs: 16.98 bp room, 64.10 bp needed",1
+M1,1798471268,AVAX,trend,"Costs: 17.14 bp room, 64.10 bp needed",1
+M1,1798471328,DOGE,trend,BTC trend disagrees,-1
+M1,1798471328,LTC,trend,BTC trend disagrees,-1
+M1,1798471508,BTC,trend,"Costs: 25.04 bp room, 64.10 bp needed",1
+M1,1798471508,ETH,trend,"Costs: 18.33 bp room, 64.10 bp needed",1
+M1,1798471508,BNB,trend,"Costs: 19.95 bp room, 64.10 bp needed",1
+M1,1798471508,LINK,trend,"Costs: 18.15 bp room, 64.10 bp needed",1
+M1,1798471568,SOL,trend,"Costs: 19.84 bp room, 64.10 bp needed",1
+M1,1798471628,BTC,breakout,"Costs: 21.67 bp room, 64.10 bp needed",1
+M1,1798471628,ETH,breakout,"Costs: 17.82 bp room, 64.10 bp needed",1
+M1,1798471628,AVAX,trend,"Costs: 18.15 bp room, 64.10 bp needed",1
+M1,1798471688,LINK,breakout,"Costs: 17.33 bp room, 64.10 bp needed",1
+M1,1798471806,BTC,breakout,"Costs: 23.97 bp room, 64.10 bp needed",1
+M1,1798471806,ETH,breakout,"Costs: 20.40 bp room, 64.10 bp needed",1
+M1,1798471806,SOL,breakout,"Costs: 20.98 bp room, 64.10 bp needed",1
+M1,1798471806,BNB,breakout,"Costs: 19.27 bp room, 64.10 bp needed",1
+M1,1798471866,BTC,breakout,"Costs: 18.91 bp room, 64.10 bp needed",1
+M1,1798471866,ETH,breakout,"Costs: 15.27 bp room, 64.10 bp needed",1
+M1,1798471866,SOL,breakout,"Costs: 18.78 bp room, 64.10 bp needed",1
+M1,1798471866,BNB,breakout,"Costs: 16.15 bp room, 64.10 bp needed",1
+M1,1798471866,ADA,breakout,"Costs: 32.41 bp room, 64.10 bp needed",1
+M1,1798471866,DOGE,breakout,"Costs: 20.21 bp room, 64.10 bp needed",1
+M1,1798471866,LINK,breakout,"Costs: 20.48 bp room, 64.10 bp needed",1
+M1,1798471866,AVAX,breakout,"Costs: 14.51 bp room, 64.10 bp needed",1
+M1,1798471927,ETH,breakout,"Costs: 23.99 bp room, 64.10 bp needed",1
+M1,1798471927,SOL,breakout,"Costs: 24.31 bp room, 64.10 bp needed",1
+M1,1798471927,XRP,breakout,"Costs: 24.58 bp room, 64.10 bp needed",1
+M1,1798471927,ADA,breakout,"Costs: 32.39 bp room, 64.10 bp needed",1
+M1,1798471927,DOGE,breakout,"Costs: 26.22 bp room, 64.10 bp needed",1
+M1,1798471927,LTC,breakout,"Costs: 21.50 bp room, 64.10 bp needed",1
+M1,1798471986,XRP,bounce,BTC trend disagrees,-1
+M1,1798471986,ADA,bounce,BTC trend disagrees,-1
+M1,1798472166,LTC,trend,BTC trend disagrees,-1
+M1,1798472287,XRP,trend,BTC trend disagrees,-1
+M1,1798472287,ADA,trend,BTC trend disagrees,-1
+M1,1798472406,DOGE,trend,"Costs: 29.66 bp room, 64.10 bp needed",1
+M1,1798472706,ADA,breakout,BTC trend disagrees,-1
+M1,1798472706,AVAX,breakout,BTC trend disagrees,-1
+M1,1798472766,LINK,trend,"Costs: 22.86 bp room, 64.10 bp needed",1
+M1,1798472826,BTC,trend,"Costs: 21.03 bp room, 64.10 bp needed",1
+M1,1798472826,ETH,trend,"Costs: 20.32 bp room, 64.10 bp needed",1
+M1,1798472887,ADA,breakout,BTC trend disagrees,-1
+M1,1798473066,ETH,trend,"Costs: 16.75 bp room, 64.10 bp needed",1
+M1,1798473128,SOL,breakout,BTC trend disagrees,-1
+M1,1798473128,AVAX,trend,BTC trend disagrees,-1
+M1,1798473188,BTC,trend,"Costs: 17.13 bp room, 64.10 bp needed",1
+M1,1798473249,XRP,breakout,BTC trend disagrees,-1
+M1,1798473308,XRP,breakout,BTC trend disagrees,-1
+M1,1798473486,BTC,breakout,"Costs: 20.10 bp room, 63.90 bp needed",-1
+M1,1798473486,ETH,breakout,"Costs: 19.82 bp room, 63.90 bp needed",-1
+M1,1798473486,SOL,breakout,"Costs: 20.40 bp room, 63.90 bp needed",-1
+M1,1798473486,XRP,breakout,"Costs: 18.42 bp room, 63.90 bp needed",-1
+M1,1798473486,ADA,breakout,"Costs: 30.47 bp room, 63.90 bp needed",-1
+M1,1798473486,DOGE,trend,"Costs: 23.09 bp room, 63.90 bp needed",-1
+M1,1798473666,LINK,breakout,"Costs: 16.08 bp room, 63.90 bp needed",-1
+M1,1798473786,LINK,breakout,"Costs: 18.58 bp room, 63.90 bp needed",-1
+M1,1798474086,SOL,trend,"Costs: 18.20 bp room, 63.90 bp needed",-1
+M1,1798474086,BNB,trend,BTC trend disagrees,1
+M1,1798474268,ETH,trend,"Costs: 18.43 bp room, 64.10 bp needed",1
+M1,1798474328,LINK,trend,"Costs: 18.00 bp room, 63.90 bp needed",-1
+M1,1798474388,ETH,trend,"Costs: 20.71 bp room, 64.10 bp needed",1
+M1,1798474388,BNB,trend,"Costs: 12.77 bp room, 64.10 bp needed",1
+M1,1798474448,DOGE,trend,"Costs: 26.12 bp room, 63.90 bp needed",-1
+M1,1798474626,BTC,breakout,"Costs: 18.49 bp room, 63.90 bp needed",-1
+M1,1798474806,BTC,breakout,"Costs: 21.84 bp room, 63.90 bp needed",-1
+M1,1798474806,ETH,breakout,"Costs: 23.84 bp room, 63.90 bp needed",-1
+M1,1798474806,SOL,breakout,"Costs: 24.06 bp room, 63.90 bp needed",-1
+M1,1798474868,BTC,breakout,"Costs: 21.90 bp room, 63.90 bp needed",-1
+M1,1798475108,BTC,trend,"Costs: 21.48 bp room, 63.90 bp needed",-1
+M1,1798475168,SOL,breakout,"Costs: 24.10 bp room, 63.90 bp needed",-1
+M1,1798475229,BTC,breakout,"Costs: 23.26 bp room, 63.90 bp needed",-1
+M1,1798475229,ETH,breakout,"Costs: 22.81 bp room, 63.90 bp needed",-1
+M1,1798475229,SOL,breakout,"Costs: 24.86 bp room, 63.90 bp needed",-1
+M1,1798475229,BNB,breakout,"Costs: 20.31 bp room, 63.90 bp needed",-1
+M1,1798475229,DOGE,breakout,"Costs: 24.08 bp room, 63.90 bp needed",-1
+M1,1798475229,LINK,breakout,"Costs: 15.76 bp room, 63.90 bp needed",-1
+M1,1798475229,AVAX,breakout,"Costs: 18.83 bp room, 63.90 bp needed",-1
+M1,1798475229,LTC,breakout,"Costs: 44.69 bp room, 63.90 bp needed",-1
+M1,1798475352,LTC,breakout,"Costs: 57.19 bp room, 63.90 bp needed",-1
+M1,1798475468,XRP,breakout,"Costs: 24.95 bp room, 63.90 bp needed",-1
+M1,1798475588,BNB,trend,BTC trend disagrees,1
+M1,1798475708,ETH,trend,"Costs: 21.20 bp room, 63.90 bp needed",-1
+M1,1798475708,ADA,trend,"Costs: 31.62 bp room, 63.90 bp needed",-1
+M1,1798475708,AVAX,trend,"Costs: 18.03 bp room, 63.90 bp needed",-1
+M1,1798475889,ADA,trend,"Costs: 30.42 bp room, 63.90 bp needed",-1
+M1,1798476008,ETH,trend,"Costs: 20.50 bp room, 63.90 bp needed",-1
+M1,1798476008,DOGE,trend,"Costs: 25.24 bp room, 63.90 bp needed",-1
+M1,1798476068,BNB,trend,BTC trend disagrees,1
+M1,1798476187,BNB,trend,BTC trend disagrees,1
+M1,1798476308,XRP,trend,"Costs: 21.84 bp room, 63.90 bp needed",-1
+M1,1798476308,ADA,trend,"Costs: 26.93 bp room, 63.90 bp needed",-1
+M1,1798476308,DOGE,trend,"Costs: 22.20 bp room, 63.90 bp needed",-1
+M1,1798476486,BNB,breakout,"Costs: 11.52 bp room, 64.10 bp needed",1
+M1,1798476550,BTC,breakout,"Costs: 17.59 bp room, 64.10 bp needed",1
+M1,1798476550,ETH,breakout,"Costs: 13.70 bp room, 64.10 bp needed",1
+M1,1798476550,DOGE,breakout,"Costs: 20.92 bp room, 64.10 bp needed",1
+M1,1798476606,SOL,breakout,"Costs: 16.95 bp room, 64.10 bp needed",1
+M1,1798476727,ETH,trend,"Costs: 18.51 bp room, 64.10 bp needed",1
+M1,1798476846,SOL,breakout,"Costs: 16.70 bp room, 64.10 bp needed",1
+M1,1798477086,ETH,breakout,"Costs: 18.53 bp room, 64.10 bp needed",1
+M1,1798477086,DOGE,breakout,"Costs: 20.57 bp room, 64.10 bp needed",1
+M1,1798477208,BTC,breakout,"Costs: 20.14 bp room, 64.10 bp needed",1
+M1,1798477208,ETH,breakout,"Costs: 20.98 bp room, 64.10 bp needed",1
+M1,1798477266,BTC,breakout,"Costs: 19.52 bp room, 64.10 bp needed",1
+M1,1798477266,ETH,breakout,"Costs: 20.39 bp room, 64.10 bp needed",1
+M1,1798477266,SOL,breakout,"Costs: 19.56 bp room, 64.10 bp needed",1
+M1,1798477266,BNB,breakout,"Costs: 16.78 bp room, 64.10 bp needed",1
+M1,1798477447,BTC,trend,"Costs: 14.74 bp room, 64.10 bp needed",1
+M1,1798477447,SOL,trend,"Costs: 14.48 bp room, 64.10 bp needed",1
+M1,1798477506,DOGE,trend,"Costs: 20.25 bp room, 64.10 bp needed",1
+M1,1798477626,LTC,trend,BTC trend disagrees,-1
+M1,1798477686,AVAX,trend,BTC trend disagrees,-1
+M1,1798477866,LINK,trend,BTC trend disagrees,-1
+M1,1798477866,AVAX,breakout,BTC trend disagrees,-1
+M1,1798478106,LTC,trend,BTC trend disagrees,-1
+M1,1798478647,LTC,trend,BTC trend disagrees,-1
+M1,1798478826,LTC,trend,BTC trend disagrees,-1
+M1,1798478952,XRP,trend,BTC trend disagrees,-1
+M1,1798478952,ADA,trend,BTC trend disagrees,-1
+M1,1798478952,LINK,trend,BTC trend disagrees,-1
+M1,1798478952,AVAX,trend,BTC trend disagrees,-1
+M1,1798479006,ADA,breakout,BTC trend disagrees,-1
+M1,1798479186,XRP,trend,BTC trend disagrees,-1
+M1,1798479186,XRP,breakout,BTC trend disagrees,-1
+M1,1798479186,ADA,trend,BTC trend disagrees,-1
+M1,1798479246,XRP,breakout,BTC trend disagrees,-1
+M1,1798479306,LTC,trend,BTC trend disagrees,-1
+M1,1798479366,BTC,trend,"Costs: 13.96 bp room, 64.10 bp needed",1
+M1,1798479426,ADA,trend,BTC trend disagrees,-1
+M1,1798479551,BTC,trend,"Costs: 13.95 bp room, 64.10 bp needed",1
+M1,1798479607,ETH,trend,"Costs: 13.22 bp room, 64.10 bp needed",1
+M1,1798479607,DOGE,trend,"Costs: 17.55 bp room, 64.10 bp needed",1
+M1,1798479666,XRP,trend,BTC trend disagrees,-1
+M1,1798479666,ADA,trend,BTC trend disagrees,-1
+M1,1798479846,BNB,trend,"Costs: 11.51 bp room, 64.10 bp needed",1
+M1,1798479846,ADA,trend,BTC trend disagrees,-1
+M1,1798479906,XRP,trend,BTC trend disagrees,-1
+M1,1798479966,ETH,trend,"Costs: 9.34 bp room, 64.10 bp needed",1
+M1,1798479966,SOL,trend,"Costs: 12.57 bp room, 64.10 bp needed",1
+M1,1798480086,XRP,trend,BTC trend disagrees,-1
+M1,1798480086,LTC,trend,BTC trend disagrees,-1
+M1,1798480150,BNB,breakout,BTC trend disagrees,-1
+M1,1798480150,ADA,trend,BTC trend disagrees,-1
+M1,1798480207,DOGE,breakout,BTC trend disagrees,-1
+M1,1798480326,SOL,trend,"Costs: 13.30 bp room, 64.10 bp needed",1
+M1,1798480386,LTC,trend,BTC trend disagrees,-1
+M1,1798480446,BTC,trend,"Costs: 10.78 bp room, 64.10 bp needed",1
+M1,1798480446,ETH,trend,"Costs: 12.73 bp room, 64.10 bp needed",1
+M1,1798480446,DOGE,trend,"Costs: 17.25 bp room, 64.10 bp needed",1
+M1,1798480506,SOL,breakout,"Costs: 12.55 bp room, 64.10 bp needed",1
+M1,1798480506,BNB,trend,"Costs: 7.78 bp room, 64.10 bp needed",1
+M1,1798480686,LTC,trend,BTC trend disagrees,-1
+M1,1798480749,BNB,trend,"Costs: 12.76 bp room, 64.10 bp needed",1
+M1,1798480749,AVAX,trend,BTC trend disagrees,-1
+M1,1798480866,ETH,trend,"Costs: 12.52 bp room, 64.10 bp needed",1
+M1,1798480866,XRP,breakout,"Costs: 12.57 bp room, 64.10 bp needed",1
+M1,1798480926,DOGE,trend,"Costs: 17.56 bp room, 64.10 bp needed",1
+M1,1798481106,BTC,breakout,"Costs: 12.53 bp room, 63.90 bp needed",-1
+M1,1798481106,ETH,breakout,"Costs: 13.12 bp room, 63.90 bp needed",-1
+M1,1798481106,ADA,trend,"Costs: 24.49 bp room, 63.90 bp needed",-1
+M1,1798481106,AVAX,trend,"Costs: 14.41 bp room, 63.90 bp needed",-1
+M1,1798481106,LTC,trend,"Costs: 20.46 bp room, 63.90 bp needed",-1
+M1,1798481166,LTC,breakout,"Costs: 0.00 bp room, 63.90 bp needed",-1
+M1,1798481226,BNB,trend,BTC trend disagrees,1
+M1,1798481226,DOGE,trend,BTC trend disagrees,1
+M1,1798481226,LTC,breakout,"Costs: 32.89 bp room, 63.90 bp needed",-1
+M1,1798481350,AVAX,trend,"Costs: 13.12 bp room, 63.90 bp needed",-1
+M1,1798481407,ADA,trend,BTC trend disagrees,1
+M1,1798481466,ADA,trend,BTC trend disagrees,1
+M1,1798481526,SOL,trend,"Costs: 12.32 bp room, 64.10 bp needed",1
+M1,1798481766,XRP,trend,"Costs: 14.08 bp room, 63.90 bp needed",-1
+M1,1798481887,BTC,trend,"Costs: 12.39 bp room, 64.10 bp needed",1
+M1,1798481887,ETH,trend,"Costs: 13.28 bp room, 64.10 bp needed",1
+M1,1798481887,SOL,trend,"Costs: 14.49 bp room, 64.10 bp needed",1
+M1,1798481887,BNB,trend,"Costs: 12.76 bp room, 64.10 bp needed",1
+M1,1798481887,DOGE,trend,"Costs: 15.44 bp room, 64.10 bp needed",1
+M1,1798482006,BNB,trend,"Costs: 11.82 bp room, 64.10 bp needed",1
+M1,1798482127,AVAX,trend,BTC trend disagrees,-1
+M1,1798482248,BTC,trend,"Costs: 9.12 bp room, 64.10 bp needed",1
+M1,1798482248,ETH,trend,"Costs: 9.64 bp room, 64.10 bp needed",1
+M1,1798482248,SOL,trend,"Costs: 15.45 bp room, 64.10 bp needed",1
+M1,1798482248,BNB,trend,"Costs: 12.76 bp room, 64.10 bp needed",1
+M1,1798482248,DOGE,trend,"Costs: 12.10 bp room, 64.10 bp needed",1
+M1,1798482368,BNB,trend,"Costs: 13.37 bp room, 64.10 bp needed",1
+M1,1798482368,AVAX,breakout,"Costs: 13.08 bp room, 64.10 bp needed",1
+M1,1798482426,LINK,bounce,BTC trend disagrees,-1
+M1,1798482607,BTC,trend,"Costs: 12.14 bp room, 64.10 bp needed",1
+M1,1798482607,BNB,trend,"Costs: 11.51 bp room, 64.10 bp needed",1
+M1,1798482607,DOGE,trend,"Costs: 16.04 bp room, 64.10 bp needed",1
+M1,1798482726,ADA,breakout,"Costs: 20.89 bp room, 64.10 bp needed",1
+M1,1798482846,XRP,trend,"Costs: 12.36 bp room, 64.10 bp needed",1
+M1,1798482906,LINK,trend,BTC trend disagrees,-1
+M1,1798483086,BNB,trend,BTC trend disagrees,1
+M1,1798483086,ADA,trend,BTC trend disagrees,1
+M1,1798483151,BTC,breakout,"Costs: 10.71 bp room, 63.90 bp needed",-1
+M1,1798483206,ETH,breakout,"Costs: 13.03 bp room, 63.90 bp needed",-1
+M1,1798483327,XRP,trend,BTC trend disagrees,1
+M1,1798483387,ADA,trend,BTC trend disagrees,1
+M1,1798483447,DOGE,trend,BTC trend disagrees,1
+M1,1798483506,BNB,trend,BTC trend disagrees,1
+M1,1798483566,AVAX,trend,"Costs: 10.53 bp room, 63.90 bp needed",-1
+M1,1798483626,XRP,breakout,BTC trend disagrees,1
+M1,1798483626,BNB,trend,BTC trend disagrees,1
+M1,1798483626,ADA,trend,BTC trend disagrees,1
+M1,1798483626,DOGE,trend,BTC trend disagrees,1
+M1,1798483626,AVAX,breakout,"Costs: 11.31 bp room, 63.90 bp needed",-1
+M1,1798483686,ETH,trend,BTC trend disagrees,1
+M1,1798483752,ADA,trend,BTC trend disagrees,1
+M1,1798483929,BTC,trend,"Costs: 11.10 bp room, 63.90 bp needed",-1
+M1,1798483929,BTC,breakout,"Costs: 11.10 bp room, 63.90 bp needed",-1
+M1,1798483988,BTC,breakout,"Costs: 13.17 bp room, 63.90 bp needed",-1
+M1,1798483988,ETH,breakout,"Costs: 12.43 bp room, 63.90 bp needed",-1
+M1,1798483988,BNB,breakout,"Costs: 10.91 bp room, 63.90 bp needed",-1
+M1,1798483988,DOGE,breakout,"Costs: 16.98 bp room, 63.90 bp needed",-1
+M1,1798483988,LINK,breakout,"Costs: 14.24 bp room, 63.90 bp needed",-1
+M1,1798483988,AVAX,breakout,"Costs: 12.36 bp room, 63.90 bp needed",-1
+M1,1798483988,LTC,trend,"Costs: 21.99 bp room, 63.90 bp needed",-1
+M1,1798484167,XRP,breakout,"Costs: 19.14 bp room, 63.90 bp needed",-1
+M1,1798484287,ETH,trend,"Costs: 13.60 bp room, 63.90 bp needed",-1
+M1,1798484287,XRP,breakout,"Costs: 19.52 bp room, 63.90 bp needed",-1
+M1,1798484353,DOGE,trend,"Costs: 17.91 bp room, 63.90 bp needed",-1
+M1,1798484409,XRP,trend,BTC trend disagrees,1
+M1,1798484526,SOL,trend,BTC trend disagrees,1
+M1,1798484587,DOGE,trend,"Costs: 20.32 bp room, 63.90 bp needed",-1
+M1,1798484646,ETH,trend,"Costs: 15.05 bp room, 63.90 bp needed",-1
+M1,1798484827,SOL,trend,BTC trend disagrees,1
+M1,1798484886,ETH,trend,"Costs: 13.24 bp room, 63.90 bp needed",-1
+M1,1798484886,ADA,trend,"Costs: 23.38 bp room, 63.90 bp needed",-1
+M1,1798484886,LTC,trend,"Costs: 14.79 bp room, 63.90 bp needed",-1
+M1,1798484951,BNB,trend,"Costs: 14.03 bp room, 63.90 bp needed",-1
+M1,1798484951,LINK,breakout,"Costs: 14.84 bp room, 63.90 bp needed",-1
+M1,1798484951,AVAX,breakout,"Costs: 11.60 bp room, 63.90 bp needed",-1
+M1,1798485006,LTC,breakout,"Costs: 16.98 bp room, 63.90 bp needed",-1
+M1,1798485066,LTC,breakout,"Costs: 2.91 bp room, 63.90 bp needed",-1
+M1,1798485127,ADA,breakout,"Costs: 22.23 bp room, 63.90 bp needed",-1
+M1,1798485127,LTC,breakout,"Costs: 30.28 bp room, 63.90 bp needed",-1
+M1,1798485186,LINK,breakout,"Costs: 15.04 bp room, 63.90 bp needed",-1
+M1,1798485307,SOL,trend,BTC trend disagrees,1
+M1,1798485426,SOL,trend,BTC trend disagrees,1
+M1,1798485486,ETH,breakout,"Costs: 14.50 bp room, 64.10 bp needed",1
+M1,1798485486,XRP,trend,"Costs: 14.99 bp room, 64.10 bp needed",1
+M1,1798485606,ETH,trend,"Costs: 14.63 bp room, 64.10 bp needed",1
+M1,1798485726,ADA,trend,"Costs: 15.16 bp room, 63.90 bp needed",-1
+M1,1798485726,DOGE,trend,"Costs: 17.28 bp room, 63.90 bp needed",-1
+M1,1798485786,XRP,trend,"Costs: 6.74 bp room, 64.10 bp needed",1
+M1,1798485846,ETH,breakout,"Costs: 15.89 bp room, 64.10 bp needed",1
+M1,1798486026,ADA,trend,BTC trend disagrees,-1
+M1,1798486026,DOGE,trend,BTC trend disagrees,-1
+M1,1798486026,AVAX,trend,BTC trend disagrees,-1
+M1,1798486086,LINK,trend,BTC trend disagrees,-1
+M1,1798486149,BNB,trend,"Costs: 12.15 bp room, 63.90 bp needed",-1
+M1,1798486149,ADA,trend,"Costs: 21.01 bp room, 63.90 bp needed",-1
+M1,1798486266,BTC,trend,"Costs: 8.63 bp room, 63.90 bp needed",-1
+M1,1798486326,XRP,trend,"Costs: 9.18 bp room, 64.10 bp needed",1
+M1,1798486506,ADA,trend,BTC trend disagrees,-1
+M1,1798486566,LINK,trend,BTC trend disagrees,-1
+M1,1798486566,AVAX,trend,BTC trend disagrees,-1
+M1,1798486626,BNB,trend,"Costs: 10.28 bp room, 63.90 bp needed",-1
+M1,1798486626,ADA,trend,"Costs: 24.53 bp room, 63.90 bp needed",-1
+M1,1798486686,XRP,trend,"Costs: 10.12 bp room, 64.10 bp needed",1
+M1,1798486750,BNB,trend,"Costs: 10.28 bp room, 64.10 bp needed",1
+M1,1798486750,ADA,trend,BTC trend disagrees,-1
+M1,1798486750,LINK,trend,BTC trend disagrees,-1
+M1,1798486806,AVAX,trend,BTC trend disagrees,-1
+M1,1798486866,XRP,trend,"Costs: 11.99 bp room, 64.10 bp needed",1
+M1,1798486866,BNB,trend,"Costs: 7.78 bp room, 64.10 bp needed",1
+M1,1798486986,XRP,trend,"Costs: 13.49 bp room, 64.10 bp needed",1
+M1,1798487046,ADA,trend,BTC trend disagrees,-1
+M1,1798487046,LINK,trend,BTC trend disagrees,-1
+M1,1798487106,AVAX,trend,BTC trend disagrees,-1
+M1,1798487166,XRP,breakout,BTC trend disagrees,-1
+M1,1798487226,BTC,trend,"Costs: 5.97 bp room, 63.90 bp needed",-1
+M1,1798487226,BTC,breakout,"Costs: 5.97 bp room, 63.90 bp needed",-1
+M1,1798487226,ADA,breakout,"Costs: 19.86 bp room, 63.90 bp needed",-1
+M1,1798487226,LTC,breakout,"Costs: 20.78 bp room, 63.90 bp needed",-1
+M1,1798487286,SOL,trend,BTC trend disagrees,1
+M1,1798487353,AVAX,trend,"Costs: 10.04 bp room, 63.90 bp needed",-1
+M1,1798487406,XRP,trend,BTC trend disagrees,1
+M1,1798487466,BNB,trend,"Costs: 11.52 bp room, 64.10 bp needed",1
+M1,1798487586,BTC,breakout,"Costs: 7.20 bp room, 64.10 bp needed",1
+M1,1798487706,ADA,trend,BTC trend disagrees,-1
+M1,1798487886,BTC,trend,"Costs: 10.49 bp room, 64.10 bp needed",1
+M1,1798487886,ADA,trend,BTC trend disagrees,-1
+M1,1798487951,BTC,trend,"Costs: 11.29 bp room, 64.10 bp needed",1
+M1,1798487951,BNB,trend,"Costs: 11.83 bp room, 64.10 bp needed",1
+M1,1798488066,BTC,breakout,"Costs: 11.76 bp room, 64.10 bp needed",1
+M1,1798488066,SOL,breakout,"Costs: 13.01 bp room, 64.10 bp needed",1
+M1,1798488066,XRP,breakout,"Costs: 15.34 bp room, 64.10 bp needed",1
+M1,1798488066,BNB,breakout,"Costs: 9.95 bp room, 64.10 bp needed",1
+M1,1798488126,DOGE,trend,BTC trend disagrees,-1
+M1,1798488186,BTC,breakout,"Costs: 14.12 bp room, 64.10 bp needed",1
+M1,1798488186,ETH,breakout,"Costs: 18.20 bp room, 64.10 bp needed",1
+M1,1798488186,SOL,breakout,"Costs: 16.36 bp room, 64.10 bp needed",1
+M1,1798488186,XRP,breakout,"Costs: 19.06 bp room, 64.10 bp needed",1
+M1,1798488186,BNB,breakout,"Costs: 12.12 bp room, 64.10 bp needed",1
+M1,1798488186,ADA,breakout,"Costs: 26.78 bp room, 64.10 bp needed",1
+M1,1798488247,BNB,breakout,"Costs: 13.66 bp room, 64.10 bp needed",1
+M1,1798488306,SOL,breakout,"Costs: 23.72 bp room, 64.10 bp needed",1
+M1,1798488306,XRP,breakout,"Costs: 20.32 bp room, 64.10 bp needed",1
+M1,1798488306,BNB,breakout,"Costs: 16.74 bp room, 64.10 bp needed",1
+M1,1798488306,AVAX,trend,"Costs: 19.69 bp room, 64.10 bp needed",1
+M1,1798488366,DOGE,bounce,BTC trend disagrees,-1
+M1,1798488366,LINK,bounce,BTC trend disagrees,-1
+M1,1798488486,ADA,trend,"Costs: 30.25 bp room, 64.10 bp needed",1
+M1,1798489026,LTC,trend,BTC trend disagrees,-1
+M1,1798489446,ETH,breakout,"Costs: 15.50 bp room, 64.10 bp needed",1
+M1,1798489446,XRP,breakout,"Costs: 15.27 bp room, 64.10 bp needed",1
+M1,1798489446,DOGE,breakout,"Costs: 18.13 bp room, 64.10 bp needed",1
+M1,1798489446,LTC,breakout,"Costs: 22.42 bp room, 64.10 bp needed",1
+M1,1798489506,BTC,breakout,"Costs: 13.20 bp room, 64.10 bp needed",1
+M1,1798489506,XRP,breakout,"Costs: 16.19 bp room, 64.10 bp needed",1
+M1,1798489506,DOGE,breakout,"Costs: 17.20 bp room, 64.10 bp needed",1
+M1,1798489566,DOGE,trend,"Costs: 18.73 bp room, 64.10 bp needed",1
+M1,1798489566,LINK,trend,"Costs: 21.75 bp room, 64.10 bp needed",1
+M1,1798489927,ADA,trend,"Costs: 27.92 bp room, 64.10 bp needed",1
+M1,1798490286,ETH,trend,"Costs: 15.47 bp room, 64.10 bp needed",1
+M1,1798490351,BTC,trend,"Costs: 14.54 bp room, 64.10 bp needed",1
+M1,1798490351,BNB,trend,"Costs: 10.87 bp room, 64.10 bp needed",1
+M1,1798490351,LINK,trend,"Costs: 18.98 bp room, 64.10 bp needed",1
+M1,1798490351,AVAX,trend,"Costs: 12.81 bp room, 64.10 bp needed",1
+M1,1798490527,DOGE,trend,BTC trend disagrees,-1
+M1,1798490586,ETH,trend,"Costs: 12.33 bp room, 64.10 bp needed",1
+M1,1798490706,ADA,breakout,BTC trend disagrees,-1
+M1,1798490826,XRP,trend,"Costs: 9.53 bp room, 64.10 bp needed",1
+M1,1798490887,BTC,trend,"Costs: 10.47 bp room, 64.10 bp needed",1
+M1,1798491070,LINK,breakout,BTC trend disagrees,-1
+M1,1798491126,XRP,breakout,"Costs: 14.23 bp room, 63.90 bp needed",-1
+M1,1798491126,BNB,breakout,"Costs: 8.72 bp room, 63.90 bp needed",-1
+M1,1798491126,ADA,breakout,"Costs: 15.20 bp room, 63.90 bp needed",-1
+M1,1798491126,LINK,breakout,"Costs: 13.86 bp room, 63.90 bp needed",-1
+M1,1798491126,AVAX,breakout,"Costs: 10.02 bp room, 63.90 bp needed",-1
+M1,1798491186,BTC,breakout,"Costs: 11.22 bp room, 63.90 bp needed",-1
+M1,1798491186,XRP,breakout,"Costs: 14.61 bp room, 63.90 bp needed",-1
+M1,1798491186,DOGE,breakout,"Costs: 15.54 bp room, 63.90 bp needed",-1
+M1,1798491186,AVAX,breakout,"Costs: 10.80 bp room, 63.90 bp needed",-1
+M1,1798491246,BNB,breakout,"Costs: 10.28 bp room, 63.90 bp needed",-1
+M1,1798491246,ADA,trend,"Costs: 26.98 bp room, 63.90 bp needed",-1
+M1,1798491246,ADA,breakout,"Costs: 26.98 bp room, 63.90 bp needed",-1
+M1,1798491246,LINK,trend,"Costs: 13.87 bp room, 63.90 bp needed",-1
+M1,1798491306,SOL,bounce,BTC trend disagrees,1
+M1,1798491306,BNB,bounce,BTC trend disagrees,1
+M1,1798491366,ADA,breakout,"Costs: 28.17 bp room, 63.90 bp needed",-1
+M1,1798491426,ETH,trend,BTC trend disagrees,1
+M1,1798491487,BTC,trend,"Costs: 13.95 bp room, 64.10 bp needed",1
+M1,1798491487,XRP,trend,"Costs: 19.06 bp room, 64.10 bp needed",1
+M1,1798491487,LTC,breakout,"Costs: 18.39 bp room, 64.10 bp needed",1
+M1,1798491608,BTC,breakout,"Costs: 14.76 bp room, 64.10 bp needed",1
+M1,1798491608,ETH,breakout,"Costs: 14.56 bp room, 64.10 bp needed",1
+M1,1798491608,BNB,trend,"Costs: 13.98 bp room, 64.10 bp needed",1
+M1,1798491608,LTC,breakout,"Costs: 20.17 bp room, 64.10 bp needed",1
+M1,1798491667,AVAX,trend,"Costs: 19.50 bp room, 64.10 bp needed",1
+M1,1798491667,LTC,bounce,BTC trend disagrees,-1
+M1,1798491727,SOL,trend,"Costs: 19.01 bp room, 64.10 bp needed",1
+M1,1798491727,XRP,trend,"Costs: 20.37 bp room, 64.10 bp needed",1
+M1,1798491727,LINK,trend,"Costs: 22.01 bp room, 64.10 bp needed",1
+M1,1798491847,AVAX,trend,"Costs: 20.51 bp room, 64.10 bp needed",1
+M1,1798491966,AVAX,trend,"Costs: 22.05 bp room, 64.10 bp needed",1
+M1,1798492029,ETH,breakout,"Costs: 20.76 bp room, 64.10 bp needed",1
+M1,1798492089,ETH,breakout,"Costs: 23.41 bp room, 64.10 bp needed",1
+M1,1798492089,LTC,breakout,"Costs: 29.87 bp room, 64.10 bp needed",1
+M1,1798492206,DOGE,trend,BTC trend disagrees,-1
+M1,1798492269,LINK,trend,"Costs: 25.31 bp room, 64.10 bp needed",1
+M1,1798492328,DOGE,trend,BTC trend disagrees,-1
+M1,1798492568,BTC,trend,"Costs: 17.08 bp room, 64.10 bp needed",1
+M1,1798492568,BTC,breakout,"Costs: 17.08 bp room, 64.10 bp needed",1
+M1,1798492568,ETH,breakout,"Costs: 23.26 bp room, 64.10 bp needed",1
+M1,1798492568,SOL,breakout,"Costs: 26.39 bp room, 64.10 bp needed",1
+M1,1798492568,XRP,breakout,"Costs: 25.13 bp room, 64.10 bp needed",1
+M1,1798492568,BNB,breakout,"Costs: 19.83 bp room, 64.10 bp needed",1
+M1,1798492568,DOGE,breakout,"Costs: 29.73 bp room, 64.10 bp needed",1
+M1,1798492568,LINK,trend,"Costs: 27.34 bp room, 64.10 bp needed",1
+M1,1798492568,LINK,breakout,"Costs: 27.34 bp room, 64.10 bp needed",1
+M1,1798492568,AVAX,breakout,"Costs: 25.56 bp room, 64.10 bp needed",1
+M1,1798492807,LTC,trend,"Costs: 29.54 bp room, 64.10 bp needed",1
+M1,1798492870,ETH,breakout,"Costs: 17.67 bp room, 64.10 bp needed",1
+M1,1798492926,BTC,breakout,"Costs: 19.80 bp room, 64.10 bp needed",1
+M1,1798492926,ETH,breakout,"Costs: 27.44 bp room, 64.10 bp needed",1
+M1,1798492926,BNB,breakout,"Costs: 19.49 bp room, 64.10 bp needed",1
+M1,1798493226,BTC,breakout,"Costs: 23.86 bp room, 64.10 bp needed",1
+M1,1798493226,DOGE,breakout,"Costs: 30.23 bp room, 64.10 bp needed",1
+M1,1798493467,DOGE,trend,BTC trend disagrees,-1
+M1,1798493890,DOGE,trend,BTC trend disagrees,-1
+M1,1798494009,LTC,trend,"Costs: 22.35 bp room, 64.10 bp needed",1
+M1,1798494070,LINK,trend,"Costs: 8.99 bp room, 64.10 bp needed",1
+M1,1798494070,AVAX,trend,"Costs: 13.29 bp room, 64.10 bp needed",1
+M1,1798494128,XRP,trend,"Costs: 12.48 bp room, 64.10 bp needed",1
+M1,1798494308,DOGE,trend,BTC trend disagrees,-1
+M1,1798494608,SOL,bounce,"Costs: 13.74 bp room, 64.10 bp needed",1
+M1,1798494790,BTC,breakout,"Costs: 11.98 bp room, 63.90 bp needed",-1
+M1,1798494790,SOL,breakout,"Costs: 13.27 bp room, 63.90 bp needed",-1
+M1,1798494790,ADA,trend,"Costs: 19.84 bp room, 63.90 bp needed",-1
+M1,1798495030,ADA,trend,BTC trend disagrees,-1
+M1,1798495030,LTC,trend,"Costs: 15.51 bp room, 64.10 bp needed",1
+M1,1798495209,ADA,trend,"Costs: 18.67 bp room, 63.90 bp needed",-1
+M1,1798495388,ADA,breakout,"Costs: 16.37 bp room, 63.90 bp needed",-1
+M1,1798495508,LTC,trend,"Costs: 17.30 bp room, 64.10 bp needed",1
+M1,1798495568,ADA,trend,BTC trend disagrees,-1
+M1,1798495629,BTC,trend,"Costs: 11.13 bp room, 64.10 bp needed",1
+M1,1798495629,BTC,breakout,"Costs: 11.13 bp room, 64.10 bp needed",1
+M1,1798495629,ETH,trend,"Costs: 12.85 bp room, 64.10 bp needed",1
+M1,1798495629,SOL,trend,"Costs: 13.24 bp room, 64.10 bp needed",1
+M1,1798495629,XRP,trend,"Costs: 13.42 bp room, 64.10 bp needed",1
+M1,1798495629,BNB,trend,"Costs: 10.85 bp room, 64.10 bp needed",1
+M1,1798495629,LINK,trend,"Costs: 12.63 bp room, 64.10 bp needed",1
+M1,1798495629,LINK,breakout,"Costs: 12.63 bp room, 64.10 bp needed",1
+M1,1798495690,BTC,breakout,"Costs: 11.23 bp room, 64.10 bp needed",1
+M1,1798495752,ADA,trend,BTC trend disagrees,-1
+M1,1798495809,BTC,trend,"Costs: 9.90 bp room, 64.10 bp needed",1
+M1,1798495809,ETH,trend,"Costs: 8.96 bp room, 64.10 bp needed",1
+M1,1798495809,SOL,trend,"Costs: 10.59 bp room, 64.10 bp needed",1
+M1,1798495809,BNB,trend,"Costs: 12.09 bp room, 64.10 bp needed",1
+M1,1798495809,LINK,trend,"Costs: 9.77 bp room, 64.10 bp needed",1
+M1,1798495868,BTC,breakout,"Costs: 12.68 bp room, 64.10 bp needed",1
+M1,1798495868,LINK,breakout,"Costs: 11.86 bp room, 64.10 bp needed",1
+M1,1798495868,AVAX,trend,"Costs: 14.59 bp room, 64.10 bp needed",1
+M1,1798495988,ADA,trend,BTC trend disagrees,-1
+M1,1798495988,DOGE,trend,BTC trend disagrees,-1
+M1,1798496048,SOL,trend,"Costs: 15.65 bp room, 64.10 bp needed",1
+M1,1798496048,BNB,trend,"Costs: 12.09 bp room, 64.10 bp needed",1
+M1,1798496048,LINK,trend,"Costs: 15.13 bp room, 64.10 bp needed",1
+M1,1798496048,LTC,trend,"Costs: 21.99 bp room, 64.10 bp needed",1
+M1,1798496168,ADA,trend,"Costs: 23.34 bp room, 63.90 bp needed",-1
+M1,1798496229,LTC,breakout,"Costs: 22.41 bp room, 63.90 bp needed",-1
+M1,1798496288,LTC,breakout,"Costs: 24.58 bp room, 63.90 bp needed",-1
+M1,1798496350,ETH,trend,"Costs: 14.22 bp room, 64.10 bp needed",1
+M1,1798496350,SOL,trend,"Costs: 16.36 bp room, 64.10 bp needed",1
+M1,1798496350,XRP,trend,"Costs: 17.70 bp room, 64.10 bp needed",1
+M1,1798496350,BNB,trend,"Costs: 10.85 bp room, 64.10 bp needed",1
+M1,1798496350,LINK,trend,"Costs: 15.71 bp room, 64.10 bp needed",1
+M1,1798496587,XRP,trend,BTC trend disagrees,1
+M1,1798496649,SOL,trend,BTC trend disagrees,1
+M1,1798496890,SOL,trend,BTC trend disagrees,1
+M1,1798496890,XRP,trend,BTC trend disagrees,1
+M1,1798496890,BNB,trend,BTC trend disagrees,1
+M1,1798496890,LINK,trend,BTC trend disagrees,1
+M1,1798496890,AVAX,trend,BTC trend disagrees,1
+M1,1798496890,LTC,trend,BTC trend disagrees,1
+M1,1798497066,BTC,breakout,"Costs: 13.33 bp room, 63.90 bp needed",-1
+M1,1798497066,DOGE,trend,"Costs: 15.21 bp room, 63.90 bp needed",-1
+M1,1798497127,BTC,breakout,"Costs: 14.38 bp room, 63.90 bp needed",-1
+M1,1798497127,ADA,trend,"Costs: 18.69 bp room, 63.90 bp needed",-1
+M1,1798497306,AVAX,trend,BTC trend disagrees,1
+M1,1798497366,SOL,trend,BTC trend disagrees,1
+M1,1798497366,XRP,trend,BTC trend disagrees,1
+M1,1798497428,ADA,breakout,BTC trend disagrees,1
+M1,1798497428,DOGE,breakout,BTC trend disagrees,1
+M1,1798497428,LINK,trend,BTC trend disagrees,1
+M1,1798497553,ETH,trend,BTC trend disagrees,1
+M1,1798497553,SOL,breakout,BTC trend disagrees,1
+M1,1798497553,BNB,trend,BTC trend disagrees,1
+M1,1798497553,DOGE,breakout,BTC trend disagrees,1
+M1,1798497553,AVAX,breakout,BTC trend disagrees,1
+M1,1798497669,ADA,trend,"Costs: 24.43 bp room, 64.10 bp needed",1
+M1,1798497789,SOL,breakout,"Costs: 18.72 bp room, 64.10 bp needed",1
+M1,1798497789,ADA,breakout,"Costs: 23.23 bp room, 64.10 bp needed",1
+M1,1798497849,DOGE,trend,BTC trend disagrees,-1
+M1,1798497849,LINK,breakout,"Costs: 20.06 bp room, 64.10 bp needed",1
+M1,1798498270,BTC,trend,"Costs: 15.98 bp room, 64.10 bp needed",1
+M1,1798498270,BTC,breakout,"Costs: 15.98 bp room, 64.10 bp needed",1
+M1,1798498270,LTC,trend,"Costs: 14.75 bp room, 64.10 bp needed",1
+M1,1798498329,XRP,breakout,"Costs: 15.77 bp room, 64.10 bp needed",1
+M1,1798498329,BNB,breakout,"Costs: 12.37 bp room, 64.10 bp needed",1
+M1,1798498329,DOGE,breakout,"Costs: 22.69 bp room, 64.10 bp needed",1
+M1,1798498686,DOGE,trend,"Costs: 20.27 bp room, 64.10 bp needed",1
+M1,1798498751,BTC,trend,"Costs: 16.32 bp room, 64.10 bp needed",1
+M1,1798498866,BTC,breakout,"Costs: 20.67 bp room, 63.90 bp needed",-1
+M1,1798498866,ADA,breakout,"Costs: 20.99 bp room, 63.90 bp needed",-1
+M1,1798498927,SOL,trend,BTC trend disagrees,1
+M1,1798498927,XRP,trend,BTC trend disagrees,1
+M1,1798498927,BNB,trend,BTC trend disagrees,1
+M1,1798498927,LINK,trend,BTC trend disagrees,1
+M1,1798498986,AVAX,breakout,"Costs: 20.24 bp room, 63.90 bp needed",-1
+M1,1798499046,AVAX,breakout,"Costs: 21.01 bp room, 63.90 bp needed",-1
+M1,1798499106,ETH,trend,BTC trend disagrees,1
+M1,1798499226,BTC,trend,"Costs: 22.69 bp room, 64.10 bp needed",1
+M1,1798499226,BNB,trend,"Costs: 17.66 bp room, 64.10 bp needed",1
+M1,1798499226,LTC,trend,"Costs: 21.97 bp room, 64.10 bp needed",1
+M1,1798499286,ADA,trend,"Costs: 20.96 bp room, 64.10 bp needed",1
+M1,1798499355,BNB,trend,"Costs: 16.11 bp room, 64.10 bp needed",1
+M1,1798499355,AVAX,trend,"Costs: 17.66 bp room, 64.10 bp needed",1
+M1,1798499410,LTC,breakout,"Costs: 23.37 bp room, 64.10 bp needed",1
+M1,1798499469,LTC,breakout,"Costs: 23.35 bp room, 64.10 bp needed",1
+M1,1798499649,LTC,breakout,"Costs: 21.54 bp room, 64.10 bp needed",1
+M1,1798499831,XRP,breakout,"Costs: 12.98 bp room, 64.10 bp needed",1
+M1,1798499952,ETH,breakout,"Costs: 14.81 bp room, 64.10 bp needed",1
+M1,1798499952,XRP,breakout,"Costs: 13.16 bp room, 64.10 bp needed",1
+M1,1798500069,ADA,trend,"Costs: 10.47 bp room, 64.10 bp needed",1
+M1,1798500190,ETH,breakout,"Costs: 12.19 bp room, 64.10 bp needed",1
+M1,1798500190,SOL,breakout,"Costs: 14.81 bp room, 64.10 bp needed",1
+M1,1798500190,XRP,breakout,"Costs: 12.22 bp room, 64.10 bp needed",1
+M1,1798500190,BNB,breakout,"Costs: 10.51 bp room, 64.10 bp needed",1
+M1,1798500190,DOGE,breakout,"Costs: 15.40 bp room, 64.10 bp needed",1
+M1,1798500190,LINK,breakout,"Costs: 16.53 bp room, 64.10 bp needed",1
+M1,1798500309,SOL,breakout,"Costs: 15.53 bp room, 64.10 bp needed",1
+M1,1798500309,DOGE,breakout,"Costs: 10.86 bp room, 64.10 bp needed",1
+M1,1798500670,BTC,breakout,"Costs: 15.93 bp room, 64.10 bp needed",1
+M1,1798500670,ETH,breakout,"Costs: 10.78 bp room, 64.10 bp needed",1
+M1,1798500670,SOL,breakout,"Costs: 14.01 bp room, 64.10 bp needed",1
+M1,1798500670,XRP,breakout,"Costs: 12.36 bp room, 64.10 bp needed",1
+M1,1798500670,BNB,breakout,"Costs: 11.09 bp room, 64.10 bp needed",1
+M1,1798500670,ADA,breakout,"Costs: 23.12 bp room, 64.10 bp needed",1
+M1,1798500670,DOGE,breakout,"Costs: 16.51 bp room, 64.10 bp needed",1
+M1,1798500670,LINK,breakout,"Costs: 16.79 bp room, 64.10 bp needed",1
+M1,1798500670,AVAX,breakout,"Costs: 6.85 bp room, 64.10 bp needed",1
+M1,1798500670,LTC,breakout,"Costs: 21.47 bp room, 64.10 bp needed",1
+M1,1798501566,LINK,breakout,"Costs: 27.64 bp room, 64.10 bp needed",1
+M1,1798501626,ETH,breakout,"Costs: 20.24 bp room, 64.10 bp needed",1
+M1,1798501626,LINK,breakout,"Costs: 26.30 bp room, 64.10 bp needed",1
+M1,1798502354,LTC,trend,"Costs: 31.16 bp room, 64.10 bp needed",1
+M1,1798503069,XRP,bounce,"Costs: 16.90 bp room, 64.10 bp needed",1
+M1,1798503069,AVAX,bounce,"Costs: 17.57 bp room, 64.10 bp needed",1
+M1,1798503128,ADA,bounce,"Costs: 24.39 bp room, 64.10 bp needed",1
+M1,1798503188,ETH,trend,"Costs: 20.26 bp room, 64.10 bp needed",1
+M1,1798503249,BTC,trend,"Costs: 18.90 bp room, 64.10 bp needed",1
+M1,1798503249,SOL,trend,"Costs: 21.43 bp room, 64.10 bp needed",1
+M1,1798503249,DOGE,trend,"Costs: 21.69 bp room, 64.10 bp needed",1
+M1,1798503249,LINK,trend,"Costs: 20.23 bp room, 64.10 bp needed",1
+M1,1798503788,BTC,trend,"Costs: 14.87 bp room, 64.10 bp needed",1
+M1,1798503788,ETH,trend,"Costs: 18.47 bp room, 64.10 bp needed",1
+M1,1798504029,BTC,trend,"Costs: 14.52 bp room, 64.10 bp needed",1
+M1,1798504029,ETH,trend,"Costs: 17.64 bp room, 64.10 bp needed",1
+M1,1798504154,BNB,trend,"Costs: 12.05 bp room, 64.10 bp needed",1
+M1,1798504327,BTC,trend,"Costs: 15.50 bp room, 64.10 bp needed",1
+M1,1798504327,ETH,trend,"Costs: 13.89 bp room, 64.10 bp needed",1
+M1,1798504327,SOL,trend,"Costs: 16.21 bp room, 64.10 bp needed",1
+M1,1798504327,XRP,trend,"Costs: 13.89 bp room, 64.10 bp needed",1
+M1,1798504327,BNB,trend,"Costs: 13.28 bp room, 64.10 bp needed",1
+M1,1798504327,BNB,breakout,"Costs: 13.28 bp room, 64.10 bp needed",1
+M1,1798504327,ADA,trend,"Costs: 6.95 bp room, 64.10 bp needed",1
+M1,1798504327,DOGE,trend,"Costs: 17.18 bp room, 64.10 bp needed",1
+M1,1798504327,LINK,trend,"Costs: 15.14 bp room, 64.10 bp needed",1
+M1,1798504327,LTC,trend,"Costs: 23.35 bp room, 64.10 bp needed",1
+M1,1798504446,SOL,trend,"Costs: 14.06 bp room, 64.10 bp needed",1
+M1,1798504446,XRP,trend,"Costs: 11.67 bp room, 64.10 bp needed",1
+M1,1798504506,LINK,trend,"Costs: 15.34 bp room, 64.10 bp needed",1
+M1,1798504566,ADA,trend,"Costs: 20.87 bp room, 64.10 bp needed",1
+M1,1798504687,XRP,trend,"Costs: 16.30 bp room, 64.10 bp needed",1
+M1,1798504687,BNB,trend,"Costs: 12.35 bp room, 64.10 bp needed",1
+M1,1798504687,ADA,trend,"Costs: 25.51 bp room, 64.10 bp needed",1
+M1,1798504687,LTC,trend,"Costs: 23.37 bp room, 64.10 bp needed",1
+M1,1798504753,SOL,trend,"Costs: 17.88 bp room, 64.10 bp needed",1
+M1,1798504866,XRP,trend,"Costs: 16.49 bp room, 64.10 bp needed",1
+M1,1798504866,ADA,trend,"Costs: 26.67 bp room, 64.10 bp needed",1
+M1,1798504926,LTC,trend,"Costs: 23.73 bp room, 64.10 bp needed",1
+M1,1798505046,BTC,trend,"Costs: 15.14 bp room, 64.10 bp needed",1
+M1,1798505046,XRP,trend,"Costs: 16.31 bp room, 64.10 bp needed",1
+M1,1798505106,SOL,trend,"Costs: 18.35 bp room, 64.10 bp needed",1
+M1,1798505226,XRP,trend,"Costs: 13.53 bp room, 64.10 bp needed",1
+M1,1798505348,BTC,trend,"Costs: 16.28 bp room, 64.10 bp needed",1
+M1,1798505406,ETH,trend,"Costs: 14.79 bp room, 64.10 bp needed",1
+M1,1798505527,XRP,trend,"Costs: 12.60 bp room, 64.10 bp needed",1
+M1,1798505648,XRP,trend,"Costs: 13.16 bp room, 64.10 bp needed",1
+M1,1798505766,BTC,trend,"Costs: 13.42 bp room, 64.10 bp needed",1
+M1,1798505827,XRP,breakout,BTC trend disagrees,-1
+M1,1798505827,BNB,breakout,BTC trend disagrees,-1
+M1,1798505950,LINK,breakout,BTC trend disagrees,-1
+M1,1798505950,AVAX,breakout,BTC trend disagrees,-1
+M1,1798506014,XRP,breakout,BTC trend disagrees,-1
+M1,1798506066,XRP,bounce,"Costs: 13.01 bp room, 64.10 bp needed",1
+M1,1798506066,DOGE,bounce,"Costs: 14.52 bp room, 64.10 bp needed",1
+M1,1798506066,LTC,trend,"Costs: 19.05 bp room, 64.10 bp needed",1
+M1,1798506186,SOL,breakout,BTC trend disagrees,-1
+M1,1798506186,ADA,breakout,BTC trend disagrees,-1
+M1,1798506246,LINK,breakout,"Costs: 16.76 bp room, 63.90 bp needed",-1
+M1,1798506246,AVAX,breakout,"Costs: 14.06 bp room, 63.90 bp needed",-1
+M1,1798506306,SOL,bounce,"Costs: 16.27 bp room, 64.10 bp needed",1
+M1,1798506306,LINK,bounce,"Costs: 16.17 bp room, 64.10 bp needed",1
+M1,1798506306,LTC,trend,"Costs: 21.21 bp room, 64.10 bp needed",1
+M1,1798506426,ETH,trend,"Costs: 19.80 bp room, 64.10 bp needed",1
+M1,1798506426,ADA,trend,"Costs: 31.31 bp room, 64.10 bp needed",1
+M1,1798506486,BTC,trend,"Costs: 16.55 bp room, 64.10 bp needed",1
+M1,1798506486,SOL,trend,"Costs: 19.80 bp room, 64.10 bp needed",1
+M1,1798506486,XRP,trend,"Costs: 20.04 bp room, 64.10 bp needed",1
+M1,1798506486,BNB,trend,"Costs: 10.82 bp room, 64.10 bp needed",1
+M1,1798506486,DOGE,trend,"Costs: 19.33 bp room, 64.10 bp needed",1
+M1,1798506486,LINK,trend,"Costs: 16.66 bp room, 64.10 bp needed",1
+M1,1798506486,AVAX,trend,"Costs: 16.29 bp room, 64.10 bp needed",1
+M1,1798506666,ETH,trend,"Costs: 0.00 bp room, 64.10 bp needed",1
+M1,1798506666,SOL,trend,"Costs: 0.00 bp room, 64.10 bp needed",1
+M1,1798506666,BNB,trend,"Costs: 6.80 bp room, 64.10 bp needed",1
+M1,1798506666,LINK,trend,"Costs: 0.00 bp room, 64.10 bp needed",1
+M1,1798506666,AVAX,trend,"Costs: 0.00 bp room, 64.10 bp needed",1
+M1,1798506727,BTC,trend,"Costs: 27.83 bp room, 64.10 bp needed",1
+M1,1798506727,BTC,breakout,"Costs: 27.83 bp room, 64.10 bp needed",1
+M1,1798506727,ETH,breakout,"Costs: 30.15 bp room, 64.10 bp needed",1
+M1,1798506727,SOL,breakout,"Costs: 27.57 bp room, 64.10 bp needed",1
+M1,1798506727,XRP,trend,"Costs: 28.67 bp room, 64.10 bp needed",1
+M1,1798506727,XRP,breakout,"Costs: 28.67 bp room, 64.10 bp needed",1
+M1,1798506727,BNB,breakout,"Costs: 20.98 bp room, 64.10 bp needed",1
+M1,1798506727,ADA,breakout,"Costs: 43.92 bp room, 64.10 bp needed",1
+M1,1798506727,DOGE,trend,"Costs: 30.13 bp room, 64.10 bp needed",1
+M1,1798506727,DOGE,breakout,"Costs: 30.13 bp room, 64.10 bp needed",1
+M1,1798506727,LINK,breakout,"Costs: 30.24 bp room, 64.10 bp needed",1
+M1,1798506727,AVAX,breakout,"Costs: 27.43 bp room, 64.10 bp needed",1
+M1,1798506966,LTC,trend,"Costs: 35.17 bp room, 64.10 bp needed",1
+M1,1798507630,BNB,trend,"Costs: 17.30 bp room, 64.10 bp needed",1
+M1,1798507690,ETH,trend,"Costs: 19.95 bp room, 64.10 bp needed",1
+M1,1798507867,BTC,trend,"Costs: 17.31 bp room, 64.10 bp needed",1
+M1,1798507867,ETH,trend,"Costs: 18.39 bp room, 64.10 bp needed",1
+M1,1798507867,BNB,trend,"Costs: 15.76 bp room, 64.10 bp needed",1
+M1,1798508226,BTC,trend,"Costs: 15.72 bp room, 64.10 bp needed",1
+M1,1798508406,BTC,trend,"Costs: 16.33 bp room, 64.10 bp needed",1
+M1,1798508406,SOL,trend,"Costs: 19.76 bp room, 64.10 bp needed",1
+M1,1798508406,XRP,trend,"Costs: 18.34 bp room, 64.10 bp needed",1
+M1,1798508406,BNB,trend,"Costs: 15.45 bp room, 64.10 bp needed",1
+M1,1798508406,DOGE,trend,"Costs: 16.27 bp room, 64.10 bp needed",1
+M1,1798508406,LINK,trend,"Costs: 19.25 bp room, 64.10 bp needed",1
+M1,1798508406,AVAX,trend,"Costs: 18.03 bp room, 64.10 bp needed",1
+M1,1798508406,LTC,trend,"Costs: 20.44 bp room, 64.10 bp needed",1
+M1,1798508470,ETH,trend,"Costs: 18.56 bp room, 64.10 bp needed",1
+M1,1798508590,BNB,trend,"Costs: 12.05 bp room, 64.10 bp needed",1
+M1,1798508769,LTC,breakout,"Costs: 21.11 bp room, 64.10 bp needed",1
+M1,1798508954,BTC,trend,"Costs: 16.17 bp room, 64.10 bp needed",1
+M1,1798508954,ETH,trend,"Costs: 15.59 bp room, 64.10 bp needed",1
+M1,1798508954,SOL,trend,"Costs: 19.04 bp room, 64.10 bp needed",1
+M1,1798508954,XRP,trend,"Costs: 17.79 bp room, 64.10 bp needed",1
+M1,1798508954,ADA,trend,"Costs: 13.85 bp room, 64.10 bp needed",1
+M1,1798508954,DOGE,trend,"Costs: 18.37 bp room, 64.10 bp needed",1
+M1,1798509006,BNB,trend,"Costs: 15.45 bp room, 64.10 bp needed",1
+M1,1798509309,SOL,trend,"Costs: 18.34 bp room, 64.10 bp needed",1
+M1,1798509429,BTC,trend,"Costs: 12.30 bp room, 64.10 bp needed",1
+M1,1798509429,ETH,trend,"Costs: 12.94 bp room, 64.10 bp needed",1
+M1,1798509667,XRP,breakout,"Costs: 16.19 bp room, 63.90 bp needed",-1
+M1,1798509667,DOGE,breakout,"Costs: 16.92 bp room, 63.90 bp needed",-1
+M1,1798509667,LTC,breakout,"Costs: 20.50 bp room, 63.90 bp needed",-1
+M1,1798509726,SOL,breakout,"Costs: 18.63 bp room, 63.90 bp needed",-1
+M1,1798509726,DOGE,breakout,"Costs: 18.15 bp room, 63.90 bp needed",-1
+M1,1798509786,BTC,bounce,BTC trend disagrees,1
+M1,1798509786,DOGE,bounce,BTC trend disagrees,1
+M1,1798509786,AVAX,bounce,BTC trend disagrees,1
+M1,1798509846,LTC,bounce,BTC trend disagrees,1
+M1,1798509966,BNB,trend,"Costs: 11.77 bp room, 63.90 bp needed",-1
+M1,1798510086,BTC,breakout,"Costs: 10.83 bp room, 63.90 bp needed",-1
+M1,1798510086,XRP,trend,"Costs: 11.93 bp room, 63.90 bp needed",-1
+M1,1798510150,BTC,breakout,"Costs: 12.60 bp room, 63.90 bp needed",-1
+M1,1798510150,XRP,breakout,"Costs: 16.21 bp room, 63.90 bp needed",-1
+M1,1798510206,BTC,breakout,"Costs: 18.29 bp room, 63.90 bp needed",-1
+M1,1798510449,ETH,breakout,"Costs: 20.77 bp room, 63.90 bp needed",-1
+M1,1798510506,BTC,trend,"Costs: 16.22 bp room, 63.90 bp needed",-1
+M1,1798510566,DOGE,trend,"Costs: 16.95 bp room, 63.90 bp needed",-1
+M1,1798510926,ADA,trend,BTC trend disagrees,1
+M1,1798510926,ADA,breakout,BTC trend disagrees,1
+M1,1798511106,LTC,trend,"Costs: 17.63 bp room, 63.90 bp needed",-1
+M1,1798511169,LTC,trend,"Costs: 16.89 bp room, 63.90 bp needed",-1
+M1,1798511229,SOL,trend,BTC trend disagrees,1
+M1,1798511229,AVAX,trend,BTC trend disagrees,1
+M1,1798511289,ETH,trend,"Costs: 17.50 bp room, 64.10 bp needed",1
+M1,1798511289,BNB,breakout,"Costs: 14.22 bp room, 64.10 bp needed",1
+M1,1798511289,ADA,breakout,"Costs: 24.21 bp room, 64.10 bp needed",1
+M1,1798511289,DOGE,breakout,"Costs: 18.09 bp room, 64.10 bp needed",1
+M1,1798511289,LINK,trend,"Costs: 18.92 bp room, 64.10 bp needed",1
+M1,1798511289,AVAX,breakout,"Costs: 14.23 bp room, 64.10 bp needed",1
+M1,1798511289,LTC,trend,"Costs: 19.74 bp room, 64.10 bp needed",1
+M1,1798511289,LTC,breakout,"Costs: 19.74 bp room, 64.10 bp needed",1
+M1,1798511354,SOL,breakout,"Costs: 18.80 bp room, 64.10 bp needed",1
+M1,1798511354,ADA,breakout,"Costs: 25.37 bp room, 64.10 bp needed",1
+M1,1798511409,SOL,breakout,"Costs: 17.35 bp room, 64.10 bp needed",1
+M1,1798511409,BNB,breakout,"Costs: 12.35 bp room, 64.10 bp needed",1
+M1,1798511409,ADA,breakout,"Costs: 25.33 bp room, 64.10 bp needed",1
+M1,1798511469,BNB,breakout,"Costs: 14.51 bp room, 64.10 bp needed",1
+M1,1798511469,DOGE,trend,"Costs: 20.47 bp room, 64.10 bp needed",1
+M1,1798511469,LINK,breakout,"Costs: 24.87 bp room, 64.10 bp needed",1
+M1,1798511469,AVAX,breakout,"Costs: 14.73 bp room, 64.10 bp needed",1
+M1,1798511530,BTC,bounce,BTC trend disagrees,-1
+M1,1798511647,AVAX,breakout,"Costs: 6.33 bp room, 64.10 bp needed",1
+M1,1798511706,ETH,breakout,"Costs: 22.55 bp room, 64.10 bp needed",1
+M1,1798511706,SOL,breakout,"Costs: 18.49 bp room, 64.10 bp needed",1
+M1,1798511706,BNB,trend,"Costs: 16.35 bp room, 64.10 bp needed",1
+M1,1798511706,BNB,breakout,"Costs: 16.35 bp room, 64.10 bp needed",1
+M1,1798511706,LTC,breakout,"Costs: 20.37 bp room, 64.10 bp needed",1
+M1,1798511766,BTC,trend,"Costs: 19.57 bp room, 64.10 bp needed",1
+M1,1798511766,BTC,breakout,"Costs: 19.57 bp room, 64.10 bp needed",1
+M1,1798511766,DOGE,breakout,"Costs: 22.51 bp room, 64.10 bp needed",1
+M1,1798512006,XRP,trend,BTC trend disagrees,-1
+M1,1798512369,XRP,trend,BTC trend disagrees,-1
+M1,1798512606,LINK,trend,BTC trend disagrees,1
+M1,1798512789,ADA,trend,BTC trend disagrees,1
+M1,1798512969,XRP,breakout,"Costs: 13.42 bp room, 63.90 bp needed",-1
+M1,1798512969,LINK,trend,BTC trend disagrees,1
+M1,1798513029,BTC,trend,"Costs: 4.92 bp room, 63.90 bp needed",-1
+M1,1798513029,BNB,trend,BTC trend disagrees,1
+M1,1798513154,DOGE,trend,BTC trend disagrees,1
+M1,1798513154,AVAX,trend,BTC trend disagrees,1
+M1,1798513208,ETH,trend,BTC trend disagrees,1
+M1,1798513208,SOL,trend,BTC trend disagrees,1
+M1,1798513266,LINK,breakout,"Costs: 15.81 bp room, 64.10 bp needed",1
+M1,1798513326,ETH,breakout,"Costs: 12.05 bp room, 64.10 bp needed",1
+M1,1798513326,DOGE,breakout,"Costs: 14.13 bp room, 64.10 bp needed",1
+M1,1798513326,LINK,breakout,"Costs: 13.15 bp room, 64.10 bp needed",1
+M1,1798513566,BTC,trend,"Costs: 12.94 bp room, 63.90 bp needed",-1
+M1,1798513566,XRP,trend,"Costs: 17.85 bp room, 63.90 bp needed",-1
+M1,1798513686,ADA,breakout,BTC trend disagrees,1
+M1,1798513806,AVAX,breakout,BTC trend disagrees,1
+M1,1798514106,BNB,trend,BTC trend disagrees,1
+M1,1798514106,ADA,breakout,BTC trend disagrees,1
+M1,1798514166,ETH,breakout,"Costs: 15.41 bp room, 64.10 bp needed",1
+M1,1798514166,SOL,breakout,"Costs: 16.40 bp room, 64.10 bp needed",1
+M1,1798514166,DOGE,breakout,"Costs: 16.51 bp room, 64.10 bp needed",1
+M1,1798514166,AVAX,breakout,"Costs: 15.43 bp room, 64.10 bp needed",1
+M1,1798514350,BNB,breakout,"Costs: 14.18 bp room, 64.10 bp needed",1
+M1,1798514350,AVAX,breakout,"Costs: 15.66 bp room, 64.10 bp needed",1
+M1,1798514527,BTC,trend,"Costs: 11.15 bp room, 64.10 bp needed",1
+M1,1798514586,XRP,trend,"Costs: 15.38 bp room, 64.10 bp needed",1
+M1,1798514706,BNB,breakout,"Costs: 14.17 bp room, 64.10 bp needed",1
+M1,1798514766,LTC,trend,"Costs: 15.40 bp room, 64.10 bp needed",1
+M1,1798514953,SOL,trend,"Costs: 17.35 bp room, 64.10 bp needed",1
+M1,1798515126,LTC,trend,"Costs: 15.03 bp room, 64.10 bp needed",1
+M1,1798515186,LINK,breakout,"Costs: 18.49 bp room, 64.10 bp needed",1
+M1,1798515366,LINK,breakout,"Costs: 21.58 bp room, 64.10 bp needed",1
+M1,1798515426,LINK,breakout,"Costs: 23.05 bp room, 64.10 bp needed",1
+M1,1798515666,BTC,breakout,"Costs: 10.28 bp room, 64.10 bp needed",1
+M1,1798515666,SOL,breakout,"Costs: 13.98 bp room, 64.10 bp needed",1
+M1,1798515729,BTC,breakout,"Costs: 12.95 bp room, 64.10 bp needed",1
+M1,1798515729,ETH,breakout,"Costs: 15.92 bp room, 64.10 bp needed",1
+M1,1798515729,SOL,breakout,"Costs: 16.34 bp room, 64.10 bp needed",1
+M1,1798515729,XRP,breakout,"Costs: 15.53 bp room, 64.10 bp needed",1
+M1,1798515729,ADA,breakout,"Costs: 18.23 bp room, 64.10 bp needed",1
+M1,1798515729,DOGE,breakout,"Costs: 23.01 bp room, 64.10 bp needed",1
+M1,1798515729,LINK,breakout,"Costs: 29.10 bp room, 64.10 bp needed",1
+M1,1798515729,LTC,breakout,"Costs: 15.32 bp room, 64.10 bp needed",1
+M1,1798515789,BTC,breakout,"Costs: 12.95 bp room, 64.10 bp needed",1
+M1,1798515789,ETH,breakout,"Costs: 13.92 bp room, 64.10 bp needed",1
+M1,1798515789,SOL,breakout,"Costs: 13.48 bp room, 64.10 bp needed",1
+M1,1798515789,XRP,breakout,"Costs: 15.72 bp room, 64.10 bp needed",1
+M1,1798515789,DOGE,breakout,"Costs: 23.89 bp room, 64.10 bp needed",1
+M1,1798515789,LINK,breakout,"Costs: 30.57 bp room, 64.10 bp needed",1
+M1,1798515849,BTC,breakout,"Costs: 14.08 bp room, 64.10 bp needed",1
+M1,1798515849,ETH,breakout,"Costs: 18.03 bp room, 64.10 bp needed",1
+M1,1798515849,XRP,breakout,"Costs: 18.09 bp room, 64.10 bp needed",1
+M1,1798515849,LINK,breakout,"Costs: 32.76 bp room, 64.10 bp needed",1
+M1,1798517046,SOL,trend,"Costs: 13.75 bp room, 64.10 bp needed",1
+M1,1798517046,XRP,trend,"Costs: 14.63 bp room, 64.10 bp needed",1
+M1,1798517046,BNB,trend,"Costs: 12.32 bp room, 64.10 bp needed",1
+M1,1798517046,LTC,trend,"Costs: 16.08 bp room, 64.10 bp needed",1
+M1,1798517166,BNB,breakout,"Costs: 12.92 bp room, 64.10 bp needed",1
+M1,1798517706,SOL,trend,"Costs: 13.52 bp room, 64.10 bp needed",1
+M1,1798517706,LINK,breakout,"Costs: 23.22 bp room, 64.10 bp needed",1
+M1,1798517766,BTC,breakout,"Costs: 10.46 bp room, 64.10 bp needed",1
+M1,1798517766,AVAX,trend,"Costs: 5.29 bp room, 64.10 bp needed",1
+M1,1798517766,LTC,trend,"Costs: 10.00 bp room, 64.10 bp needed",1
+M1,1798517826,BTC,breakout,"Costs: 11.97 bp room, 64.10 bp needed",1
+M1,1798517826,AVAX,breakout,"Costs: 11.58 bp room, 64.10 bp needed",1
+M1,1798517826,LTC,breakout,"Costs: 14.98 bp room, 64.10 bp needed",1
+M1,1798518186,AVAX,trend,"Costs: 11.85 bp room, 64.10 bp needed",1
+M1,1798518246,DOGE,trend,"Costs: 14.38 bp room, 64.10 bp needed",1
+M1,1798518306,BNB,trend,"Costs: 11.08 bp room, 64.10 bp needed",1
+M1,1798518487,ETH,trend,"Costs: 13.05 bp room, 64.10 bp needed",1
+M1,1798518487,BNB,trend,"Costs: 12.61 bp room, 64.10 bp needed",1
+M1,1798518487,DOGE,trend,"Costs: 13.16 bp room, 64.10 bp needed",1
+M1,1798518487,AVAX,trend,"Costs: 15.89 bp room, 64.10 bp needed",1
+M1,1798518606,ETH,trend,"Costs: 11.46 bp room, 64.10 bp needed",1
+M1,1798518666,SOL,trend,"Costs: 12.82 bp room, 64.10 bp needed",1
+M1,1798518666,AVAX,trend,"Costs: 13.37 bp room, 64.10 bp needed",1
+M1,1798518727,LTC,trend,"Costs: 16.43 bp room, 64.10 bp needed",1
+M1,1798518967,SOL,trend,"Costs: 12.10 bp room, 64.10 bp needed",1
+M1,1798518967,BNB,trend,"Costs: 11.70 bp room, 64.10 bp needed",1
+M1,1798518967,ADA,trend,"Costs: 22.77 bp room, 64.10 bp needed",1
+M1,1798519151,LTC,breakout,BTC trend disagrees,-1
+M1,1798519206,LTC,breakout,BTC trend disagrees,-1
+M1,1798519266,BTC,trend,"Costs: 13.23 bp room, 64.10 bp needed",1
+M1,1798519266,ETH,trend,"Costs: 13.58 bp room, 64.10 bp needed",1
+M1,1798519266,SOL,trend,"Costs: 10.91 bp room, 64.10 bp needed",1
+M1,1798519266,XRP,trend,"Costs: 12.20 bp room, 64.10 bp needed",1
+M1,1798519266,DOGE,trend,"Costs: 16.45 bp room, 64.10 bp needed",1
+M1,1798519266,AVAX,trend,"Costs: 10.85 bp room, 64.10 bp needed",1
+M1,1798519266,LTC,bounce,"Costs: 28.00 bp room, 64.10 bp needed",1
+M1,1798519326,BNB,trend,"Costs: 11.70 bp room, 64.10 bp needed",1
+M1,1798519326,ADA,trend,"Costs: 18.21 bp room, 64.10 bp needed",1
+M1,1798519566,ADA,trend,"Costs: 17.09 bp room, 64.10 bp needed",1
+M1,1798519566,LINK,trend,"Costs: 21.42 bp room, 64.10 bp needed",1
+M1,1798519626,BNB,trend,"Costs: 11.70 bp room, 64.10 bp needed",1
+M1,1798519751,BNB,trend,"Costs: 12.01 bp room, 64.10 bp needed",1
+M1,1798519866,AVAX,trend,"Costs: 8.83 bp room, 64.10 bp needed",1
+M1,1798519926,LTC,trend,BTC trend disagrees,-1
+M1,1798519986,XRP,trend,"Costs: 10.73 bp room, 64.10 bp needed",1
+M1,1798519986,DOGE,trend,"Costs: 13.17 bp room, 64.10 bp needed",1
+M1,1798520047,BNB,trend,"Costs: 11.39 bp room, 64.10 bp needed",1
+M1,1798520047,AVAX,trend,"Costs: 9.08 bp room, 64.10 bp needed",1
+M1,1798520166,AVAX,trend,"Costs: 8.57 bp room, 64.10 bp needed",1
+M1,1798520226,XRP,trend,"Costs: 8.51 bp room, 64.10 bp needed",1
+M1,1798520226,BNB,trend,"Costs: 7.39 bp room, 64.10 bp needed",1
+M1,1798520466,XRP,breakout,BTC trend disagrees,-1
+M1,1798520527,SOL,breakout,BTC trend disagrees,-1
+M1,1798520527,XRP,breakout,BTC trend disagrees,-1
+M1,1798520527,BNB,breakout,BTC trend disagrees,-1
+M1,1798520527,ADA,breakout,BTC trend disagrees,-1
+M1,1798520527,DOGE,breakout,BTC trend disagrees,-1
+M1,1798520527,LTC,breakout,BTC trend disagrees,-1
+M1,1798520588,ETH,bounce,"Costs: 11.44 bp room, 64.10 bp needed",1
+M1,1798520708,SOL,bounce,"Costs: 13.32 bp room, 64.10 bp needed",1
+M1,1798520708,ADA,bounce,"Costs: 27.47 bp room, 64.10 bp needed",1
+M1,1798520708,LINK,bounce,"Costs: 17.80 bp room, 64.10 bp needed",1
+M1,1798520827,LINK,trend,"Costs: 23.28 bp room, 64.10 bp needed",1
+M1,1798520888,SOL,trend,"Costs: 16.38 bp room, 64.10 bp needed",1
+M1,1798521068,BTC,trend,"Costs: 13.56 bp room, 64.10 bp needed",1
+M1,1798521068,ETH,trend,"Costs: 16.17 bp room, 64.10 bp needed",1
+M1,1798521068,SOL,trend,"Costs: 14.46 bp room, 64.10 bp needed",1
+M1,1798521068,BNB,trend,"Costs: 12.94 bp room, 64.10 bp needed",1
+M1,1798521068,DOGE,trend,"Costs: 20.05 bp room, 64.10 bp needed",1
+M1,1798521129,ADA,trend,"Costs: 26.24 bp room, 64.10 bp needed",1
+M1,1798521129,AVAX,trend,"Costs: 13.89 bp room, 64.10 bp needed",1
+M1,1798521249,LTC,trend,BTC trend disagrees,-1
+M1,1798521306,BTC,trend,"Costs: 11.69 bp room, 64.10 bp needed",1
+M1,1798521366,BNB,trend,"Costs: 10.78 bp room, 64.10 bp needed",1
+M1,1798521366,DOGE,breakout,"Costs: 22.12 bp room, 64.10 bp needed",1
+M1,1798521366,AVAX,trend,"Costs: 8.84 bp room, 64.10 bp needed",1
+M1,1798521426,LINK,breakout,"Costs: 18.28 bp room, 64.10 bp needed",1
+M1,1798521550,LTC,trend,BTC trend disagrees,-1
+M1,1798521667,SOL,trend,"Costs: 13.52 bp room, 64.10 bp needed",1
+M1,1798521667,DOGE,trend,"Costs: 19.75 bp room, 64.10 bp needed",1
+M1,1798521726,ETH,trend,"Costs: 11.19 bp room, 64.10 bp needed",1
+M1,1798521726,AVAX,trend,"Costs: 10.35 bp room, 64.10 bp needed",1
+M1,1798521847,BNB,trend,"Costs: 11.10 bp room, 64.10 bp needed",1
+M1,1798521967,ETH,trend,"Costs: 10.16 bp room, 64.10 bp needed",1
+M1,1798522028,XRP,trend,BTC trend disagrees,-1
+M1,1798522088,XRP,trend,BTC trend disagrees,-1
+M1,1798522088,AVAX,trend,"Costs: 10.60 bp room, 64.10 bp needed",1
+M1,1798522269,BTC,trend,"Costs: 10.12 bp room, 64.10 bp needed",1
+M1,1798522269,BTC,breakout,"Costs: 10.12 bp room, 64.10 bp needed",1
+M1,1798522269,ETH,breakout,"Costs: 11.55 bp room, 64.10 bp needed",1
+M1,1798522269,BNB,trend,"Costs: 11.39 bp room, 64.10 bp needed",1
+M1,1798522269,DOGE,trend,"Costs: 17.93 bp room, 64.10 bp needed",1
+M1,1798522327,BTC,breakout,"Costs: 10.44 bp room, 64.10 bp needed",1
+M1,1798522327,ETH,breakout,"Costs: 11.72 bp room, 64.10 bp needed",1
+M1,1798522327,SOL,breakout,"Costs: 13.03 bp room, 64.10 bp needed",1
+M1,1798522327,BNB,breakout,"Costs: 11.70 bp room, 64.10 bp needed",1
+M1,1798522327,ADA,trend,"Costs: 14.83 bp room, 64.10 bp needed",1
+M1,1798522327,DOGE,breakout,"Costs: 18.51 bp room, 64.10 bp needed",1
+M1,1798522327,LINK,breakout,"Costs: 17.70 bp room, 64.10 bp needed",1
+M1,1798522388,LTC,trend,BTC trend disagrees,-1
+M1,1798522388,LTC,breakout,BTC trend disagrees,-1
+M1,1798522448,XRP,trend,BTC trend disagrees,-1
+M1,1798522448,LTC,breakout,BTC trend disagrees,-1
+M1,1798522986,XRP,breakout,BTC trend disagrees,-1
+M1,1798523046,ADA,breakout,BTC trend disagrees,-1
+M1,1798523166,ETH,trend,"Costs: 11.54 bp room, 64.10 bp needed",1
+M1,1798523227,AVAX,trend,"Costs: 8.58 bp room, 64.10 bp needed",1
+M1,1798523227,LTC,breakout,BTC trend disagrees,-1
+M1,1798523287,XRP,breakout,BTC trend disagrees,-1
+M1,1798523351,LTC,breakout,BTC trend disagrees,-1
+M1,1798523406,BNB,trend,"Costs: 8.62 bp room, 64.10 bp needed",1
+M1,1798523526,DOGE,trend,"Costs: 15.25 bp room, 64.10 bp needed",1
+M1,1798523586,ETH,breakout,"Costs: 14.57 bp room, 63.90 bp needed",-1
+M1,1798523647,BTC,breakout,"Costs: 12.02 bp room, 63.90 bp needed",-1
+M1,1798523647,ETH,breakout,"Costs: 14.73 bp room, 63.90 bp needed",-1
+M1,1798523647,XRP,breakout,"Costs: 13.58 bp room, 63.90 bp needed",-1
+M1,1798523647,AVAX,breakout,"Costs: 10.87 bp room, 63.90 bp needed",-1
+M1,1798523706,SOL,breakout,"Costs: 16.15 bp room, 63.90 bp needed",-1
+M1,1798523706,XRP,breakout,"Costs: 14.34 bp room, 63.90 bp needed",-1
+M1,1798523706,ADA,breakout,"Costs: 22.97 bp room, 63.90 bp needed",-1
+M1,1798523706,DOGE,breakout,"Costs: 14.40 bp room, 63.90 bp needed",-1
+M1,1798523706,AVAX,breakout,"Costs: 9.62 bp room, 63.90 bp needed",-1
+M1,1798523706,LTC,breakout,"Costs: 20.94 bp room, 63.90 bp needed",-1
+M1,1798523766,BTC,breakout,"Costs: 12.50 bp room, 63.90 bp needed",-1
+M1,1798523766,ETH,breakout,"Costs: 16.60 bp room, 63.90 bp needed",-1
+M1,1798523766,SOL,breakout,"Costs: 16.63 bp room, 63.90 bp needed",-1
+M1,1798523766,ADA,breakout,"Costs: 24.14 bp room, 63.90 bp needed",-1
+M1,1798523766,AVAX,breakout,"Costs: 12.92 bp room, 63.90 bp needed",-1
+M1,1798523827,SOL,bounce,BTC trend disagrees,1
+M1,1798523827,BNB,bounce,BTC trend disagrees,1
+M1,1798523827,DOGE,bounce,BTC trend disagrees,1
+M1,1798523827,LINK,bounce,BTC trend disagrees,1
+M1,1798524128,ADA,trend,"Costs: 24.14 bp room, 63.90 bp needed",-1
+M1,1798524252,BNB,trend,BTC trend disagrees,1
+M1,1798524308,LTC,trend,"Costs: 20.17 bp room, 63.90 bp needed",-1
+M1,1798524606,BTC,trend,"Costs: 12.35 bp room, 63.90 bp needed",-1
+M1,1798524606,ETH,breakout,"Costs: 18.51 bp room, 63.90 bp needed",-1
+M1,1798524668,ETH,trend,"Costs: 18.07 bp room, 63.90 bp needed",-1
+M1,1798524726,ETH,breakout,"Costs: 18.36 bp room, 63.90 bp needed",-1
+M1,1798524726,AVAX,trend,"Costs: 10.89 bp room, 63.90 bp needed",-1
+M1,1798524788,SOL,trend,BTC trend disagrees,1
+M1,1798524788,BNB,trend,BTC trend disagrees,1
+M1,1798524788,AVAX,trend,"Costs: 11.89 bp room, 63.90 bp needed",-1
+M1,1798525152,LTC,trend,"Costs: 15.11 bp room, 63.90 bp needed",-1
+M1,1798525268,SOL,trend,BTC trend disagrees,1
+M1,1798525268,SOL,breakout,BTC trend disagrees,1
+M1,1798525268,BNB,trend,BTC trend disagrees,1
+M1,1798525328,DOGE,trend,"Costs: 19.52 bp room, 63.90 bp needed",-1
+M1,1798525566,BNB,trend,"Costs: 12.66 bp room, 63.90 bp needed",-1
+M1,1798525566,LTC,trend,"Costs: 15.12 bp room, 63.90 bp needed",-1
+M1,1798525751,BTC,breakout,"Costs: 11.78 bp room, 63.90 bp needed",-1
+M1,1798525866,BNB,breakout,BTC trend disagrees,1
+M1,1798525926,SOL,trend,BTC trend disagrees,1
+M1,1798525926,BNB,breakout,BTC trend disagrees,1
+M1,1798525987,BNB,trend,BTC trend disagrees,1
+M1,1798526227,LINK,trend,BTC trend disagrees,1
+M1,1798526286,SOL,trend,BTC trend disagrees,1
+M1,1798526286,BNB,trend,BTC trend disagrees,1
+M1,1798526350,ADA,trend,"Costs: 18.37 bp room, 63.90 bp needed",-1
+M1,1798526527,BNB,trend,"Costs: 12.03 bp room, 63.90 bp needed",-1
+M1,1798526646,LINK,trend,BTC trend disagrees,1
+M1,1798526707,XRP,trend,"Costs: 8.56 bp room, 63.90 bp needed",-1
+M1,1798526707,ADA,trend,"Costs: 20.67 bp room, 63.90 bp needed",-1
+M1,1798526826,LINK,breakout,"Costs: 16.96 bp room, 63.90 bp needed",-1
+M1,1798526949,XRP,trend,"Costs: 9.30 bp room, 63.90 bp needed",-1
+M1,1798526949,LINK,trend,"Costs: 17.33 bp room, 63.90 bp needed",-1
+M1,1798527066,SOL,trend,"Costs: 9.50 bp room, 63.90 bp needed",-1
+M1,1798527188,BNB,trend,"Costs: 9.25 bp room, 63.90 bp needed",-1
+M1,1798527308,XRP,trend,"Costs: 8.74 bp room, 63.90 bp needed",-1
+M1,1798527368,LINK,breakout,"Costs: 14.18 bp room, 63.90 bp needed",-1
+M1,1798527428,BTC,breakout,"Costs: 8.33 bp room, 63.90 bp needed",-1
+M1,1798527428,ETH,breakout,"Costs: 10.25 bp room, 63.90 bp needed",-1
+M1,1798527428,XRP,breakout,"Costs: 10.06 bp room, 63.90 bp needed",-1
+M1,1798527428,DOGE,breakout,"Costs: 14.45 bp room, 63.90 bp needed",-1
+M1,1798527428,AVAX,breakout,"Costs: 7.61 bp room, 63.90 bp needed",-1
+M1,1798527607,XRP,trend,"Costs: 10.80 bp room, 63.90 bp needed",-1
+M1,1798527727,SOL,breakout,"Costs: 7.86 bp room, 63.90 bp needed",-1
+M1,1798527727,LINK,breakout,"Costs: 11.40 bp room, 63.90 bp needed",-1
+M1,1798527727,LTC,trend,"Costs: 14.01 bp room, 63.90 bp needed",-1
+M1,1798527786,AVAX,breakout,"Costs: 8.39 bp room, 63.90 bp needed",-1
+M1,1798527847,BTC,breakout,"Costs: 9.50 bp room, 63.90 bp needed",-1
+M1,1798527847,ETH,breakout,"Costs: 10.79 bp room, 63.90 bp needed",-1
+M1,1798527847,SOL,breakout,"Costs: 14.55 bp room, 63.90 bp needed",-1
+M1,1798527847,XRP,breakout,"Costs: 13.82 bp room, 63.90 bp needed",-1
+M1,1798527847,BNB,breakout,"Costs: 13.00 bp room, 63.90 bp needed",-1
+M1,1798527847,DOGE,breakout,"Costs: 17.22 bp room, 63.90 bp needed",-1
+M1,1798527847,AVAX,breakout,"Costs: 8.91 bp room, 63.90 bp needed",-1
+M1,1798528026,ADA,trend,"Costs: 25.28 bp room, 63.90 bp needed",-1
+M1,1798528093,LTC,trend,"Costs: 20.12 bp room, 63.90 bp needed",-1
+M1,1798528150,LINK,trend,"Costs: 23.66 bp room, 63.90 bp needed",-1
+M1,1798529226,BNB,trend,"Costs: 8.96 bp room, 63.90 bp needed",-1
+M1,1798529286,XRP,breakout,"Costs: 9.91 bp room, 63.90 bp needed",-1
+M1,1798529286,LTC,trend,"Costs: 13.66 bp room, 63.90 bp needed",-1
+M1,1798529412,AVAX,breakout,"Costs: 7.89 bp room, 63.90 bp needed",-1
+M1,1798529526,BTC,breakout,"Costs: 0.00 bp room, 63.90 bp needed",-1
+M1,1798529526,BNB,breakout,"Costs: 0.93 bp room, 63.90 bp needed",-1
+M1,1798529526,AVAX,breakout,"Costs: 0.00 bp room, 63.90 bp needed",-1
+M1,1798529586,BTC,breakout,"Costs: 13.83 bp room, 63.90 bp needed",-1
+M1,1798529586,ETH,breakout,"Costs: 14.37 bp room, 63.90 bp needed",-1
+M1,1798529586,DOGE,breakout,"Costs: 17.21 bp room, 63.90 bp needed",-1
+M1,1798530012,SOL,trend,"Costs: 20.25 bp room, 63.90 bp needed",-1
+M1,1798530012,BNB,trend,"Costs: 16.68 bp room, 63.90 bp needed",-1
+M1,1798530126,LINK,breakout,"Costs: 23.27 bp room, 63.90 bp needed",-1
+M1,1798530190,BTC,breakout,"Costs: 20.76 bp room, 63.90 bp needed",-1
+M1,1798530190,ETH,breakout,"Costs: 24.35 bp room, 63.90 bp needed",-1
+M1,1798530190,XRP,breakout,"Costs: 19.17 bp room, 63.90 bp needed",-1
+M1,1798530190,ADA,breakout,"Costs: 30.05 bp room, 63.90 bp needed",-1
+M1,1798530190,DOGE,breakout,"Costs: 25.18 bp room, 63.90 bp needed",-1
+M1,1798530190,LINK,breakout,"Costs: 28.40 bp room, 63.90 bp needed",-1
+M1,1798530190,AVAX,breakout,"Costs: 20.93 bp room, 63.90 bp needed",-1
+M1,1798530190,LTC,breakout,"Costs: 16.25 bp room, 63.90 bp needed",-1
+M1,1798530308,LINK,breakout,"Costs: 26.58 bp room, 63.90 bp needed",-1
+M1,1798530967,DOGE,breakout,"Costs: 27.99 bp room, 63.90 bp needed",-1
+M1,1798531266,BTC,breakout,"Costs: 18.89 bp room, 63.90 bp needed",-1
+M1,1798531266,BNB,breakout,"Costs: 13.97 bp room, 63.90 bp needed",-1
+M1,1798531266,DOGE,breakout,"Costs: 21.68 bp room, 63.90 bp needed",-1
+M1,1798531266,LINK,breakout,"Costs: 24.73 bp room, 63.90 bp needed",-1
+M1,1798531566,ETH,breakout,"Costs: 27.57 bp room, 63.90 bp needed",-1
+M1,1798531686,BTC,breakout,"Costs: 24.39 bp room, 63.90 bp needed",-1
+M1,1798531686,ETH,breakout,"Costs: 33.14 bp room, 63.90 bp needed",-1
+M1,1798531686,SOL,breakout,"Costs: 29.55 bp room, 63.90 bp needed",-1
+M1,1798531686,BNB,breakout,"Costs: 21.77 bp room, 63.90 bp needed",-1
+M1,1798531686,DOGE,breakout,"Costs: 33.65 bp room, 63.90 bp needed",-1
+M1,1798531686,LTC,trend,"Costs: 33.59 bp room, 63.90 bp needed",-1
+M1,1798532108,LINK,trend,"Costs: 33.65 bp room, 63.90 bp needed",-1
+M1,1798532169,BNB,trend,"Costs: 26.02 bp room, 63.90 bp needed",-1
+M1,1798532169,ADA,trend,"Costs: 35.86 bp room, 63.90 bp needed",-1
+M1,1798532169,AVAX,trend,"Costs: 29.88 bp room, 63.90 bp needed",-1
+M1,1798532352,LTC,trend,"Costs: 34.62 bp room, 63.90 bp needed",-1
+M1,1798532409,BNB,trend,"Costs: 25.09 bp room, 63.90 bp needed",-1
+M1,1798532705,ADA,trend,"Costs: 23.13 bp room, 63.90 bp needed",-1
+M1,1798532766,ETH,trend,"Costs: 24.97 bp room, 63.90 bp needed",-1
+M1,1798532766,XRP,trend,"Costs: 20.29 bp room, 63.90 bp needed",-1
+M1,1798532947,DOGE,trend,"Costs: 20.39 bp room, 63.90 bp needed",-1
+M1,1798533246,ADA,trend,"Costs: 26.58 bp room, 63.90 bp needed",-1
+M1,1798533246,DOGE,trend,"Costs: 20.68 bp room, 63.90 bp needed",-1
+M1,1798533367,DOGE,trend,"Costs: 19.47 bp room, 63.90 bp needed",-1
+M1,1798533428,ADA,trend,"Costs: 27.76 bp room, 63.90 bp needed",-1
+M1,1798533668,ETH,bounce,"Costs: 16.29 bp room, 63.90 bp needed",-1
+M1,1798533787,BNB,breakout,BTC trend disagrees,1
+M1,1798533787,LINK,breakout,BTC trend disagrees,1
+M1,1798533847,XRP,breakout,"Costs: 17.38 bp room, 64.10 bp needed",1
+M1,1798533847,BNB,breakout,"Costs: 16.04 bp room, 64.10 bp needed",1
+M1,1798533847,ADA,breakout,"Costs: 28.78 bp room, 64.10 bp needed",1
+M1,1798533847,LINK,breakout,"Costs: 19.38 bp room, 64.10 bp needed",1
+M1,1798533847,AVAX,breakout,"Costs: 14.23 bp room, 64.10 bp needed",1
+M1,1798533907,BNB,bounce,BTC trend disagrees,-1
+M1,1798533907,LINK,breakout,"Costs: 17.32 bp room, 64.10 bp needed",1
+M1,1798533966,BTC,bounce,"Costs: 18.52 bp room, 63.90 bp needed",-1
+M1,1798533966,SOL,bounce,"Costs: 20.00 bp room, 63.90 bp needed",-1
+M1,1798533966,DOGE,bounce,"Costs: 27.24 bp room, 63.90 bp needed",-1
+M1,1798534026,ADA,bounce,"Costs: 26.48 bp room, 63.90 bp needed",-1
+M1,1798534086,LTC,trend,BTC trend disagrees,1
+M1,1798534566,BTC,trend,"Costs: 17.09 bp room, 63.90 bp needed",-1
+M1,1798534566,ETH,trend,"Costs: 16.31 bp room, 63.90 bp needed",-1
+M1,1798534566,DOGE,trend,"Costs: 23.09 bp room, 63.90 bp needed",-1
+M1,1798534628,SOL,trend,"Costs: 18.85 bp room, 63.90 bp needed",-1
+M1,1798534628,XRP,trend,"Costs: 16.13 bp room, 63.90 bp needed",-1
+M1,1798534628,BNB,trend,"Costs: 14.84 bp room, 63.90 bp needed",-1
+M1,1798534628,ADA,trend,"Costs: 21.94 bp room, 63.90 bp needed",-1
+M1,1798534628,AVAX,trend,"Costs: 14.02 bp room, 63.90 bp needed",-1
+M1,1798534866,XRP,trend,"Costs: 12.19 bp room, 63.90 bp needed",-1
+M1,1798534988,AVAX,trend,"Costs: 9.93 bp room, 63.90 bp needed",-1
+M1,1798535168,BNB,trend,BTC trend disagrees,1
+M1,1798535168,DOGE,trend,"Costs: 15.50 bp room, 63.90 bp needed",-1
+M1,1798535288,XRP,trend,"Costs: 11.25 bp room, 63.90 bp needed",-1
+M1,1798535288,LINK,trend,"Costs: 16.30 bp room, 63.90 bp needed",-1
+M1,1798535288,AVAX,trend,"Costs: 10.19 bp room, 63.90 bp needed",-1
+M1,1798535526,BTC,breakout,"Costs: 12.34 bp room, 64.10 bp needed",1
+M1,1798535526,DOGE,trend,BTC trend disagrees,-1
+M1,1798535706,LINK,trend,"Costs: 15.35 bp room, 63.90 bp needed",-1
+M1,1798535826,XRP,trend,"Costs: 11.63 bp room, 63.90 bp needed",-1
+M1,1798535826,AVAX,trend,"Costs: 7.90 bp room, 63.90 bp needed",-1
+M1,1798535888,ADA,trend,"Costs: 9.23 bp room, 63.90 bp needed",-1
+M1,1798535948,ETH,trend,"Costs: 11.04 bp room, 63.90 bp needed",-1
+M1,1798535948,SOL,trend,"Costs: 14.07 bp room, 63.90 bp needed",-1
+M1,1798535948,AVAX,trend,"Costs: 7.39 bp room, 63.90 bp needed",-1
+M1,1798536066,ETH,trend,"Costs: 10.67 bp room, 63.90 bp needed",-1
+M1,1798536066,ADA,trend,"Costs: 13.85 bp room, 63.90 bp needed",-1
+M1,1798536066,AVAX,trend,"Costs: 7.13 bp room, 63.90 bp needed",-1
+M1,1798536246,DOGE,trend,"Costs: 14.29 bp room, 63.90 bp needed",-1
+M1,1798536246,LINK,trend,"Costs: 9.93 bp room, 63.90 bp needed",-1
+M1,1798536366,ETH,trend,"Costs: 12.78 bp room, 63.90 bp needed",-1
+M1,1798536366,DOGE,trend,"Costs: 17.02 bp room, 63.90 bp needed",-1
+M1,1798536366,LINK,trend,"Costs: 12.92 bp room, 63.90 bp needed",-1
+M1,1798536429,LTC,breakout,BTC trend disagrees,1
+M1,1798536486,BNB,breakout,BTC trend disagrees,1
+M1,1798536609,LINK,trend,"Costs: 10.30 bp room, 63.90 bp needed",-1
+M1,1798536727,XRP,trend,"Costs: 9.19 bp room, 63.90 bp needed",-1
+M1,1798536727,DOGE,trend,"Costs: 16.41 bp room, 63.90 bp needed",-1
+M1,1798536727,LINK,trend,"Costs: 11.80 bp room, 63.90 bp needed",-1
+M1,1798536846,SOL,trend,"Costs: 12.17 bp room, 63.90 bp needed",-1
+M1,1798536846,XRP,trend,"Costs: 6.19 bp room, 63.90 bp needed",-1
+M1,1798536966,BTC,trend,"Costs: 13.32 bp room, 63.90 bp needed",-1
+M1,1798536966,ETH,trend,"Costs: 11.66 bp room, 63.90 bp needed",-1
+M1,1798537026,ADA,trend,"Costs: 19.62 bp room, 63.90 bp needed",-1
+M1,1798537026,AVAX,trend,"Costs: 5.09 bp room, 63.90 bp needed",-1
+M1,1798537026,LTC,breakout,BTC trend disagrees,1
+M1,1798537146,ETH,breakout,"Costs: 4.91 bp room, 63.90 bp needed",-1
+M1,1798537146,DOGE,breakout,"Costs: 7.92 bp room, 63.90 bp needed",-1
+M1,1798537209,ETH,breakout,"Costs: 11.22 bp room, 63.90 bp needed",-1
+M1,1798537209,SOL,breakout,"Costs: 14.34 bp room, 63.90 bp needed",-1
+M1,1798537209,XRP,breakout,"Costs: 10.70 bp room, 63.90 bp needed",-1
+M1,1798537209,LINK,breakout,"Costs: 10.34 bp room, 63.90 bp needed",-1
+M1,1798537209,AVAX,breakout,"Costs: 6.63 bp room, 63.90 bp needed",-1
+M1,1798537266,ADA,breakout,"Costs: 19.66 bp room, 63.90 bp needed",-1
+M1,1798537506,XRP,breakout,"Costs: 13.91 bp room, 63.90 bp needed",-1
+M1,1798537626,LTC,trend,BTC trend disagrees,1
+M1,1798537811,ADA,trend,"Costs: 15.00 bp room, 63.90 bp needed",-1
+M1,1798537866,AVAX,trend,"Costs: 9.42 bp room, 63.90 bp needed",-1
+M1,1798537986,BNB,trend,BTC trend disagrees,1
+M1,1798538046,SOL,trend,"Costs: 13.84 bp room, 63.90 bp needed",-1
+M1,1798538226,BNB,trend,BTC trend disagrees,1
+M1,1798538346,SOL,trend,"Costs: 13.84 bp room, 63.90 bp needed",-1
+M1,1798538346,XRP,trend,"Costs: 9.01 bp room, 63.90 bp needed",-1
+M1,1798538346,DOGE,trend,"Costs: 13.09 bp room, 63.90 bp needed",-1
+M1,1798538346,AVAX,trend,"Costs: 9.68 bp room, 63.90 bp needed",-1
+M1,1798538410,ADA,trend,"Costs: 17.31 bp room, 63.90 bp needed",-1
+M1,1798538586,LINK,breakout,"Costs: 9.04 bp room, 63.90 bp needed",-1
+M1,1798538586,AVAX,breakout,"Costs: 9.44 bp room, 63.90 bp needed",-1
+M1,1798538586,LTC,trend,BTC trend disagrees,1
+M1,1798538886,ADA,trend,"Costs: 24.25 bp room, 63.90 bp needed",-1
+M1,1798538886,AVAX,trend,"Costs: 9.17 bp room, 63.90 bp needed",-1
+M1,1798539127,ETH,breakout,"Costs: 11.07 bp room, 63.90 bp needed",-1
+M1,1798539127,SOL,breakout,"Costs: 13.40 bp room, 63.90 bp needed",-1
+M1,1798539127,DOGE,breakout,"Costs: 15.26 bp room, 63.90 bp needed",-1
+M1,1798539127,LINK,breakout,"Costs: 9.62 bp room, 63.90 bp needed",-1
+M1,1798539188,LTC,trend,BTC trend disagrees,1
+M1,1798539248,BNB,trend,BTC trend disagrees,1
+M1,1798539368,ADA,trend,"Costs: 25.43 bp room, 63.90 bp needed",-1
+M1,1798539666,BNB,trend,"Costs: 15.76 bp room, 63.90 bp needed",-1
+M1,1798544585,BTC,trend,"Costs: 10.47 bp room, 63.90 bp needed",-1
+M1,1798544585,ETH,trend,"Costs: 12.12 bp room, 63.90 bp needed",-1
+M1,1798544645,LTC,breakout,BTC trend disagrees,1
+M1,1798544705,SOL,breakout,BTC trend disagrees,1
+M1,1798544705,ADA,breakout,BTC trend disagrees,1
+M1,1798544705,AVAX,breakout,BTC trend disagrees,1
+M1,1798544765,BTC,bounce,"Costs: 12.96 bp room, 63.90 bp needed",-1
+M1,1798544765,ETH,bounce,"Costs: 15.00 bp room, 63.90 bp needed",-1
+M1,1798544765,SOL,bounce,"Costs: 17.00 bp room, 63.90 bp needed",-1
+M1,1798544765,XRP,bounce,"Costs: 16.23 bp room, 63.90 bp needed",-1
+M1,1798544765,DOGE,bounce,"Costs: 25.52 bp room, 63.90 bp needed",-1
+M1,1798544765,AVAX,bounce,"Costs: 14.54 bp room, 63.90 bp needed",-1
+M1,1798544945,ETH,trend,"Costs: 17.51 bp room, 63.90 bp needed",-1
+M1,1798545005,BTC,trend,"Costs: 15.94 bp room, 63.90 bp needed",-1
+M1,1798545005,BNB,trend,"Costs: 14.91 bp room, 63.90 bp needed",-1
+M1,1798545188,SOL,trend,"Costs: 19.43 bp room, 63.90 bp needed",-1
+M1,1798545188,XRP,trend,"Costs: 18.34 bp room, 63.90 bp needed",-1
+M1,1798545188,DOGE,trend,"Costs: 27.43 bp room, 63.90 bp needed",-1
+M1,1798545365,SOL,trend,"Costs: 19.68 bp room, 63.90 bp needed",-1
+M1,1798545425,ADA,trend,"Costs: 30.15 bp room, 63.90 bp needed",-1
+M1,1798545425,LINK,trend,"Costs: 18.36 bp room, 63.90 bp needed",-1
+M1,1798545488,DOGE,trend,"Costs: 24.66 bp room, 63.90 bp needed",-1
+M1,1798545609,SOL,trend,"Costs: 15.35 bp room, 63.90 bp needed",-1
+M1,1798545609,ADA,trend,"Costs: 22.03 bp room, 63.90 bp needed",-1
+M1,1798545665,LINK,trend,"Costs: 10.98 bp room, 63.90 bp needed",-1
+M1,1798545665,LTC,trend,BTC trend disagrees,1
+M1,1798545725,ETH,breakout,"Costs: 13.88 bp room, 63.90 bp needed",-1
+M1,1798545725,BNB,breakout,"Costs: 12.45 bp room, 63.90 bp needed",-1
+M1,1798545725,ADA,trend,"Costs: 20.89 bp room, 63.90 bp needed",-1
+M1,1798545725,ADA,breakout,"Costs: 20.89 bp room, 63.90 bp needed",-1
+M1,1798545725,AVAX,trend,"Costs: 10.74 bp room, 63.90 bp needed",-1
+M1,1798545845,LTC,trend,BTC trend disagrees,1
+M1,1798545965,LTC,trend,BTC trend disagrees,1
+M1,1798546085,XRP,breakout,"Costs: 12.14 bp room, 63.90 bp needed",-1
+M1,1798546145,XRP,breakout,"Costs: 12.33 bp room, 63.90 bp needed",-1
+M1,1798546207,LTC,trend,BTC trend disagrees,1
+M1,1798546325,ETH,trend,"Costs: 14.02 bp room, 63.90 bp needed",-1
+M1,1798546325,SOL,trend,"Costs: 15.36 bp room, 63.90 bp needed",-1
+M1,1798546325,BNB,trend,"Costs: 12.12 bp room, 63.90 bp needed",-1
+M1,1798546325,ADA,trend,"Costs: 23.21 bp room, 63.90 bp needed",-1
+M1,1798546325,DOGE,trend,"Costs: 19.76 bp room, 63.90 bp needed",-1
+M1,1798546325,LINK,trend,"Costs: 15.35 bp room, 63.90 bp needed",-1
+M1,1798546325,AVAX,trend,"Costs: 11.25 bp room, 63.90 bp needed",-1
+M1,1798546445,BNB,trend,"Costs: 14.61 bp room, 63.90 bp needed",-1
+M1,1798546505,ETH,trend,"Costs: 14.41 bp room, 63.90 bp needed",-1
+M1,1798546505,SOL,trend,"Costs: 15.37 bp room, 63.90 bp needed",-1
+M1,1798546505,AVAX,trend,"Costs: 11.25 bp room, 63.90 bp needed",-1
+M1,1798546565,LTC,trend,BTC trend disagrees,1
+M1,1798546625,LINK,breakout,"Costs: 16.89 bp room, 63.90 bp needed",-1
+M1,1798546745,ETH,trend,"Costs: 11.96 bp room, 63.90 bp needed",-1
+M1,1798546745,LTC,trend,BTC trend disagrees,1
+M1,1798546865,LTC,trend,BTC trend disagrees,1
+M5,1798464305,BTC,breakout,"Costs: 37.76 bp room, 64.10 bp needed",1
+M5,1798465205,BTC,breakout,"Costs: 48.84 bp room, 64.10 bp needed",1
+M5,1798465205,SOL,breakout,"Costs: 43.08 bp room, 64.10 bp needed",1
+M5,1798467607,ETH,trend,"Costs: 55.44 bp room, 63.90 bp needed",-1
+M5,1798467607,XRP,breakout,"Costs: 59.46 bp room, 63.90 bp needed",-1
+M5,1798467607,ADA,trend,Enter,-1
+M5,1798467607,DOGE,trend,"Costs: 62.88 bp room, 63.90 bp needed",-1
+M5,1798467607,LINK,trend,Enter,-1
+M5,1798467906,LTC,trend,"Costs: 62.86 bp room, 63.90 bp needed",-1
+M5,1798468806,BTC,trend,"Costs: 62.56 bp room, 63.90 bp needed",-1
+M5,1798468806,ETH,trend,"Costs: 63.08 bp room, 63.90 bp needed",-1
+M5,1798468806,SOL,trend,"Costs: 58.26 bp room, 63.90 bp needed",-1
+M5,1798468806,BNB,trend,"Costs: 50.02 bp room, 63.90 bp needed",-1
+M5,1798469406,ETH,trend,"Costs: 57.74 bp room, 63.90 bp needed",-1
+M5,1798469406,ADA,trend,Enter,-1
+M5,1798469406,DOGE,trend,Enter,-1
+M5,1798469406,LINK,trend,Enter,-1
+M5,1798469406,AVAX,trend,"Costs: 53.77 bp room, 63.90 bp needed",-1
+M5,1798469406,LTC,trend,"Costs: 61.14 bp room, 63.90 bp needed",-1
+M5,1798470608,ETH,trend,"Costs: 58.08 bp room, 63.90 bp needed",-1
+M5,1798470608,SOL,trend,"Costs: 58.90 bp room, 63.90 bp needed",-1
+M5,1798470608,DOGE,trend,Enter,-1
+M5,1798470608,LINK,trend,"Costs: 60.51 bp room, 63.90 bp needed",-1
+M5,1798470608,AVAX,trend,"Costs: 52.28 bp room, 63.90 bp needed",-1
+M5,1798471208,DOGE,trend,Enter,-1
+M5,1798471208,LINK,trend,"Costs: 63.80 bp room, 63.90 bp needed",-1
+M5,1798471208,AVAX,trend,"Costs: 57.37 bp room, 63.90 bp needed",-1
+M5,1798472406,ADA,trend,BTC trend disagrees,-1
+M5,1798472406,AVAX,trend,BTC trend disagrees,-1
+M5,1798472406,LTC,trend,BTC trend disagrees,-1
+M5,1798472706,DOGE,trend,BTC trend disagrees,-1
+M5,1798473308,SOL,trend,"Costs: 57.95 bp room, 63.90 bp needed",-1
+M5,1798473608,BNB,trend,"Costs: 42.79 bp room, 63.90 bp needed",-1
+M5,1798473608,LINK,trend,"Costs: 60.24 bp room, 63.90 bp needed",-1
+M5,1798473906,BTC,trend,"Costs: 58.83 bp room, 63.90 bp needed",-1
+M5,1798473906,ETH,trend,"Costs: 54.30 bp room, 63.90 bp needed",-1
+M5,1798474806,XRP,breakout,"Costs: 53.89 bp room, 63.90 bp needed",-1
+M5,1798475408,BTC,breakout,"Costs: 55.22 bp room, 63.90 bp needed",-1
+M5,1798475408,ETH,breakout,"Costs: 51.81 bp room, 63.90 bp needed",-1
+M5,1798475408,SOL,breakout,"Costs: 50.71 bp room, 63.90 bp needed",-1
+M5,1798475408,XRP,breakout,"Costs: 53.85 bp room, 63.90 bp needed",-1
+M5,1798475408,BNB,trend,"Costs: 41.86 bp room, 63.90 bp needed",-1
+M5,1798475408,LINK,breakout,"Costs: 58.28 bp room, 63.90 bp needed",-1
+M5,1798475408,LTC,breakout,Enter,-1
+M5,1798477506,AVAX,trend,BTC trend disagrees,-1
+M5,1798477806,LINK,trend,BTC trend disagrees,-1
+M5,1798479006,ADA,trend,BTC trend disagrees,-1
+M5,1798479006,LINK,trend,BTC trend disagrees,-1
+M5,1798479906,ADA,trend,BTC trend disagrees,-1
+M5,1798480207,DOGE,trend,"Costs: 39.16 bp room, 63.90 bp needed",-1
+M5,1798480808,ADA,trend,BTC trend disagrees,-1
+M5,1798481106,BTC,trend,"Costs: 30.80 bp room, 63.90 bp needed",-1
+M5,1798481106,ETH,trend,"Costs: 33.80 bp room, 63.90 bp needed",-1
+M5,1798482906,LINK,trend,"Costs: 39.33 bp room, 63.90 bp needed",-1
+M5,1798483206,BTC,trend,"Costs: 31.15 bp room, 63.90 bp needed",-1
+M5,1798483206,ETH,trend,"Costs: 32.02 bp room, 63.90 bp needed",-1
+M5,1798483206,AVAX,trend,"Costs: 32.63 bp room, 63.90 bp needed",-1
+M5,1798483806,AVAX,trend,"Costs: 31.61 bp room, 63.90 bp needed",-1
+M5,1798484108,BTC,breakout,"Costs: 34.13 bp room, 63.90 bp needed",-1
+M5,1798484108,ETH,trend,"Costs: 33.90 bp room, 63.90 bp needed",-1
+M5,1798484108,SOL,trend,"Costs: 33.90 bp room, 63.90 bp needed",-1
+M5,1798484108,BNB,trend,"Costs: 27.11 bp room, 63.90 bp needed",-1
+M5,1798484108,ADA,trend,"Costs: 44.31 bp room, 63.90 bp needed",-1
+M5,1798484108,DOGE,trend,"Costs: 37.94 bp room, 63.90 bp needed",-1
+M5,1798485006,XRP,trend,"Costs: 33.97 bp room, 63.90 bp needed",-1
+M5,1798485307,LTC,breakout,Occupied,-1
+M5,1798486206,BTC,trend,"Costs: 30.55 bp room, 63.90 bp needed",-1
+M5,1798486206,DOGE,trend,"Costs: 38.27 bp room, 63.90 bp needed",-1
+M5,1798486806,XRP,trend,"Costs: 34.50 bp room, 63.90 bp needed",-1
+M5,1798487406,BTC,trend,"Costs: 26.44 bp room, 63.90 bp needed",-1
+M5,1798488306,BTC,breakout,"Costs: 27.84 bp room, 64.10 bp needed",1
+M5,1798488306,ETH,breakout,"Costs: 37.74 bp room, 64.10 bp needed",1
+M5,1798488306,SOL,breakout,"Costs: 42.41 bp room, 64.10 bp needed",1
+M5,1798488306,BNB,breakout,"Costs: 29.77 bp room, 64.10 bp needed",1
+M5,1798488606,DOGE,trend,BTC trend disagrees,-1
+M5,1798488606,LINK,trend,BTC trend disagrees,-1
+M5,1798488906,ETH,bounce,BTC trend disagrees,-1
+M5,1798488906,SOL,trend,"Costs: 43.97 bp room, 64.10 bp needed",1
+M5,1798489506,BTC,breakout,"Costs: 29.24 bp room, 64.10 bp needed",1
+M5,1798489506,DOGE,breakout,"Costs: 42.86 bp room, 64.10 bp needed",1
+M5,1798489807,XRP,bounce,BTC trend disagrees,-1
+M5,1798490106,DOGE,trend,BTC trend disagrees,-1
+M5,1798490106,LINK,trend,BTC trend disagrees,-1
+M5,1798490406,ADA,trend,BTC trend disagrees,-1
+M5,1798490706,LINK,trend,BTC trend disagrees,-1
+M5,1798491306,BTC,trend,"Costs: 34.63 bp room, 63.90 bp needed",-1
+M5,1798491306,BNB,trend,"Costs: 34.54 bp room, 63.90 bp needed",-1
+M5,1798491306,ADA,breakout,"Costs: 59.77 bp room, 63.90 bp needed",-1
+M5,1798491306,DOGE,breakout,"Costs: 50.25 bp room, 63.90 bp needed",-1
+M5,1798491306,AVAX,trend,"Costs: 41.37 bp room, 63.90 bp needed",-1
+M5,1798491608,SOL,trend,"Costs: 46.75 bp room, 64.10 bp needed",1
+M5,1798491906,BNB,trend,"Costs: 36.95 bp room, 64.10 bp needed",1
+M5,1798492508,ETH,trend,"Costs: 41.61 bp room, 64.10 bp needed",1
+M5,1798492508,LINK,trend,BTC trend disagrees,-1
+M5,1798492508,LTC,trend,BTC trend disagrees,-1
+M5,1798492807,BTC,trend,"Costs: 33.45 bp room, 64.10 bp needed",1
+M5,1798492807,ETH,breakout,"Costs: 40.64 bp room, 64.10 bp needed",1
+M5,1798493706,DOGE,trend,BTC trend disagrees,-1
+M5,1798494608,ADA,trend,BTC trend disagrees,-1
+M5,1798494608,LINK,trend,BTC trend disagrees,-1
+M5,1798494910,LTC,trend,BTC trend disagrees,-1
+M5,1798495209,AVAX,trend,BTC trend disagrees,-1
+M5,1798495508,BTC,trend,"Costs: 40.10 bp room, 64.10 bp needed",1
+M5,1798495508,SOL,trend,"Costs: 50.37 bp room, 64.10 bp needed",1
+M5,1798496108,LTC,trend,BTC trend disagrees,-1
+M5,1798496409,ADA,trend,BTC trend disagrees,-1
+M5,1798496709,LINK,trend,BTC trend disagrees,-1
+M5,1798497306,LINK,trend,"Costs: 38.59 bp room, 63.90 bp needed",-1
+M5,1798497606,BTC,trend,"Costs: 30.04 bp room, 64.10 bp needed",1
+M5,1798497606,SOL,trend,"Costs: 33.89 bp room, 64.10 bp needed",1
+M5,1798497606,BNB,trend,"Costs: 28.84 bp room, 64.10 bp needed",1
+M5,1798497910,DOGE,trend,BTC trend disagrees,-1
+M5,1798498506,LTC,trend,BTC trend disagrees,-1
+M5,1798500309,BTC,breakout,"Costs: 41.31 bp room, 64.10 bp needed",1
+M5,1798500309,ETH,breakout,"Costs: 41.43 bp room, 64.10 bp needed",1
+M5,1798500309,SOL,breakout,"Costs: 44.67 bp room, 64.10 bp needed",1
+M5,1798500309,XRP,breakout,"Costs: 37.42 bp room, 64.10 bp needed",1
+M5,1798500309,LINK,breakout,"Costs: 51.45 bp room, 64.10 bp needed",1
+M5,1798500610,XRP,bounce,BTC trend disagrees,-1
+M5,1798500909,BTC,breakout,"Costs: 47.95 bp room, 64.10 bp needed",1
+M5,1798500909,ETH,breakout,"Costs: 48.86 bp room, 64.10 bp needed",1
+M5,1798500909,SOL,breakout,"Costs: 51.45 bp room, 64.10 bp needed",1
+M5,1798500909,XRP,breakout,"Costs: 43.86 bp room, 64.10 bp needed",1
+M5,1798500909,BNB,breakout,"Costs: 37.37 bp room, 64.10 bp needed",1
+M5,1798500909,DOGE,breakout,"Costs: 60.21 bp room, 64.10 bp needed",1
+M5,1798500909,LINK,breakout,"Costs: 59.77 bp room, 64.10 bp needed",1
+M5,1798500909,AVAX,breakout,"Costs: 45.53 bp room, 64.10 bp needed",1
+M5,1798501210,DOGE,bounce,BTC trend disagrees,-1
+M5,1798501807,LINK,breakout,"Costs: 59.22 bp room, 64.10 bp needed",1
+M5,1798502109,LTC,bounce,BTC trend disagrees,-1
+M5,1798502708,AVAX,trend,"Costs: 50.71 bp room, 64.10 bp needed",1
+M5,1798503010,LTC,trend,BTC trend disagrees,-1
+M5,1798503608,LTC,trend,BTC trend disagrees,-1
+M5,1798504806,LTC,trend,BTC trend disagrees,-1
+M5,1798505406,LINK,trend,"Costs: 53.09 bp room, 64.10 bp needed",1
+M5,1798506014,XRP,trend,BTC trend disagrees,-1
+M5,1798506014,ADA,trend,BTC trend disagrees,-1
+M5,1798506014,DOGE,trend,BTC trend disagrees,-1
+M5,1798506014,LTC,trend,BTC trend disagrees,-1
+M5,1798506306,AVAX,trend,"Costs: 38.28 bp room, 64.10 bp needed",1
+M5,1798506606,BNB,trend,"Costs: 32.19 bp room, 64.10 bp needed",1
+M5,1798507508,ADA,trend,"Costs: 55.48 bp room, 64.10 bp needed",1
+M5,1798508106,XRP,trend,"Costs: 46.11 bp room, 64.10 bp needed",1
+M5,1798508406,DOGE,trend,"Costs: 48.21 bp room, 64.10 bp needed",1
+M5,1798509906,LTC,trend,BTC trend disagrees,-1
+M5,1798510506,SOL,trend,"Costs: 50.41 bp room, 64.10 bp needed",1
+M5,1798510506,ADA,trend,"Costs: 62.57 bp room, 64.10 bp needed",1
+M5,1798510806,XRP,trend,BTC trend disagrees,-1
+M5,1798510806,AVAX,trend,"Costs: 52.49 bp room, 64.10 bp needed",1
+M5,1798511409,BTC,trend,"Costs: 41.33 bp room, 64.10 bp needed",1
+M5,1798511409,ETH,trend,"Costs: 43.01 bp room, 64.10 bp needed",1
+M5,1798511409,BNB,trend,"Costs: 31.80 bp room, 64.10 bp needed",1
+M5,1798511409,DOGE,trend,"Costs: 47.29 bp room, 64.10 bp needed",1
+M5,1798511409,LINK,trend,"Costs: 33.56 bp room, 64.10 bp needed",1
+M5,1798511706,LINK,breakout,"Costs: 52.42 bp room, 64.10 bp needed",1
+M5,1798512006,XRP,trend,BTC trend disagrees,-1
+M5,1798512606,XRP,trend,BTC trend disagrees,-1
+M5,1798512909,XRP,trend,BTC trend disagrees,-1
+M5,1798513506,BTC,trend,"Costs: 45.15 bp room, 64.10 bp needed",1
+M5,1798513806,LINK,breakout,"Costs: 59.05 bp room, 64.10 bp needed",1
+M5,1798514106,BTC,trend,"Costs: 43.26 bp room, 64.10 bp needed",1
+M5,1798514406,XRP,trend,"Costs: 42.81 bp room, 64.10 bp needed",1
+M5,1798514406,DOGE,breakout,"Costs: 47.69 bp room, 64.10 bp needed",1
+M5,1798514406,AVAX,breakout,"Costs: 46.49 bp room, 64.10 bp needed",1
+M5,1798514706,BNB,breakout,"Costs: 34.51 bp room, 64.10 bp needed",1
+M5,1798515606,LINK,breakout,"Costs: 59.88 bp room, 64.10 bp needed",1
+M5,1798515909,BTC,breakout,"Costs: 36.03 bp room, 64.10 bp needed",1
+M5,1798515909,ETH,breakout,"Costs: 37.03 bp room, 64.10 bp needed",1
+M5,1798515909,SOL,breakout,"Costs: 40.21 bp room, 64.10 bp needed",1
+M5,1798515909,XRP,breakout,"Costs: 39.34 bp room, 64.10 bp needed",1
+M5,1798515909,ADA,breakout,"Costs: 55.73 bp room, 64.10 bp needed",1
+M5,1798515909,DOGE,breakout,"Costs: 48.10 bp room, 64.10 bp needed",1
+M5,1798515909,LINK,breakout,"Costs: 60.90 bp room, 64.10 bp needed",1
+M5,1798519206,LTC,trend,BTC trend disagrees,-1
+M5,1798519206,LTC,breakout,BTC trend disagrees,-1
+M5,1798521008,SOL,trend,"Costs: 31.57 bp room, 64.10 bp needed",1
+M5,1798521008,BNB,trend,"Costs: 27.75 bp room, 64.10 bp needed",1
+M5,1798521306,XRP,trend,"Costs: 35.96 bp room, 64.10 bp needed",1
+M5,1798521606,LTC,trend,BTC trend disagrees,-1
+M5,1798523706,LTC,breakout,BTC trend disagrees,-1
+M5,1798524308,BNB,trend,"Costs: 29.29 bp room, 64.10 bp needed",1
+M5,1798524308,DOGE,trend,"Costs: 46.54 bp room, 64.10 bp needed",1
+M5,1798525507,SOL,trend,"Costs: 38.92 bp room, 64.10 bp needed",1
+M5,1798526106,BNB,trend,"Costs: 28.66 bp room, 64.10 bp needed",1
+M5,1798526106,LINK,trend,"Costs: 50.89 bp room, 64.10 bp needed",1
+M5,1798527011,BNB,trend,"Costs: 27.45 bp room, 64.10 bp needed",1
+M5,1798527308,XRP,trend,BTC trend disagrees,-1
+M5,1798527907,XRP,breakout,BTC trend disagrees,-1
+M5,1798527907,LTC,trend,BTC trend disagrees,-1
+M5,1798529706,BTC,breakout,"Costs: 30.08 bp room, 63.90 bp needed",-1
+M5,1798529706,ETH,breakout,"Costs: 33.14 bp room, 63.90 bp needed",-1
+M5,1798529706,XRP,breakout,"Costs: 32.78 bp room, 63.90 bp needed",-1
+M5,1798529706,ADA,breakout,"Costs: 46.19 bp room, 63.90 bp needed",-1
+M5,1798529706,DOGE,breakout,"Costs: 39.31 bp room, 63.90 bp needed",-1
+M5,1798529706,AVAX,breakout,"Costs: 27.53 bp room, 63.90 bp needed",-1
+M5,1798530012,BTC,bounce,BTC trend disagrees,1
+M5,1798530012,ADA,bounce,BTC trend disagrees,1
+M5,1798530012,DOGE,bounce,BTC trend disagrees,1
+M5,1798530012,AVAX,bounce,BTC trend disagrees,1
+M5,1798530308,BTC,breakout,"Costs: 30.66 bp room, 63.90 bp needed",-1
+M5,1798530308,ETH,breakout,"Costs: 35.81 bp room, 63.90 bp needed",-1
+M5,1798530308,SOL,breakout,"Costs: 37.78 bp room, 63.90 bp needed",-1
+M5,1798530308,XRP,breakout,"Costs: 35.17 bp room, 63.90 bp needed",-1
+M5,1798530308,BNB,breakout,"Costs: 26.67 bp room, 63.90 bp needed",-1
+M5,1798530308,ADA,breakout,"Costs: 49.74 bp room, 63.90 bp needed",-1
+M5,1798530308,DOGE,breakout,"Costs: 42.20 bp room, 63.90 bp needed",-1
+M5,1798530308,LINK,breakout,"Costs: 50.14 bp room, 63.90 bp needed",-1
+M5,1798530308,AVAX,breakout,"Costs: 34.77 bp room, 63.90 bp needed",-1
+M5,1798530308,LTC,breakout,"Costs: 45.58 bp room, 63.90 bp needed",-1
+M5,1798530610,SOL,bounce,BTC trend disagrees,1
+M5,1798530610,ADA,bounce,BTC trend disagrees,1
+M5,1798530610,LINK,bounce,BTC trend disagrees,1
+M5,1798531212,BTC,breakout,"Costs: 43.23 bp room, 63.90 bp needed",-1
+M5,1798531212,ETH,breakout,"Costs: 47.09 bp room, 63.90 bp needed",-1
+M5,1798531212,ADA,breakout,"Costs: 55.66 bp room, 63.90 bp needed",-1
+M5,1798531212,DOGE,breakout,"Costs: 50.57 bp room, 63.90 bp needed",-1
+M5,1798531507,ETH,breakout,"Costs: 50.37 bp room, 63.90 bp needed",-1
+M5,1798531507,BNB,breakout,"Costs: 37.87 bp room, 63.90 bp needed",-1
+M5,1798531507,DOGE,breakout,"Costs: 57.94 bp room, 63.90 bp needed",-1
+M5,1798531813,BTC,breakout,"Costs: 49.32 bp room, 63.90 bp needed",-1
+M5,1798531813,ETH,breakout,"Costs: 54.87 bp room, 63.90 bp needed",-1
+M5,1798531813,SOL,breakout,"Costs: 54.05 bp room, 63.90 bp needed",-1
+M5,1798531813,XRP,breakout,"Costs: 51.34 bp room, 63.90 bp needed",-1
+M5,1798531813,BNB,breakout,"Costs: 41.34 bp room, 63.90 bp needed",-1
+M5,1798531813,DOGE,breakout,Enter,-1
+M5,1798531813,AVAX,breakout,"Costs: 50.00 bp room, 63.90 bp needed",-1
+M5,1798532108,SOL,bounce,BTC trend disagrees,1
+M5,1798532108,BNB,bounce,BTC trend disagrees,1
+M5,1798532108,DOGE,trend,Occupied,-1
+M5,1798533306,BTC,trend,"Costs: 56.03 bp room, 63.90 bp needed",-1
+M5,1798533611,BNB,trend,BTC trend disagrees,1
+M5,1798533907,SOL,trend,BTC trend disagrees,1
+M5,1798533907,ADA,trend,BTC trend disagrees,1
+M5,1798533907,LINK,trend,BTC trend disagrees,1
+M5,1798533907,AVAX,trend,BTC trend disagrees,1
+M5,1798535106,SOL,trend,BTC trend disagrees,1
+M5,1798535106,LINK,trend,BTC trend disagrees,1
+M5,1798535706,SOL,trend,BTC trend disagrees,1
+M5,1798536366,SOL,trend,BTC trend disagrees,1
+M5,1798537811,ETH,trend,"Costs: 33.71 bp room, 63.90 bp needed",-1
+M5,1798537811,BNB,trend,BTC trend disagrees,1
+M5,1798539012,AVAX,trend,"Costs: 21.68 bp room, 63.90 bp needed",-1
+M5,1798544567,LTC,trend,Late,-1
+M5,1798545005,ADA,trend,"Costs: 53.30 bp room, 63.90 bp needed",-1
+M5,1798545005,AVAX,trend,"Costs: 39.57 bp room, 63.90 bp needed",-1
+M5,1798545905,LTC,trend,"Costs: 49.55 bp room, 63.90 bp needed",-1
+M15,1798390135,BNB,trend,Late,1
+M15,1798390135,LINK,trend,Late,1
+M15,1798468208,BTC,trend,Enter,-1
+M15,1798468208,SOL,trend,Enter,-1
+M15,1798468208,BNB,trend,Enter,-1
+M15,1798470008,SOL,trend,Enter,-1
+M15,1798472706,ETH,trend,Enter,-1
+M15,1798472706,SOL,trend,Enter,-1
+M15,1798472706,BNB,trend,Enter,-1
+M15,1798472706,AVAX,trend,Enter,-1
+M15,1798474508,BTC,trend,Enter,-1
+M15,1798475408,XRP,breakout,Cap,-1
+M15,1798475408,LINK,breakout,Cap,-1
+M15,1798475408,LTC,breakout,Cap,-1
+M15,1798479906,ETH,trend,Enter,-1
+M15,1798483506,ETH,trend,Enter,-1
+M15,1798484409,BTC,trend,Enter,-1
+M15,1798484409,SOL,trend,Enter,-1
+M15,1798484409,BNB,trend,"Costs: 56.41 bp room, 63.90 bp needed",-1
+M15,1798490706,ADA,trend,Enter,-1
+M15,1798490706,AVAX,trend,"Costs: 58.99 bp room, 63.90 bp needed",-1
+M15,1798493406,ETH,breakout,BTC trend disagrees,1
+M15,1798494308,ETH,bounce,Enter,-1
+M15,1798494308,ADA,trend,Enter,-1
+M15,1798494308,LINK,trend,Enter,-1
+M15,1798495209,XRP,trend,Enter,-1
+M15,1798495209,AVAX,trend,Enter,-1
+M15,1798497006,XRP,trend,Enter,-1
+M15,1798498808,ADA,trend,Enter,-1
+M15,1798501506,BTC,breakout,Enter,1
+M15,1798501506,ETH,breakout,Enter,1
+M15,1798501506,SOL,breakout,Enter,1
+M15,1798501506,BNB,breakout,"Costs: 57.08 bp room, 64.10 bp needed",1
+M15,1798503308,SOL,bounce,BTC trend disagrees,-1
+M15,1798503308,LINK,bounce,BTC trend disagrees,-1
+M15,1798506014,DOGE,trend,BTC trend disagrees,-1
+M15,1798510506,BTC,trend,Enter,-1
+M15,1798510506,XRP,trend,Enter,-1
+M15,1798510506,DOGE,trend,Enter,-1
+M15,1798513208,XRP,trend,Enter,-1
+M15,1798514106,LINK,breakout,BTC trend disagrees,1
+M15,1798515006,LTC,trend,BTC trend disagrees,-1
+M15,1798515909,BNB,breakout,"Costs: 57.22 bp room, 64.10 bp needed",1
+M15,1798515909,ADA,breakout,Enter,1
+M15,1798515909,LINK,breakout,Enter,1
+M15,1798515909,AVAX,breakout,Cap,1
+M15,1798516809,ADA,bounce,BTC trend disagrees,-1
+M15,1798516809,LINK,breakout,Occupied,1
+M15,1798518606,ETH,trend,Occupied,1
+M15,1798519510,SOL,trend,Occupied,1
+M15,1798519510,LTC,trend,BTC trend disagrees,-1
+M15,1798523106,XRP,trend,BTC trend disagrees,-1
+M15,1798528506,BTC,trend,"Costs: 47.29 bp room, 63.90 bp needed",-1
+M15,1798528506,DOGE,trend,Enter,-1
+M15,1798528506,AVAX,trend,"Costs: 51.11 bp room, 63.90 bp needed",-1
+M15,1798530308,BTC,breakout,"Costs: 47.92 bp room, 63.90 bp needed",-1
+M15,1798530308,ETH,breakout,"Costs: 59.11 bp room, 63.90 bp needed",-1
+M15,1798530308,XRP,breakout,"Costs: 57.74 bp room, 63.90 bp needed",-1
+M15,1798530308,BNB,trend,"Costs: 42.18 bp room, 63.90 bp needed",-1
+M15,1798530308,BNB,breakout,"Costs: 42.18 bp room, 63.90 bp needed",-1
+M15,1798530308,ADA,trend,Enter,-1
+M15,1798530308,DOGE,breakout,Occupied,-1
+M15,1798530308,LINK,trend,Enter,-1
+M15,1798530308,AVAX,breakout,"Costs: 54.45 bp room, 63.90 bp needed",-1
+M15,1798531212,ETH,breakout,Enter,-1
+M15,1798532108,BTC,bounce,BTC trend disagrees,1
+M15,1798533011,ETH,bounce,BTC trend disagrees,1
+M15,1798533907,SOL,trend,BTC trend disagrees,1
+M15,1798534813,AVAX,trend,Enter,-1
+M15,1798537506,ADA,trend,Enter,-1
+M15,1798537506,LINK,trend,Enter,-1
+M15,1798546505,LTC,trend,Enter,-1
+M30,1798473608,BTC,trend,Enter,-1
+M30,1798475408,XRP,breakout,Enter,-1
+M30,1798475408,LTC,breakout,Enter,-1
+M30,1798491608,BTC,trend,Enter,-1
+M30,1798491608,SOL,trend,Enter,-1
+M30,1798491608,BNB,trend,Enter,-1
+M30,1798495209,BTC,trend,Enter,-1
+M30,1798495209,SOL,trend,Enter,-1
+M30,1798502410,ETH,breakout,Enter,1
+M30,1798502410,SOL,breakout,Enter,1
+M30,1798502410,BNB,breakout,Enter,1
+M30,1798504210,XRP,trend,BTC trend disagrees,-1
+M30,1798504210,ADA,trend,BTC trend disagrees,-1
+M30,1798504210,DOGE,trend,BTC trend disagrees,-1
+M30,1798504210,LINK,trend,BTC trend disagrees,-1
+M30,1798504210,AVAX,trend,BTC trend disagrees,-1
+M30,1798513208,DOGE,trend,BTC trend disagrees,-1
+M30,1798516809,LINK,breakout,Cap,1
+M30,1798518606,LINK,breakout,Cap,1
+M30,1798520408,XRP,trend,BTC trend disagrees,-1
+M30,1798520408,LINK,bounce,BTC trend disagrees,-1
+M30,1798525812,BTC,trend,Cap,1
+M30,1798527607,DOGE,trend,BTC trend disagrees,-1
+M30,1798529412,ETH,trend,Occupied,1
+M30,1798529412,AVAX,trend,BTC trend disagrees,-1
+M30,1798531212,BTC,trend,Enter,-1
+M30,1798531212,ETH,trend,Enter,-1
+M30,1798531212,SOL,trend,Occupied,-1
+M30,1798531212,XRP,breakout,Enter,-1
+M30,1798531212,BNB,trend,Occupied,-1
+M30,1798531212,ADA,trend,Enter,-1
+H1,1798477208,XRP,trend,BTC trend disagrees,-1
+H1,1798477208,LTC,breakout,BTC trend disagrees,-1
+H1,1798502410,BTC,trend,Enter,1
+H1,1798502410,BTC,breakout,Occupied,1
+H1,1798502410,ETH,trend,Enter,1
+H1,1798502410,ETH,breakout,Occupied,1
+H1,1798502410,SOL,trend,Enter,1
+H1,1798502410,SOL,breakout,Occupied,1
+H1,1798502410,BNB,trend,Enter,1
+H1,1798513208,BNB,trend,Enter,1
+H1,1798516809,BTC,trend,Enter,1
+H1,1798516809,LINK,breakout,Cap,1
+H1,1798524007,ADA,trend,BTC trend disagrees,-1
+H1,1798524007,AVAX,trend,BTC trend disagrees,-1
+H1,1798531212,LINK,trend,BTC trend disagrees,-1
+H1,1798534813,SOL,trend,Enter,1
+H1,1798534813,BNB,trend,Enter,1
+H1,1798538410,LINK,trend,BTC trend disagrees,-1
+H1,1798544567,XRP,breakout,BTC trend disagrees,-1
+H1,1798544567,DOGE,breakout,BTC trend disagrees,-1

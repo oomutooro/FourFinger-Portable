@@ -14,6 +14,9 @@
   <script defer src="backtest_data.js"></script>
   <script defer src="strategy_stats.js"></script>
   <script defer src="experiment_data.js"></script>
+  <script defer src="quant.js"></script>
+  <script defer src="scorecard.js"></script>
+  <script defer src="risk_snapshot.js"></script>
   <script defer src="forward.js"></script>
   <script defer src="experiments.js"></script>
   <script defer src="intelligence.js"></script>
@@ -34,6 +37,7 @@
       </div>
       <nav aria-label="Dashboard views">
         <button data-view="world" aria-pressed="true">Markets</button>
+        <button data-view="scorecard" aria-pressed="false">Scorecard</button>
         <button data-view="analysis" aria-pressed="false">Analysis</button>
         <button data-view="flow" aria-pressed="false">Bot flow</button>
         <button data-view="intelligence" aria-pressed="false">Intelligence</button>
@@ -52,6 +56,7 @@
   <main class="wrap">
     <noscript>This local dashboard needs JavaScript enabled.</noscript>
     <div id="warning" role="alert" hidden></div>
+    <section id="scorecard" hidden></section>
     <section id="intelligence" hidden>
       <div class="row title-row">
         <div><h1>Strategy intelligence</h1><span class="detail" id="lab-coverage"></span></div>

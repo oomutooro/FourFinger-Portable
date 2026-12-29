@@ -35,6 +35,10 @@ The initial push is a point-in-time snapshot. There is no automatic upload. If a
 
 ## Included data and documentation
 
+Use **Dashboard.cmd → Scorecard** for the [strategy performance audit](STRATEGY_AUDIT.md). It separates main account results, independent simulations, forecast comparisons and decisions that need review.
+
+Open **Dashboard.cmd → Strategy experiments → Parallel tests → Quant risk replay** to compare original, adaptive and fixed simulated sizes. See [the method and first results](QUANT_REPLAY.md).
+
 | Location | Purpose |
 |---|---|
 | [Operator guide](BOT_GUIDE.md) | Chart zones, minute scans, market conditions, lifecycle and timing tests |

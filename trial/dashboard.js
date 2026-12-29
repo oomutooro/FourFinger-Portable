@@ -61,7 +61,8 @@ let state,
   view = window.worldUI ? 'world' : 'monitor',
   filter = 'all';
 const isWorldView = () => ['world', 'analysis', 'flow'].includes(view);
-if (['#analysis', '#flow', '#intelligence'].includes(window.location?.hash))
+const combinedView = () => view === 'intelligence' || view === 'scorecard';
+if (['#analysis', '#flow', '#intelligence', '#scorecard'].includes(window.location?.hash))
   view = window.location.hash.slice(1);
 if (['#review-m1', '#ema-watch', '#parallel'].includes(window.location?.hash)) view = 'intelligence';
 if (window.location?.hash === '#crypto') view = 'monitor';
@@ -192,6 +193,15 @@ function renderFrames() {
     .join('');
 }
 function renderHealth() {
+  if (view === 'scorecard') {
+    const market = window.worldUI.snapshot();
+    const issues = window.scorecard.health(state, market.data?.book, now(), readError, market.error);
+    $('health').textContent = issues.length ? 'Check data' : 'Saved results';
+    $('age').textContent = state && market.data ? stamp(Math.min(state.at, market.data.book.at)) : '';
+    $('warning').hidden = !issues.length;
+    $('warning').textContent = issues.join(' ');
+    return;
+  }
   if (view === 'intelligence') return intelligence.health(state, readError, window.worldUI.snapshot());
   if (isWorldView()) return window.worldUI.health();
   if (!state) {
@@ -255,7 +265,7 @@ function renderHealth() {
 }
 
 function refresh() {
-  if (view === 'intelligence') window.worldUI.refresh();
+  if (combinedView()) window.worldUI.refresh();
   if (isWorldView()) return window.worldUI.refresh();
   if (loading) return;
   loading = true;
@@ -862,10 +872,17 @@ function render() {
   $('analysis').hidden = view !== 'analysis';
   $('flow').hidden = view !== 'flow';
   $('intelligence').hidden = view !== 'intelligence';
-  $('frames').hidden = isWorldView() || view === 'intelligence';
+  $('scorecard').hidden = view !== 'scorecard';
+  $('frames').hidden = isWorldView() || combinedView();
   if (view !== 'flow') window.flowUI?.stop();
   $('monitor').hidden = view !== 'monitor';
   $('performance').hidden = view !== 'performance';
+  if (view === 'scorecard') {
+    $('scorecard').innerHTML = window.scorecard.draw(
+      { row, table, pnl, esc, stamp, now }, state, window.worldUI.snapshot().data, window.riskSnapshot,
+    );
+    return renderHealth();
+  }
   if (view === 'intelligence') {
     intelligence.draw(state, window.worldUI.snapshot().data);
     return renderHealth();
@@ -950,7 +967,7 @@ $('refresh').onclick = refresh;
 new ResizeObserver(renderChart).observe($('chart'));
 if (window.worldUI) {
   window.worldUI.init(() => {
-    if (view === 'intelligence') render();
+    if (combinedView()) render();
   });
   render();
 }

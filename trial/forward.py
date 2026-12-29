@@ -13,6 +13,7 @@ import entry_lab
 from diagnostics import worker_log
 from portfolio import ASSETS, FRAMES, stock_session
 from rules import names
+from risk_snapshot import risk_tape
 from timeframe_review import LOWER, review_bar
 
 VERSION = 1
@@ -582,6 +583,8 @@ def attach(view, path, *, crypto):
     tmp.write_text(json.dumps(book, allow_nan=False, separators=(",", ":")), encoding="utf8")
     tmp.replace(path)
     view["parallel"] = {k: v for k, v in book.items() if k != "closed"}
+    # Minimal realized fills for the dashboard's independent sizing replay.
+    view["parallel"]["riskTape"] = risk_tape(book)
     try:
         import learning
 

@@ -150,8 +150,21 @@ footer,
 }
 nav {
   align-self: stretch;
-  gap: 24px;
+  gap: 16px;
+  overflow-x: auto;
 }
+#scorecard .section { margin: 16px 0; }
+#scorecard p { color: var(--muted); max-width: 100ch; }
+#scorecard h3 { margin: 20px 0 8px; }
+#scorecard .audit-totals { display: flex; flex-wrap: wrap; gap: 12px; }
+#scorecard .audit-totals > div {
+  flex: 1 1 200px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#scorecard .audit-totals strong { display: block; font-size: 24px; margin: 6px 0; }
 nav button {
   height: 100%;
   white-space: nowrap;

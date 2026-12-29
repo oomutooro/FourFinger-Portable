@@ -16,6 +16,7 @@ const insights = [
   'forward',
   'experiments',
   'intelligence',
+  'scorecard',
 ].map((name) => fs.readFileSync(path.join(__dirname, '../trial/' + name + '.js'), 'utf8'));
 const at = 1800000006;
 
@@ -313,7 +314,12 @@ test('the freeze remains visible while strategy inspection and filter resets wor
   };
   const ui = dashboard(crypto, paper, report, comparisons),
     n = ui.nodes;
+  ui.click({ view: 'scorecard' });
+  assert.equal(n.scorecard.hidden, false);
+  assert.match(n.scorecard.innerHTML, /Strategy performance centre/);
+  assert.match(n.scorecard.innerHTML, /Waiting for a matching study checkpoint/);
   ui.click({ view: 'intelligence' });
+  assert.equal(n.scorecard.hidden, true);
   assert.equal(n['lab-symbol'].value, 'XAUUSD');
   assert.match(n['exp-output'].innerHTML, /EMA 5\/8 cross/);
   assert.match(n['exp-output'].innerHTML, /\+0.200%/);

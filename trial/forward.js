@@ -89,6 +89,46 @@ window.forwardUI = (() => {
     return { all, headers };
   }
 
+  function riskPanel(api, all, state, markets) {
+    if (!window.quant) return '';
+    const { row, pnl, table, stamp } = api;
+    const output = [];
+    for (const [source, snapshot] of [['markets', markets], ['crypto', state]]) {
+      const selected = new Set(all.filter(s => s.crypto === (source === 'crypto'))
+        .map(s => s.symbol + ':' + s.frame));
+      if (!selected.size) continue;
+      const run = snapshot.parallel;
+      const saved = window.riskSnapshot?.[source];
+      const data = run.riskTape ? run : saved?.trial === run.trial && saved.end === run.end && saved.at <= run.at ? saved : null;
+      if (!data) {
+        output.push('<p>Waiting for ' + source + ' fills. Reopen Dashboard.cmd to refresh.</p>');
+        continue;
+      }
+      const group = symbol => source === 'crypto' ? 'Crypto' : markets.assets[symbol]?.group;
+      try {
+        const fills = window.quant.replayRisk(data.riskTape, group, data.at)
+          .filter(p => selected.has(p.symbol + ':' + p.frame));
+        const rows = [];
+        for (const [key, [label]] of Object.entries(rules)) {
+          const r = window.quant.riskSummary(fills.filter(p => p.rule === key));
+          if (!r) continue;
+          const tail = v => v === null ? '—' : pnl(v);
+          rows.push(row(label, r.n, r.ready, r.reduced, pnl(r.base.net), pnl(r.shadow.net),
+            pnl(r.flat.net), pnl(r.shadow.net - r.flat.net),
+            '$' + r.base.drawdown.toFixed(2) + ' → $' + r.shadow.drawdown.toFixed(2),
+            tail(r.base.tail) + ' → ' + tail(r.shadow.tail)));
+        }
+        output.push(`<h4>${source === 'crypto' ? 'Crypto' : 'Markets'} · ${stamp(data.at)}${data !== run ? ' · Saved on dashboard launch' : ''}</h4>` +
+          table('Study|Exits|Eligible|Halved|Original|Adaptive|Fixed|Adaptive − fixed|Max drawdown|Worst 5% avg', rows, 'No closed tests here.'));
+      } catch {
+        output.push('<p>Incomplete ' + source + ' risk data. Replay unavailable.</p>');
+      }
+    }
+    return `<h3>Quant risk replay · Paper only</h3>
+      <p>After 20 earlier exits in the same market group, study and direction, a nonpositive average cuts the next simulated entry from $100 to $50. Filters change the displayed exits only.</p>
+      <p>Compare net USD after costs with a fixed size using the same total entry dollars. A positive difference favors timing. Drawdown and worst 5% show original → adaptive, using closed trades only. Studies overlap.</p>` + output.join('');
+  }
+
   function comparison(api, series, positions) {
     const rows = Object.entries(rules).map(([key, [label, desc]]) => {
       const results = series.map((s) => s.results[key]).filter(Boolean);
@@ -382,6 +422,7 @@ window.forwardUI = (() => {
       entryLab(api, all, catalog, state, markets) +
       teamReview(api, all) +
       comparison(api, all, positions) +
+      riskPanel(api, all, state, markets) +
       `<p>Returns average completed trades after simulated costs. Open P&amp;L is separate. Only market, instrument and timeframe filters apply here.</p>`;
     const holdings = positions.map((p) =>
       row(
@@ -445,5 +486,5 @@ window.forwardUI = (() => {
       <p>Stops start two entry ATRs away. The trail studies and four EMA trend tighten after full candles. Markets also uses a three ATR target and a twelve-bar time limit. Quotes are sampled, so intrabar moves can be missed.</p>
       <p>Shorts are simulated. Borrowing, financing and leverage are excluded. These studies omit portfolio caps and evidence-based sizing. Exposure and results stay out of the primary books.</p></details>`;
   }
-  return { draw, decision, teamReview, entryLab, learningPanel };
+  return { draw, decision, teamReview, entryLab, learningPanel, riskPanel };
 })();

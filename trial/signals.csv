@@ -1378,6 +1378,7 @@ M1,1798546625,LINK,breakout,"Costs: 16.89 bp room, 63.90 bp needed",-1
 M1,1798546745,ETH,trend,"Costs: 11.96 bp room, 63.90 bp needed",-1
 M1,1798546745,LTC,trend,BTC trend disagrees,1
 M1,1798546865,LTC,trend,BTC trend disagrees,1
+M1,1798547105,AVAX,trend,"Costs: 11.00 bp room, 63.90 bp needed",-1
 M5,1798464305,BTC,breakout,"Costs: 37.76 bp room, 64.10 bp needed",1
 M5,1798465205,BTC,breakout,"Costs: 48.84 bp room, 64.10 bp needed",1
 M5,1798465205,SOL,breakout,"Costs: 43.08 bp room, 64.10 bp needed",1

@@ -67,6 +67,7 @@ window.flowUI = (() => {
         .join('');
   }
   function details(s) {
+    const capPct = 100 * (s.exposureCap ?? 0.05);
     const setups = s.opened + s.blocked;
     const rows = {
       research: [
@@ -101,8 +102,8 @@ window.flowUI = (() => {
     $('stage-detail').innerHTML =
       `<span class="pill">Stage ${stages.indexOf(stage) + 1} / 6</span><h2>${cap(stage)}</h2>
       <p>${words[stage]}</p>${rows[stage].map(([name, v]) => `<div class="row stat"><span>${esc(name)}</span><b>${v}</b></div>`).join('')}
-      <div class="meter-key row"><small>Entry exposure</small><small>${((100 * s.exposure) / s.nav).toFixed(2)}% / 5%</small></div>
-      <progress aria-label="Exposure at entry" value="${Math.min(5, (100 * s.exposure) / s.nav)}" max="5"></progress>
+      <div class="meter-key row"><small>Entry exposure / maximum</small><small>${((100 * s.exposure) / s.nav).toFixed(2)}% / ${capPct}%</small></div>
+      <progress aria-label="Exposure at entry" value="${Math.min(capPct, (100 * s.exposure) / s.nav)}" max="${capPct}"></progress>
       <p class="note">${s.checks ? `${s.checks} strategy checks produced ${setups} complete setups.` : 'No new closed bars were evaluated. Position checks continue on fresh quotes.'}</p>`;
   }
   function decisions(s) {

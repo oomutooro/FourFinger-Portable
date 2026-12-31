@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Four Finger · Markets</title>
+  <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="dashboard.css">
   <link rel="stylesheet" href="insights.css">
   <link rel="stylesheet" href="intelligence.css">
   <link rel="stylesheet" href="boardui.css">
+  <link rel="stylesheet" href="workspace.css">
   <script defer src="technicals.js"></script>
   <script defer src="analysis.js"></script>
   <script defer src="flow.js"></script>
@@ -27,22 +29,25 @@
   <header>
     <div class="wrap top">
       <div class="brand">
-        <svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true" fill="currentColor">
-          <rect x="0" y="12" width="5" height="15" rx="2.5"/>
-          <rect x="7.5" y="5" width="5" height="20" rx="2.5"/>
-          <rect x="15" y="1" width="5" height="22" rx="2.5"/>
-          <rect x="22.5" y="8" width="5" height="13" rx="2.5"/>
+        <svg width="33" height="32" viewBox="0 0 33 32" aria-hidden="true" fill="currentColor">
+          <g transform="translate(7) skewX(-14)">
+            <rect x="0" y="15" width="5.3" height="14" rx="2.65" fill="#91abff"/>
+            <rect x="7" y="8" width="5.3" height="21" rx="2.65" fill="#788aff"/>
+            <rect x="14" y="2" width="5.3" height="27" rx="2.65" fill="#a091ff"/>
+            <rect x="21" y="10" width="5.3" height="19" rx="2.65" fill="#c9b4ff"/>
+          </g>
         </svg>
         Four Finger <span class="paper">Paper only</span>
       </div>
       <nav aria-label="Dashboard views">
-        <button data-view="world" aria-pressed="true">Markets</button>
-        <button data-view="scorecard" aria-pressed="false">Scorecard</button>
-        <button data-view="analysis" aria-pressed="false">Analysis</button>
-        <button data-view="flow" aria-pressed="false">Bot flow</button>
-        <button data-view="intelligence" aria-pressed="false">Intelligence</button>
-        <button data-view="monitor" aria-pressed="false">Crypto bots</button>
-        <button data-view="performance" aria-pressed="false">Crypto results</button>
+        <button data-view="world" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v5m0 7v4M12 2v3m0 8v5M19 7v5m0 6v4M3 9h4v7H3zM10 5h4v8h-4zM17 12h4v6h-4z"/></svg>Markets</button>
+        <button data-view="scorecard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 8h8m-8 4h8m-8 4h4"/></svg>Scorecard</button>
+        <button data-view="analysis" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v17h18M7 14l4-5 4 3 6-7"/></svg>Analysis</button>
+        <button data-view="flow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8v8m3-11h4a7 7 0 0 1 7 7v4"/><circle cx="5" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg>Bot flow</button>
+        <button data-view="intelligence" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Zm9-3v6m-3-3h6"/></svg>Intelligence</button>
+        <button data-view="monitor" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M12 7V3H9M8 12v2m8-2v2m-6 3h4"/></svg>Crypto bots</button>
+        <button data-view="performance" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19v-6h3v6zm7 0V4h3v15zm7 0V9h3v10z"/></svg>Crypto results</button>
+        <span id="nav-indicator" aria-hidden="true"></span>
       </nav>
       <div class="connection">
         <span id="health" role="status">Loading snapshot…</span>
@@ -160,6 +165,7 @@
               <button id="show-fast" aria-pressed="false">SMA 20</button>
               <button id="show-slow" aria-pressed="false">SMA 50</button>
               <button id="show-levels" aria-pressed="true">Support &amp; resistance</button>
+              <button class="marker-filter" id="study-chart-blocks" aria-pressed="true" hidden>Blocked signals</button>
             </div>
             <button class="ema-pair" id="study-chart-ema" aria-pressed="true" hidden></button>
             <div id="study-chart"></div>
@@ -202,40 +208,45 @@
       </div><div id="flow-events"></div></article>
     </section>
     <section id="world" hidden>
-      <div id="overview" class="row"></div>
+      <div id="overview" aria-label="Markets account summary"></div>
       <div class="layout">
         <div class="workspace">
           <article class="market">
             <div class="row market-head">
-              <div class="inline">
+              <div class="inline instrument-line">
+                <span id="instrument-art" aria-hidden="true"></span>
                 <select id="instrument" aria-label="Global instrument"></select>
                 <div id="market-price" class="inline"></div>
               </div>
               <div class="inline"><div class="inline" id="intervals" aria-label="Candle interval"></div>
-                <button data-view="analysis" class="action">Analyze</button></div>
+                <button data-view="analysis" class="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 14l4-5 3 3 5-7"/></svg>Analyze</button>
+                <button id="chart-focus" aria-pressed="false" title="Expand chart" aria-label="Expand chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div>
             </div>
-            <div class="row detail" id="market-label"></div>
+            <div class="row chart-meta">
+              <div class="row detail" id="market-label"></div>
+              <button class="marker-filter" id="world-chart-blocks" aria-pressed="true" hidden>Blocked signals</button>
+            </div>
             <button class="ema-pair" id="world-chart-ema" aria-pressed="true" hidden></button>
             <div id="world-chart"></div>
+            <div class="row" id="market-status"></div>
             <button id="world-chart-zones" class="zone-key" aria-pressed="true" hidden></button>
             <button id="world-chart-parallel" class="parallel-link" hidden></button>
-            <div class="row" id="market-status"></div>
             <div class="cost-preview" id="market-cost" hidden></div>
           </article>
           <div class="row subhead"><h2>Strategy checks</h2><span class="detail" id="checks-at"></span></div>
           <div id="world-strategies"></div>
         </div>
         <article class="activity">
-          <div class="row"><h2>Paper activity</h2>
-            <select id="kind" aria-label="Market activity filter">
-              <option value="all">All decisions</option>
-              <option value="trades">Trades</option>
-              <option value="skip">Blocked</option>
-            </select>
+          <div class="row"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Paper activity</h2>
+            <button id="follow-markets" role="switch" aria-checked="false" title="Switch to the most recent matching event">
+              Follow activity <span class="flipswitch" aria-hidden="true"><span class="flipswitch-inner"></span><span class="flipswitch-switch"></span></span>
+            </button>
           </div>
-          <button id="follow-markets" role="switch" aria-checked="false" title="Switch to the most recent matching event">
-            <span class="switch"></span>Follow activity
-          </button>
+          <div id="kind" class="inline filters" role="group" aria-label="Market activity filter">
+            <button data-kind="all" aria-pressed="true">All decisions</button>
+            <button data-kind="trades" aria-pressed="false">Trades</button>
+            <button data-kind="skip" aria-pressed="false">Blocked</button>
+          </div>
           <div id="coverage"></div>
           <div id="decisions"></div>
         </article>
@@ -258,7 +269,10 @@
                 <select id="pair" aria-label="Trading pair"></select>
                 <div id="quote" class="inline"></div>
               </div>
-              <div id="legend" class="inline"></div>
+              <div class="inline chart-legend">
+                <div id="legend" class="inline"></div>
+                <button class="marker-filter" id="chart-blocks" aria-pressed="true" hidden>Blocked signals</button>
+              </div>
             </div>
             <button class="ema-pair" id="chart-ema" aria-pressed="true" hidden></button>
             <div id="chart"></div>
@@ -286,7 +300,7 @@
             <button data-filter="blocked" aria-pressed="false">Blocked</button>
           </div>
           <button id="follow" role="switch" aria-checked="true" title="Switch the chart to the latest matching trade or blocked signal">
-            <span class="switch"></span>Follow activity
+            Follow activity <span class="flipswitch" aria-hidden="true"><span class="flipswitch-inner"></span><span class="flipswitch-switch"></span></span>
           </button>
           <div id="feed" aria-label="Recent activity"></div>
         </article>

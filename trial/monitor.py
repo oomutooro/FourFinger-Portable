@@ -2,6 +2,7 @@
 
 from math import isfinite
 
+import trade_plan
 from entry_costs import crypto_check
 from rules import indicators, names
 
@@ -28,20 +29,25 @@ def market(quote, mark, evaluated):
             bars.close.ewm(span=20, adjust=False).mean().tail(64),
         )
     ]
+    def check(side):
+        value = crypto_check(float(mark), float(bars.close.iloc[last]), float(signal.atr), short=side < 0)
+        value["plan"] = trade_plan.calculate(
+            candles[:-1], float(mark), float(mark), float(signal.atr), side, "Crypto"
+        )
+        return value
+
     return {
         "candles": candles,
         "mark": float(mark),
         "atr": number(signal.atr),
-        "costCheck": crypto_check(float(mark), float(bars.close.iloc[last]), float(signal.atr)),
+        "costCheck": check(1),
         "evaluated": evaluated,
         "bullish": bullish,
         "buy": [bool(signal[f"buy{i}"]) for i in range(len(names))],
         "sell": [bool(signal[f"sell{i}"]) for i in range(len(names))],
         "shortBuy": [bool(signal[f"short_buy{i}"]) for i in range(len(names))],
         "shortSell": [bool(signal[f"short_sell{i}"]) for i in range(len(names))],
-        "shortCost": crypto_check(
-            float(mark), float(bars.close.iloc[last]), float(signal.atr), short=True
-        ),
+        "shortCost": check(-1),
         "slow": number(slow.iloc[last]),
         "priorTrend": bool(prior_trend),
         "rising": bool(slow.iloc[last] > slow.iloc[last - 20]),

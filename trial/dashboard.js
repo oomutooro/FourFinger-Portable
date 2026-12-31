@@ -40,6 +40,10 @@ const glyphs = {
   sell: 'M19 5 5 19M18 19H5V6',
   skip: 'M4 12h16M12 3a9 9 0 1 0 .01 0',
   scan: 'M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M2 12h5l3-4 4 8 3-4h5',
+  wallet: 'M20 8V6H5a2 2 0 0 1 0-4h12v4M3 4v15a2 2 0 0 0 2 2h15v-5M21 11h-5a2.5 2.5 0 0 0 0 5h5z',
+  returns: 'M3 3v17h18M7 14l4-5 4 3 6-7',
+  broadcast: 'M12 10a2 2 0 1 1-.01 0M7.5 7.5a6.4 6.4 0 0 0 0 9m9 0a6.4 6.4 0 0 0 0-9M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14',
+  instrument: 'M4 19v-6h3v6zm7 0V4h3v15zm7 0V9h3v10z',
 };
 const icon = (name) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyphs[name]}"/></svg>`;
@@ -176,7 +180,7 @@ function frameCoverage(f) {
   if (!checks.length) return '';
   const detail = state.frozen?.includes(f)
     ? `${items.length} pairs · Entries frozen`
-    : `Cost check · ${checks.filter((t) => t.costCheck.passed).length}/${checks.length} pairs pass`;
+    : `Buy costs · ${checks.filter((t) => passesCosts(t.costCheck)).length}/${checks.length} pairs pass`;
   return `<span class="frame-checks">${detail}</span>`;
 }
 function renderFrames() {
@@ -305,6 +309,7 @@ function renderChart() {
   const plot = $('chart'),
     m = markets()[symbol];
   if (!m) {
+    $('chart-blocks').hidden = true;
     $('chart-ema').hidden = true;
     $('chart-zones').hidden = true;
     $('chart-parallel').hidden = true;
@@ -332,6 +337,14 @@ function drawCandles(
   const candles = m.candles.slice(-(study?.bars || (w < 500 ? 32 : 64)));
   const fills = events.filter((e) => e.f === frame && e.s === symbol);
   const markers = candles.map(([t]) => fills.filter((e) => e.at >= t && e.at < t + step));
+  const blocks = $(plot.id + '-blocks');
+  const showBlocks = blocks.getAttribute('aria-pressed') === 'true';
+  blocks.hidden = !markers.some((list) => list.some((e) => e.kind === 'skip'));
+  blocks.title = (showBlocks ? 'Hide' : 'Show') + ' blocked markers on this chart';
+  blocks.onclick = () => {
+    blocks.setAttribute('aria-pressed', String(!showBlocks));
+    drawCandles(plot, m, symbol, frame, step, events, p, closedOnly, formatPrice, study);
+  };
   const lines = study ? [...study.lines] : [];
   const sourceView = closedOnly ? window.worldUI?.snapshot().data : state;
   const studyLink = $(plot.id + '-parallel');
@@ -507,7 +520,7 @@ function drawCandles(
     for (const ev of group) {
       const buy = ev.side === -1 ? ev.kind === 'sell' : ev.kind === 'buy',
         skip = ev.kind === 'skip';
-      if (skip && group.length > 1 && ev !== group[0]) continue;
+      if (skip && (!showBlocks || ev !== group[0] || group.some((x) => x.kind !== 'skip'))) continue;
       const cy = buy || skip ? y(candles[i][3]) + 11 : y(candles[i][2]) - 11;
       svg += `<g transform="translate(${x(i)},${cy})"><circle r="${skip ? 6 : 8}" fill="${skip ? 'var(--gold)' : buy ? 'var(--mint)' : 'var(--red)'}" stroke="var(--bg)"/>
         <text y="3.5" font-size="10" font-weight="700" text-anchor="middle" fill="#09131e">${skip ? '×' : buy ? 'B' : 'S'}</text></g>`;
@@ -581,6 +594,9 @@ function badge(s, i) {
   const [label, style] = decision(s, i);
   return `<span class="pill ${style}">${label}</span>`;
 }
+function passesCosts(check) {
+  return check.passed && (!check.plan || check.plan.passed);
+}
 window.costPreview = (id, check, context, period, short) => {
   const el = $(id);
   el.hidden = !check;
@@ -590,12 +606,26 @@ window.costPreview = (id, check, context, period, short) => {
     return;
   }
   const bp = (value) => (Number.isFinite(value) ? value.toFixed(2) + ' bp' : '—');
-  const status = context || (check.passed ? 'Passes cost check' : 'Too little room');
+  const status = c => context || (!c.passed ? 'Too little room' :
+    c.plan && !c.plan.passed ? c.plan.reason : 'Passes cost check');
+  const preview = (c) => {
+    const p = c?.plan;
+    if (!p || !Number.isFinite(p.net)) return '';
+    const amount = n => '$' + n.toFixed(3);
+    return `<div class="row"><span>Gross ${amount(p.gross)}</span><span>Costs ${amount(p.cost)}</span>
+      <span>Potential net ${pnl(p.net)}</span><span>Stop risk ${amount(p.risk)}</span>
+      <span>Net reward/risk ${p.ratio.toFixed(2)}</span></div>
+      <div class="row"><span>Limited by ${esc(p.limit)} · ${price(p.objective)}</span>
+      <span>Gross required ≥ ${p.multiple}× costs</span></div>`;
+  };
   const expanded = el.querySelector('details')?.open;
-  el.innerHTML = `<div class="row"><strong>Entry costs · ${esc(period)} · Long</strong><b class="${!context && check.passed ? 'up' : 'warn'}">${esc(status)}</b></div>
+  el.innerHTML = `${check.plan ? '<div>Scenario per $100 · Estimated USD, before other entry checks</div>' : ''}
+    <div class="row"><strong>Entry costs · ${esc(period)} · Long</strong><b class="${!context && passesCosts(check) ? 'up' : 'warn'}">${esc(status(check))}</b></div>
     <div class="row"><span>Break-even <b>${bp(check.breakEven)}</b></span><span>Required <b>${bp(check.minimum)}</b></span><span>Available <b>${bp(check.room)}</b></span></div>
-    ${short ? `<div class="row"><strong>Short · ${esc(context || (short.passed ? 'Passes cost check' : 'Too little room'))}</strong><span>Required <b>${bp(short.minimum)}</b></span><span>Available <b>${bp(short.room)}</b></span></div>` : ''}
+    ${preview(check)}
+    ${short ? `<div class="row"><strong>Short · ${esc(status(short))}</strong><span>Required <b>${bp(short.minimum)}</b></span><span>Available <b>${bp(short.room)}</b></span></div>${preview(short)}` : ''}
     <details ${expanded ? 'open' : ''}><summary>How this is calculated</summary>
+      ${check.plan ? '<p>The first check uses volatility. The second caps the move at three ATR less drift or the nearest opposing level. The potential net must cover the stop risk. Actual exits may occur sooner or at a loss.</p>' : ''}
       <p>${esc(check.multiple)} × ATR (14) less ${bp(check.drift)} already moved up since the signal. We require twice the break-even move. Volatility does not predict direction.</p>
       <p>${check.estimated ? 'Assumed' : 'Quoted'} spread ${bp(check.spread)} · Fee ${bp(check.fee)} and slippage ${bp(check.slip)} per side. 1 bp = 0.01%. ${check.estimated ? 'The spread is a screening reserve only.' : ''}</p></details>`;
 };
@@ -623,7 +653,7 @@ function renderMarket() {
     ? `<b>${price(m.mark)}</b><span title="Mark versus previous close">${pct((m.mark / m.candles.at(-2)[4] - 1) * 100)}</span>`
     : '';
   $('legend').innerHTML = `<span>${esc(frame)} · USDT</span>
-    <span><b class="up">B</b> Buy</span><span><b class="down">S</b> Sell</span><span><b class="warn">×</b> Blocked</span>`;
+    <span><b class="up">B</b> Buy</span><span><b class="down">S</b> Sell</span>`;
   const btcRule = btc
     ? `BTC closed at ${price(btc.candles.at(-2)[4])}. Above EMA 200 (${price(btc.slow)}) allows longs. At or below allows shorts.`
     : 'A fresh BTC feed is required for entries.';
@@ -733,6 +763,10 @@ function positions(all) {
           price(p.mark) + (missing ? ' *' : ''),
           price(p.stop),
           pct((p.side ?? 1) * ((p.mark - p.stop) / p.mark) * 100),
+          money(p.sizing?.size ?? p.qty * p.entry),
+          money(p.sizing?.margin ?? p.qty * p.entry),
+          p.plan ? money(p.plan.risk) : '—',
+          esc(p.sizing?.tier ?? 'Earlier entry'),
           pnl(openPL(p)),
           p.pending ? 'Exit pending' : missing ? 'Mark unavailable' : 'Open',
         ),
@@ -743,7 +777,7 @@ function positions(all) {
     `<div class="row"><h2>Open positions <span class="muted">· ${rows.length}</span></h2>
     <small>${all ? 'All timeframes' : esc(frame)} · Estimated P&amp;L after costs</small></div>` +
     table(
-      'Pair|Frame|Bot|Opened|Entry|Mark|Stop|To stop|Open P&L|State',
+      'Pair|Frame|Bot|Opened|Entry|Mark|Stop|To stop|Exposure|Margin|Stop risk|Tier|Open P&L|State',
       rows,
       'No open paper positions.',
     ) +
@@ -864,10 +898,27 @@ function renderPerformance() {
     </div>`;
 }
 
+// Sliding tab indicator, measured from the actual labels so it follows text zoom.
+function updateTabs() {
+  const marker = $('nav-indicator');
+  document.querySelectorAll('nav [data-view]').forEach((button) => {
+    const active = button.dataset.view === view;
+    button.setAttribute('aria-pressed', active);
+    if (!active) return;
+    marker.classList.toggle('sliding', Boolean(marker.dataset.view) && marker.dataset.view !== view);
+    marker.style.width = button.offsetWidth + 'px';
+    marker.style.left = button.offsetLeft + 'px';
+    if (marker.dataset.view !== view) {
+      marker.dataset.view = view;
+      const nav = button.parentElement;
+      nav.scrollLeft = button.offsetLeft - (nav.clientWidth - button.offsetWidth) / 2;
+    }
+  });
+}
+const navResize = new ResizeObserver(updateTabs);
+document.querySelectorAll('nav [data-view]').forEach((b) => navResize.observe(b));
 function render() {
-  document
-    .querySelectorAll('nav [data-view]')
-    .forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
+  updateTabs();
   $('world').hidden = view !== 'world';
   $('analysis').hidden = view !== 'analysis';
   $('flow').hidden = view !== 'flow';
@@ -889,7 +940,8 @@ function render() {
   }
   if (isWorldView()) return window.worldUI.draw();
   $('costs').textContent =
-    'Simulated fills · 0.10% fee + 0.05% slippage per side · 5% crypto cap · Local time';
+    'Simulated fills · 0.10% fee + 0.05% slippage per side · ' +
+    (state?.books[frame]?.sizing ? 'Adaptive sizing · See Scorecard' : '5% crypto cap') + ' · Local time';
   if (!state) return renderHealth();
   renderFrames();
   if (view === 'monitor') {
@@ -930,7 +982,8 @@ document.addEventListener('click', (e) => {
     }
     if (data.view) {
       view = data.view;
-      document.title = 'Four Finger · ' + button.textContent;
+      document.title = 'Four Finger · ' + (data.view === 'analysis' ? 'Analysis' : button.textContent);
+      window.scrollTo?.({ top: 0 });
       refresh();
       followEvent();
     }

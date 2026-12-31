@@ -116,11 +116,12 @@ def git(*args, data=None):
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="Never")
     return subprocess.check_output(
         ["git", "-c", "credential.interactive=false", *args],
-        cwd=ROOT, input=data, timeout=60, env=env, stderr=subprocess.PIPE,
+        cwd=ROOT, input=data, timeout=35, env=env, stderr=subprocess.PIPE,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     ).decode("utf8").strip()
 
 
-def publish(report):
+def publish(report, sync=False):
     if git("remote", "get-url", "--push", "--all", "origin") != REMOTE:
         raise ValueError("Unexpected publisher destination")
     if git("remote", "get-url", "--all", "origin") != REMOTE:
@@ -128,13 +129,16 @@ def publish(report):
     # Use an isolated, single-file tree. Never stage local changes or switch branches.
     ref = f"refs/heads/{BRANCH}"
     track = f"refs/remotes/origin/{BRANCH}"
-    remote = git("ls-remote", "--heads", "origin", ref)
+    # A successful push updates the tracking ref. Normally this is a single network
+    # round trip. Refresh after a failure, including a lost push acknowledgement.
+    known = git("branch", "--remotes", "--list", "origin/" + BRANCH)
+    if sync or not known:
+        known = git("ls-remote", "--heads", "origin", ref)
+        if known:
+            git("fetch", "--no-tags", "--no-write-fetch-head", "origin", f"{ref}:{track}")
     parent = []
-    if remote:
-        previous = remote.split()[0]
-        git("fetch", "--no-tags", "--no-write-fetch-head", "origin", f"{ref}:{track}")
-        if git("rev-parse", track) != previous:
-            raise ValueError("Remote updated during publication")
+    if known:
+        previous = git("rev-parse", track)
         old = json.loads(git("show", f"{previous}:summary.json"))
         if old["end"] != report["end"] or any(
             old[key]["at"] > report[key]["at"] or old[key]["done"] and not report[key]["done"]
@@ -156,18 +160,39 @@ def publish(report):
     return commit[:10]
 
 
+def update(until):
+    # Keep the latest result locally, with no Git output, addresses, trade rows or keys.
+    log = ROOT / "phone-monitor.log"
+    for attempt, delay in enumerate((0, 8, 20), start=1):
+        if delay:
+            time.sleep(delay)
+        try:
+            report = read_summary()
+            if until != report["end"] or time.time() > until + GRACE:
+                raise ValueError("Missing, different or expired trial deadline")
+            status = publish(report, sync=attempt > 1)
+        except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.SubprocessError) as exc:
+            reason = type(exc).__name__
+            if isinstance(exc, (subprocess.CalledProcessError, subprocess.TimeoutExpired)):
+                reason += " " + str(exc.cmd[3])
+            log.write_text(f"{time.ctime()} attempt {attempt}: {reason}\n", encoding="utf8")
+            if attempt == 3 or isinstance(exc, ValueError):
+                raise
+        else:
+            log.write_text(f"{time.ctime()} attempt {attempt}: {status}\n", encoding="utf8")
+            return status
+    raise RuntimeError("No update attempted")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--until", type=int, help="Pin scheduled runs to this trial's end")
     args = parser.parse_args()
-    report = read_summary()
     if not args.publish:
-        print(json.dumps(report, allow_nan=False, separators=(",", ":")))
+        print(json.dumps(read_summary(), allow_nan=False, separators=(",", ":")))
         return 0
-    if args.until != report["end"] or time.time() > args.until + GRACE:
-        raise ValueError("Missing, different or expired trial deadline")
-    status = publish(report)
+    status = update(args.until)
     if sys.stdout:
         print("Paper summary:", status)
     return 0

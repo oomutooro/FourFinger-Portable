@@ -1,4 +1,4 @@
-"""One unleveraged USD paper portfolio for metals, major FX pairs and stock CFDs."""
+"""One USD paper portfolio for metals, major FX pairs and stock CFDs."""
 
 from datetime import datetime
 from math import isfinite
@@ -6,6 +6,8 @@ from typing import Any, NotRequired, TypedDict
 from zoneinfo import ZoneInfo
 
 import discipline
+import sizing
+import trade_plan
 from conditions import condition
 from entry_costs import MARKET_SLIP, VERSION, market_check
 from market_rules import RULES, epoch
@@ -52,6 +54,8 @@ START = 10000.0
 
 
 class Book(TypedDict):
+    sizing: NotRequired[dict[str, Any]]
+    netReview: NotRequired[dict[str, Any]]
     policy: NotRequired[str]
     policyStart: NotRequired[int]
     policyBlocks: NotRequired[dict[str, int]]
@@ -254,20 +258,30 @@ def try_entry(b, q, s, frame, agent, data, exited, side=1):
     costs = market_check(bid, ask, data["close"], atr, short=side < 0)
     if not costs["passed"]:
         return costs["reason"]
-    # Size by notional and loss at the assumed stop, including sell slippage and FX conversion.
+    # Preserve the original size as a same-fill comparison for the Scorecard.
     usd_base = s.startswith("USD")
     if side > 0:
         unit_risk = (entry - stop * (1 - SLIP)) / (stop if usd_base else entry)
     else:
         unit_risk = (stop * (1 + SLIP) - entry) / entry
     size = min(nav * 0.01, nav * 0.001 / unit_risk)
-    used = sum(p["size"] for p in b["pos"].values())
-    group_used = sum(p["size"] for p in b["pos"].values() if ASSETS[p["symbol"]] == ASSETS[s])
-    if used + size > nav * 0.05:
-        return "Portfolio cap"
-    if group_used + size > nav * 0.02:
-        return "Asset class cap"
-    qty = size if usd_base else size / entry
+    proposal = None
+    if b.get("policy") == discipline.VERSION:
+        proposal, reason = sizing.propose(
+            b, nav, b["closed"], b["at"], s, agent, side, entry, stop, size,
+            groups=ASSETS, spread=ask - bid,
+        )
+        if proposal is None:
+            return reason
+        size, qty = proposal["size"], proposal["qty"]
+    else:
+        used = sum(p["size"] for p in b["pos"].values())
+        group_used = sum(p["size"] for p in b["pos"].values() if ASSETS[p["symbol"]] == ASSETS[s])
+        if used + size > nav * 0.05:
+            return "Portfolio cap"
+        if group_used + size > nav * 0.02:
+            return "Asset class cap"
+        qty = size if usd_base else size / entry
     p = {
         "symbol": s,
         "frame": frame,
@@ -287,9 +301,14 @@ def try_entry(b, q, s, frame, agent, data, exited, side=1):
         "entry_check": costs,
     }
     p["pnl"] = usd_pnl(p, p["mark"] * (1 - side * SLIP), bid, ask)
-    if b.get("policy") == discipline.VERSION:
-        stop_fill = stop * (1 - side * SLIP)
-        p.update(policy=discipline.VERSION, initialRisk=-usd_pnl(p, stop_fill, stop, stop))
+    if proposal is not None:
+        plan = trade_plan.calculate(
+            data.get("candles", []), bid, ask, atr, side, ASSETS[s], usd_base=usd_base, qty=qty
+        )
+        reason = trade_plan.screen(b, plan, s, frame, agent, side)
+        if reason:
+            return reason
+        p.update(policy=discipline.VERSION, initialRisk=plan["risk"], plan=plan, sizing=proposal)
     b["pos"][s] = p
     record(
         b,
@@ -407,6 +426,15 @@ def is_exit(event):
 def trace_scan(b, quotes, series, checks):
     """Record actual outcomes at each checkpoint so the dashboard can replay quiet scans too."""
     now = b["at"]
+    if b.get("policy") == discipline.VERSION:
+        status = sizing.usage(b["pos"], b["nav"], b["peak"], b["base"], ASSETS)
+        gold = []
+        for agent in [discipline.GOLD_EMA, *RULES]:
+            for side in (1, -1):
+                proof = sizing.evidence(b["closed"], now, "XAUUSD", agent, side, ASSETS)
+                ceiling = max(0, b["nav"]) * sizing.TIERS[proof["tier"]][0] * status["brake"]
+                gold.append(dict(agent=agent, side=side, marginCap=ceiling, **proof))
+        b["sizing"] = {**status, "gold": gold}
     events = [e for e in b["events"] if e["at"] == now]
     fresh = [s for s, q in quotes.items() if q.get("status") == "Fresh"]
     available = sum(
@@ -429,6 +457,7 @@ def trace_scan(b, quotes, series, checks):
         "exits": sum(is_exit(e) for e in events),
         "held": len(b["pos"]),
         "exposure": sum(p["size"] for p in b["pos"].values()),
+        "exposureCap": b.get("sizing", {}).get("cap", 0.05),
         "nav": b["nav"],
         "gate": "Ended"
         if b["done"]

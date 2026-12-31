@@ -165,6 +165,7 @@ window.analysisUI = (() => {
       : 'No completed series';
     headlines();
     if (!result) {
+      $('study-chart-blocks').hidden = true;
       $('study-chart-ema').hidden = true;
       $('study-chart-zones').hidden = true;
       $('study-chart-parallel').hidden = true;

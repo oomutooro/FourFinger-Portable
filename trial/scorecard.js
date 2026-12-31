@@ -202,6 +202,172 @@ window.scorecard = (() => {
       <p>Since ${stamp(start)} · Same instrument, frame, strategy, direction and entry second. Dated rows require two closed exits. ${trail.length - pairs.length} trailing exits lack a closed match. The last comparison includes open P&amp;L when snapshots agree.</p>
       ${table('Entry date (EAT)|Pairs|Original|Trailing|Difference', rows, 'Waiting for paired exits.')}`;
   }
+  function netReport(api, book, trades, held, label) {
+    const { row, table, pnl, esc, stamp } = api;
+    const review = book?.netReview;
+    if (!review) return '';
+    const completed = trades.filter((p) => p.plan);
+    const winners = completed.filter((p) => p.pnl > 0);
+    const above = winners.filter((p) => p.pnl - p.plan.reserve > p.plan.cost);
+    const summary = Object.entries(review.counts)
+      .map(([key, n]) => esc(key) + ' ' + n)
+      .join(' · ');
+    const money = (x) => (Number.isFinite(x) ? '$' + x.toFixed(3) : '—');
+    const records = [...completed, ...held.filter((p) => p.plan), ...review.recent];
+    const rows = records
+      .sort((a, b) => b.entry_time - a.entry_time)
+      .map((p) => {
+        const plan = p.plan;
+        return row(
+          stamp(p.entry_time),
+          esc(p.symbol) + ' · ' + esc(p.frame),
+          p.side === -1 ? 'Sell' : 'Buy',
+          esc(p.agent),
+          plan.passed ? (p.exit_time ? esc(p.exit_reason) : 'Open') : esc(plan.reason),
+          money(plan.exposure),
+          money(plan.gross),
+          money(plan.fees),
+          money(plan.spread),
+          money(plan.slippage),
+          money(plan.cost),
+          Number.isFinite(plan.net) ? pnl(plan.net) : '—',
+          money(plan.risk),
+          plan.ratio?.toFixed(2) ?? '—',
+          money(p.protectNet),
+          p.exit_time ? pnl(p.pnl) : '—',
+        );
+      });
+    return `<h3>${label} · Since ${stamp(review.start)}</h3>
+      <p>${summary || 'No signals have reached the net check yet.'}</p>
+      <p>${completed.length} exits · ${pnl(total(completed))} realized · ${winners.length} net wins · ${above.length} wins exceeded projected costs after any spread reserve.</p>
+      ${table('Entry check|Instrument|Side|Strategy|Outcome|Exposure|Gross|Fees|Spread|Slippage|Total costs|Potential net|Stop risk|Net / risk|Net floor|Realized', rows, 'Waiting for a qualifying signal.')}`;
+  }
+  function sizingReport(api, main, books) {
+    const { row, table, pnl, esc, stamp } = api;
+    const accounts = [['Markets', main], ...books].filter(([, b]) => b?.sizing);
+    if (!accounts.length) return '';
+    const usd = (n) =>
+      '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const percent = (x) => (100 * x).toFixed(2) + '%';
+    const balances = [],
+      comparisons = [],
+      decisions = [];
+    for (const [name, b] of accounts) {
+      const a = b.sizing;
+      balances.push(
+        row(
+          esc(name),
+          usd(b.nav),
+          usd(a.gross),
+          usd(a.margin),
+          usd(a.free),
+          a.level == null ? '—' : a.level.toFixed(0) + '%',
+          usd(a.risk) + ' / ' + usd(a.riskLimit),
+          percent(a.drawdown),
+          percent(a.brake),
+        ),
+      );
+      const fills = b.closed.filter((p) => p.sizing);
+      if (fills.length) {
+        const avg = fills.reduce((n, p) => n + p.sizing.size, 0) / fills.length;
+        const flat = fills.reduce((n, p) => n + (p.pnl * avg) / p.sizing.size, 0);
+        const prior = fills.reduce((n, p) => n + (p.pnl * p.sizing.reference) / p.sizing.size, 0);
+        comparisons.push(
+          row(
+            esc(name),
+            fills.length,
+            usd(avg),
+            pnl(prior),
+            pnl(flat),
+            pnl(total(fills)),
+            pnl(total(fills) - flat),
+          ),
+        );
+      }
+      for (const p of [...Object.values(b.pos), ...fills].filter((p) => p.sizing)) {
+        const d = p.sizing;
+        decisions.push({
+          at: p.entry_time,
+          cells: row(
+            stamp(p.entry_time),
+            esc(p.symbol) + ' · ' + esc(p.frame || name),
+            p.side === -1 ? 'Sell' : 'Buy',
+            esc(p.agent),
+            esc(d.tier),
+            usd(d.size),
+            percent(d.margin / d.nav),
+            d.leverage + '×',
+            usd(d.stopRisk) + ' / ' + usd(d.riskBudget),
+            d.lots == null ? '—' : d.lots.toFixed(6),
+            esc(d.binding) + ' · ' + esc(d.why),
+            p.exit_time ? pnl(p.pnl) : 'Open',
+          ),
+        });
+      }
+    }
+    const gold = main?.sizing?.gold || [];
+    let capacity = '';
+    if (gold.length && main.sizing.classes) {
+      const amounts = main.sizing;
+      const metals = amounts.classes.Metals?.gross ?? 0;
+      const largerPool = Object.values(main.pos).some((p) =>
+        ['Established', 'Expanded'].includes(p.sizing?.tier),
+      );
+      const room = Math.max(
+        0,
+        Math.min(
+          main.nav * (largerPool ? amounts.cap : 0.05) - amounts.gross,
+          main.nav * (largerPool ? amounts.classCap : 0.02) - metals,
+        ),
+      );
+      const note = main.pos.XAUUSD
+        ? 'Gold is already held. A second entry is blocked.'
+        : room < 1
+          ? 'No room for a starter gold entry under current exposure limits.'
+          : 'Up to ' +
+            usd(room) +
+            ' remains under the account and metals exposure limits for starter gold trades.';
+      capacity = `<p><b>Gold · </b>${note} Free margin can exceed the amount the rules allow. The strategy ceiling, stop risk and signal checks still apply.</p>`;
+    }
+    return `<article class="section"><h2>Position sizing</h2>
+      <p>Each row is an independent paper account. Exposure is the position value. Margin is the amount reserved at entry. Stop risk includes a reserve for giving back open gains. Gaps can exceed these estimates.</p>
+      ${table('Account|Equity|Exposure|Used margin|Free margin|Margin level|Stop risk / limit|Drawdown|Drawdown multiplier', balances, '')}
+      ${capacity}
+      <p>New trades start at up to 1% of equity. Weak results cut this to 0.25%. A series of profitable results can unlock 5% or 10%. Stop distance and portfolio limits can reduce the amount further. Existing positions keep their original size.</p>
+      ${table(
+        'Entry|Instrument|Side|Strategy|Tier|Exposure|Margin share|Leverage|Stop risk / budget|Gold lots|What set the size|Net',
+        decisions
+          .sort((a, b) => b.at - a.at)
+          .slice(0, 12)
+          .map((p) => p.cells),
+        'Waiting for the first entry under adaptive sizing.',
+      )}
+      <h3>Did changing size help?</h3>
+      ${table('Account|Exits|Mean exposure|Old size|Flat size|Actual net|Actual minus flat', comparisons, 'Waiting for new positions to close.')}
+      <p>Same entries and exits after modeled costs. Old size uses the former 1% rule with its stop cap. Flat size uses the same total entry dollars spread evenly across these exits. Neither comparison simulates missed signals.</p>
+      ${
+        gold.length
+          ? `<details><summary>Gold · Which setups can take more risk?</summary>
+        <p>Each strategy and direction needs 12 cost-screened exits across 3 UTC entry dates to qualify for 5%, or 30 across 5 dates for 10%. The latest six returns must be positive in total and the full sample must stay positive without its best trade. The margin ceiling is calculated before signal, stop and portfolio checks. Other markets leave room for a 1% gold entry as earlier positions close.</p>
+        ${table(
+          'Strategy|Side|Tier|Eligible exits|Dates|Margin ceiling|Reason',
+          gold.map((p) =>
+            row(
+              esc(p.agent),
+              p.side === -1 ? 'Sell' : 'Buy',
+              esc(p.tier),
+              p.samples,
+              p.days,
+              Number.isFinite(p.marginCap) ? usd(p.marginCap) : '—',
+              esc(p.why),
+            ),
+          ),
+          '',
+        )}</details>`
+          : ''
+      }
+    </article>`;
+  }
   function draw(api, crypto, markets, saved) {
     const { pnl, stamp, row, table, esc } = api;
     const main = markets?.book;
@@ -228,6 +394,20 @@ window.scorecard = (() => {
           Number(Boolean(main.pos.XAUUSD)),
         );
     html += '</div>';
+    html += sizingReport(api, main, books);
+    if (main?.netReview || crypto?.netReview) {
+      html +=
+        '<article class="section"><h2>Net profit after costs</h2><p>Entry estimates in USD at the proposed size. Includes new trades and the latest 20 rejected plans per account. Crypto reserves an estimated spread only in the plan. Realized P&amp;L already includes modeled execution costs.</p>' +
+        netReport(api, main, assets, Object.values(main?.pos ?? {}), 'Markets') +
+        netReport(
+          api,
+          crypto,
+          coins,
+          books.flatMap(([frame, b]) => Object.values(b.pos).map((p) => ({ ...p, frame }))),
+          'Crypto',
+        ) +
+        '<p>The net floor is a sampled exit trigger. Gaps or earlier protective exits can result in less profit or a loss.</p></article>';
+    }
     if (crypto) {
       const check = audit(coins);
       const trend = coins.filter((p) => p.agent === 'trend');
@@ -298,7 +478,7 @@ window.scorecard = (() => {
         html += `<h3>${name} · ${esc(book.policy)} since ${stamp(book.policyStart)}</h3>
           <p>${current.length} new-policy exits · ${pnl(total(current))} realized · ${current.filter((p) => p.exit_reason === 'Profit retracement').length} profit retracement exits. Earlier positions keep their original rules.</p>`;
         if (held.length) {
-          html += `<p>${tracked.length} of ${held.length} open positions use the new protection. After net profit reaches the initial stop risk, a fall to half the observed peak triggers an exit at the next sampled price.</p>`;
+          html += `<p>${tracked.length} of ${held.length} positions use retracement protection. ${tracked.filter((p) => p.plan).length} also use the cost buffer. After net profit less any spread reserve reaches 1.5× estimated costs, the floor covers the reserve plus 1.1× costs or half the observed peak, whichever is higher.</p>`;
         }
         if (name === 'Gold') {
           const focus = [1, -1].map((side) => {
@@ -516,5 +696,16 @@ window.scorecard = (() => {
       '<p>Review requires 30 exits over at least three past entry dates. Retirement review requires losses on every such date. Promotion review requires a profit and higher average net per trade than original signals each date, with 30 control exits overall. Check exposure and drawdown before any change. These thresholds are screening choices, not proof of an edge.</p></article>'
     );
   }
-  return { draw, health, audit, match, verdict, goldReport, trailReport, session };
+  return {
+    draw,
+    health,
+    audit,
+    match,
+    verdict,
+    goldReport,
+    trailReport,
+    session,
+    netReport,
+    sizingReport,
+  };
 })();

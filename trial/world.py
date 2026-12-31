@@ -10,6 +10,7 @@ from typing import Any
 
 import discipline
 import requests
+import trade_plan
 from diagnostics import worker_log
 from entry_costs import VERSION, market_check
 from market_rules import RULES, analyze, closed_bars, epoch
@@ -153,13 +154,13 @@ class Scanner:
                 if data and data["end"] == b["at"] // (n * 60) * (n * 60):
                     if q["status"] == "Fresh" and data["end"] <= q["ts"] <= b["at"]:
                         cost = market_check(q["bid"], q["ask"], data["close"], data["atr"])
-                        item["bars"][f] = dict(
-                            data,
-                            costCheck=cost,
-                            shortCost=market_check(
-                                q["bid"], q["ask"], data["close"], data["atr"], short=True
-                            ),
-                        )
+                        short = market_check(q["bid"], q["ask"], data["close"], data["atr"], short=True)
+                        for side, check in ((1, cost), (-1, short)):
+                            check["plan"] = trade_plan.calculate(
+                                data.get("candles", []), q["bid"], q["ask"], data["atr"],
+                                side, ASSETS[s], usd_base=s.startswith("USD"),
+                            )
+                        item["bars"][f] = dict(data, costCheck=cost, shortCost=short)
                     else:
                         item["bars"][f] = data
                 elif q["status"] == "Fresh":

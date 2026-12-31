@@ -17,6 +17,8 @@ from typing import Any
 import discipline
 import pandas as pd
 import requests
+import sizing
+import trade_plan
 from conditions import condition
 from diagnostics import worker_log
 from entry_costs import CRYPTO_FEE, CRYPTO_SLIP, VERSION, crypto_check
@@ -293,6 +295,7 @@ def cycle(st, quotes, t, finish, scans=None):
     )
     for f, a in st["books"].items():
         pos = a["pos"]
+        protected = st.get("policy") == discipline.VERSION
         fresh = {}
         if scans is not None:
             scans[f] = {}
@@ -412,6 +415,8 @@ def cycle(st, quotes, t, finish, scans=None):
                         else (1.0, "No short history")
                     )
                     size = entry_size(nav, entry, stop, allocation, side)
+                    plan = None
+                    proposal = None
                     if finish:
                         reason = "Finished"
                     elif f in FROZEN:
@@ -432,14 +437,28 @@ def cycle(st, quotes, t, finish, scans=None):
                         reason = costs["reason"]
                     elif not size > 0:
                         reason = "Stop invalid"
-                    elif sum(x["qty"] * x["mark"] for x in pos.values()) + size > nav * 0.05:
+                    elif not protected and sum(
+                        x["qty"] * x["mark"] for x in pos.values()
+                    ) + size > nav * 0.05:
                         reason = "Cap"
                     elif side > 0 and not 0 < stop < price or side < 0 and not 0 < entry < stop:
                         reason = "Stop invalid"
-                    elif st.get("policy") == discipline.VERSION and (
+                    elif protected and (
                         block := discipline.crypto_gate(st, quotes, f, s, names[i], side, t, atr)
                     ):
                         reason = discipline.blocked(st, block)
+                    elif protected:
+                        proposal, reason = sizing.propose(
+                            a, nav, (reported_trade(p) for p in a["closed"]),
+                            t, s, names[i], side, entry, stop, size, allocation=allocation,
+                        )
+                        if proposal is not None:
+                            size = proposal["size"]
+                            plan = trade_plan.calculate(
+                                discipline.crypto_rows(quotes, s, f), price, price, atr,
+                                side, "Crypto", qty=proposal["qty"],
+                            )
+                            reason = trade_plan.screen(st, plan, s, f, names[i], side) or "Enter"
                     else:
                         reason = "Enter"
                     a["signals"].append([t, s, names[i], reason, side])
@@ -452,7 +471,7 @@ def cycle(st, quotes, t, finish, scans=None):
                         "side": side,
                         "entry_time": t,
                         "entry": entry,
-                        "qty": size / entry,
+                        "qty": proposal["qty"] if proposal else size / entry,
                         "cost": size * (1 + fee),
                         "stop": stop,
                         "mark": price,
@@ -471,10 +490,16 @@ def cycle(st, quotes, t, finish, scans=None):
                         "allocation": allocation,
                         "evidence": evidence,
                     }
-                    if st.get("policy") == discipline.VERSION:
-                        pos[s].update(policy=discipline.VERSION, initialRisk=-exit_net(pos[s], stop))
+                    if plan is not None:
+                        pos[s].update(
+                            policy=discipline.VERSION, initialRisk=-exit_net(pos[s], stop),
+                            plan=plan, sizing=proposal,
+                        )
                     messages.append(f"{f} {action} {s} {names[i]} @ {entry:.6g} stop {stop:.6g}")
-        a["curve"].append([t, round(equity(a), 4)])
+        nav = equity(a)
+        if protected:
+            a["sizing"] = sizing.usage(pos, nav, a["peak"], a["base"])
+        a["curve"].append([t, round(nav, 4)])
     return messages
 
 
@@ -516,7 +541,7 @@ def usd(value):
 
 
 def entry_size(nav, entry, stop, allocation, side=1):
-    """Apply the existing notional and estimated stop-loss ceilings last."""
+    """Legacy size for baseline comparisons and books without an active entry policy."""
     if allocation <= 0:
         return 0.0
     if side > 0 and not 0 < stop < entry:

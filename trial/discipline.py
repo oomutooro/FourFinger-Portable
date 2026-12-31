@@ -12,6 +12,8 @@ SECONDS = {"M1": 60, "M5": 300, "M15": 900, "M30": 1800, "H1": 3600}
 
 
 def activate(book, now):
+    book.setdefault("sizingStart", now)
+    book.setdefault("netReview", {"start": now, "counts": {}, "recent": []})
     if book.get("policy") != VERSION:
         book.update(policy=VERSION, policyStart=now, policyBlocks={})
 
@@ -160,11 +162,18 @@ def confirmed_gold(valid, frame, side, now):
 
 
 def giveback(p, net):
-    """After earning one initial risk unit, exit on a sampled 50% retracement."""
+    """Tighten the sampled net floor without delaying any other exit."""
     if p.get("policy") != VERSION or not isfinite(net):
         return False
     peak = p["peakNet"] = max(net, p.get("peakNet", 0.0))
+    floor = p.get("protectNet", 0.0)
     if peak >= p["initialRisk"] > 0:
-        p["protectNet"] = peak / 2
-        return net <= p["protectNet"]
+        floor = max(floor, peak / 2)
+    plan = p.get("plan")
+    if plan and peak >= plan["reserve"] + 1.5 * plan["cost"]:
+        # Crypto ledger P&L includes fees and slippage but no spread.
+        floor = max(floor, plan["reserve"] + 1.1 * plan["cost"], peak / 2)
+    if floor > 0:
+        p["protectNet"] = floor
+        return net <= floor
     return False

@@ -9,9 +9,9 @@ window.worldUI = (() => {
     chosen = 'XAUUSD',
     interval = 'M5',
     group = 'All',
+    kind = 'all',
     follow = false;
   function matchingEvents() {
-    const kind = $('kind').value;
     return data.book.events.filter(
       (e) => kind === 'all' || (kind === 'trades' ? e.kind !== 'skip' : e.kind === kind),
     );
@@ -121,13 +121,16 @@ window.worldUI = (() => {
       data = result;
       // Earlier short entries are sells without realized P&L. Normalize the
       // dashboard copy so entry/exit and direction remain separate.
-      const closed = new Map(data.book.closed.map((p) => [p.symbol + '/' + p.exit_time, p]));
-      data.book.events = data.book.events.map((e) => {
-        if (e.kind === 'skip') return e;
-        const exit = Number.isFinite(e.pnl) || e.action === 'exit';
-        const side = e.side ?? (exit ? closed.get(e.s + '/' + e.at)?.side : 1) ?? 1;
-        return { ...e, side, kind: exit ? 'sell' : 'buy' };
-      });
+      if (result.book.events.some((e) => e.kind !== 'skip')) {
+        const closed = new Map(result.book.closed.map((p) => [p.symbol + '/' + p.exit_time, p]));
+        const events = result.book.events.map((e) => {
+          if (e.kind === 'skip') return e;
+          const exit = Number.isFinite(e.pnl) || e.action === 'exit';
+          const side = e.side ?? (exit ? closed.get(e.s + '/' + e.at)?.side : 1) ?? 1;
+          return { ...e, side, kind: exit ? 'sell' : 'buy' };
+        });
+        data = { ...result, book: { ...result.book, events } };
+      }
       // Start on a working gold interval if a provider request failed during launch.
       if (!last && !current().bars[interval]) interval = Object.keys(current().bars)[0] || interval;
       focusLatest(last);
@@ -143,6 +146,7 @@ window.worldUI = (() => {
       series = q.bars[interval],
       plot = $('world-chart');
     if (!series) {
+      $('world-chart-blocks').hidden = true;
       $('world-chart-ema').hidden = true;
       $('world-chart-zones').hidden = true;
       $('world-chart-parallel').hidden = true;
@@ -174,6 +178,13 @@ window.worldUI = (() => {
       $('instrument').replaceChildren(...Object.keys(data.assets).map((s) => new Option(label(s), s)));
     }
     $('instrument').value = chosen;
+    $('instrument-art').innerHTML = names[chosen]
+      ? `<svg viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" fill="currentColor" fill-opacity=".12"/>
+          <path d="m14 10-3 7h14l-3-7zm-7 9-3 7h13l-2-7zm14 0-2 7h13l-3-7z" fill="currentColor"/>
+          <path d="M14 11h8M7 20h8m6 0h8" stroke="#fff" opacity=".65"/></svg>`
+      : icon(q.group === 'Forex' ? 'broadcast' : 'instrument');
+    $('instrument-art').setAttribute('data-metal', names[chosen] || '');
     $('intervals').innerHTML = Object.keys(data.frames)
       .map(
         (f) =>
@@ -238,6 +249,31 @@ window.worldUI = (() => {
       .join('');
     chart();
   }
+  // Every miniature chart uses recorded observations. Omit it if history is unavailable.
+  function spark(values, title) {
+    if (values.length < 2 || !values.every(Number.isFinite)) return '';
+    const low = Math.min(...values), span = Math.max(...values) - low;
+    const points = values.map((v, i) =>
+      `${(i * 94 / (values.length - 1) + 3).toFixed(1)},${span ? (35 - 31 * (v - low) / span).toFixed(1) : 19}`
+    );
+    const [x, y] = points.at(-1).split(',');
+    return `<svg class="mini" viewBox="0 0 100 44" role="img" aria-label="${title}">
+      <title>${title}</title><defs><linearGradient id="equity-fill" x2="0" y2="1">
+        <stop stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+      </linearGradient></defs>
+      <polygon points="3,44 ${points.join(' ')} 97,44" fill="url(#equity-fill)"/>
+      <polyline points="${points.join(' ')}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <circle cx="${x}" cy="${y}" r="2.6" fill="currentColor"/></svg>`;
+  }
+  function bars(values, title) {
+    if (!values.length || !values.every(Number.isFinite)) return '';
+    const max = Math.max(0, ...values), min = Math.min(0, ...values);
+    const scale = 36 / (max - min || 1), zero = 3 + max * scale;
+    const rects = values.map((v, i) =>
+      `<rect x="${i * 6}" y="${zero - Math.max(0, v) * scale}" width="4" height="${Math.max(1, Math.abs(v) * scale)}" rx="1.4" fill="${v < 0 ? 'var(--red)' : v ? 'currentColor' : 'var(--line)'}"/>`
+    );
+    return `<svg class="mini" viewBox="0 0 96 44" role="img" aria-label="${title}"><title>${title}</title>${rects.join('')}</svg>`;
+  }
   function activity() {
     const b = data.book,
       assets = Object.values(data.assets),
@@ -251,32 +287,33 @@ window.worldUI = (() => {
     const both = assets.some((q) => Object.values(q.bars).some((bar) => bar.short_checks));
     const checksPerBar = Object.keys(data.rules).length * (both ? 2 : 1);
     const checks = usable * checksPerBar;
-    const info = (name, value, detail) =>
-      `<div><small>${name}</small><b>${value}</b><small>${detail}</small></div>`;
+    const scans = b.scans || [];
+    const info = (id, name, value, detail, graphic) =>
+      `<div class="metric ${id}"><span class="metric-label">${icon(id)}${name}</span>
+       <strong>${value}</strong><small>${detail}</small>${graphic}</div>`;
+    const percent = Math.round(100 * fresh.length / assets.length);
     $('overview').innerHTML =
-      info('Markets portfolio', money(b.nav), 'Separate $10,000 start') +
-      info(
-        'Net P&L',
-        pnl(b.nav - 10000),
+      info('wallet', 'Portfolio equity', money(b.nav), '$10,000 starting balance',
+        spark(scans.slice(-40).map(s => s.nav), 'Equity over recent scans')) +
+      info('returns', 'Net P&L', pnl(b.nav - 10000),
         `${Object.keys(b.pos).length} open · ${b.closed.length} closed`,
-      ) +
-      info(
-        'Fresh quotes',
-        `${fresh.length} / ${assets.length}`,
+        bars(b.closed.slice(-16).map(p => p.pnl), 'Net results of recent exits')) +
+      info('broadcast', 'Fresh quotes', `${fresh.length} / ${assets.length}`,
         `${closed} closed · ${assets.length - closed - fresh.length} unavailable`,
-      ) +
-      info(
-        'Current checks',
-        `${checks} / ${total * checksPerBar}`,
-        `${usable} symbol & timeframe pairs`,
-      ) +
-      info('Since launch', b.checks.toLocaleString('en-US') + ' checks', `From ${stamp(b.start)}`);
+        `<svg class="gauge" viewBox="0 0 56 56" role="img" aria-label="${percent}% fresh">
+         <circle cx="28" cy="28" r="23" stroke="var(--line)"/>
+         <circle cx="28" cy="28" r="23" pathLength="100" stroke-dasharray="${percent} 100" stroke-linecap="round" stroke="currentColor" transform="rotate(-90 28 28)"/>
+         <text x="28" y="32" text-anchor="middle">${percent}%</text></svg>`) +
+      info('scan', 'Current checks', `${checks} / ${total * checksPerBar}`,
+        `<span title="From ${stamp(b.start)}">${b.checks.toLocaleString('en-US')} since launch</span>`,
+        bars(scans.slice(-16).map(s => s.checks), 'New checks per recent scan'));
     const gate = b.done ? 'Finished' : b.halt ? 'Drawdown halt' : b.pause ? 'Daily pause' : 'Active';
+    const expanded = $('coverage').querySelector('details')?.open;
     $('coverage').innerHTML =
-      `<div class="row"><b>Latest scan · ${time(b.at)}</b><span class="${gate === 'Active' ? 'up' : 'warn'}">${gate}</span></div>
-      <p>${data.newChecks} new checks · ${fresh.filter((q) => q.session).length} quotes outside US hours</p>
-      <p>Entries use closed candles. Each scan checks longs against fresh bids and shorts against fresh asks.</p>`;
-    const kind = $('kind').value;
+      `<div class="row"><b>Latest scan · ${time(b.at)}</b><span class="pill ${gate === 'Active' ? 'good' : 'block'}">${gate}</span></div>
+      <p>${data.newChecks} new checks · ${usable} symbol &amp; timeframe pairs</p>
+      <details ${expanded ? 'open' : ''}><summary>${fresh.filter((q) => q.session).length} quotes outside US hours</summary>
+      <p>Entries use closed candles. Each scan checks longs against fresh bids and shorts against fresh asks.</p></details>`;
     const items = matchingEvents().slice(-100).reverse();
     const feed = $('decisions'),
       offset = feed.scrollTop;
@@ -284,8 +321,10 @@ window.worldUI = (() => {
       .map(
         (e) => `<button class="event" data-instrument="${esc(e.s)}" data-interval="${esc(e.f)}">
       <span class="event-icon ${e.kind}">${icon(e.kind)}</span><span class="event-body"><span class="row">
-        <b>${window.tradeLabel(e)} ${esc(e.s)}</b><time>${date(e.at) === date(b.at) ? time(e.at) : stamp(e.at)}</time></span>
-        <small>${esc(e.agent)} · ${esc(e.f)} · ${e.fill ? fmt(e.s, e.fill) + ' · ' : ''}${esc(e.reason)} ${e.kind === 'sell' ? pnl(e.pnl) : ''}</small>
+        <b>${esc(e.s)} <span class="frame-tag">${esc(e.f)}</span></b>
+        <span class="decision-label ${e.kind}">${window.tradeLabel(e)}</span>
+        <time>${date(e.at) === date(b.at) ? time(e.at) : stamp(e.at)}</time></span>
+        <small>${esc(e.agent)} · ${e.fill ? fmt(e.s, e.fill) + ' · ' : ''}${esc(e.reason)} ${e.kind === 'sell' ? pnl(e.pnl) : ''}</small>
       </span></button>`,
       )
       .join('');
@@ -369,14 +408,20 @@ window.worldUI = (() => {
         fmt(p.symbol, p.mark),
         fmt(p.symbol, p.stop),
         fmt(p.symbol, p.target),
+        money(p.size),
+        money(p.sizing?.margin ?? p.size),
+        p.plan ? money(p.plan.risk) : '—',
+        esc(p.sizing?.tier ?? 'Earlier entry'),
         pnl(p.pnl),
         isFresh(data.assets[p.symbol]) ? 'Fresh' : `Saved ${stamp(p.marked)}`,
       ),
     );
     $('holdings').innerHTML =
-      `<div class="row"><h2>Open positions · ${rows.length}</h2><small>Up to 1% per position · 2% per asset class · 5% overall at entry</small></div>` +
+      `<div class="row"><h2>Open positions · ${rows.length}</h2><small>${b.sizing
+        ? 'Adaptive sizing · ' + money(b.sizing.margin) + ' reserved · ' + money(b.sizing.free) + ' free · See Scorecard for limits'
+        : 'Up to 1% per position · 2% per asset class · 5% overall at entry'}</small></div>` +
       table(
-        'Instrument|Frame|Strategy|Opened|Entry|Exit quote|Stop|Target|Net P&L|Mark',
+        'Instrument|Frame|Strategy|Opened|Entry|Exit quote|Stop|Target|Exposure|Margin|Stop risk|Tier|Net P&L|Mark',
         rows,
         'No open positions in this portfolio.',
       );
@@ -467,12 +512,13 @@ window.worldUI = (() => {
     }, refresh);
     window.flowUI?.init();
     $('instrument').onchange = (e) => select(e.target.value, interval);
-    $('kind').onchange = () => {
-      if (data) {
-        $('decisions').scrollTop = 0;
-        focusLatest();
-        draw();
-      }
+    $('chart-focus').onclick = () => {
+      const button = $('chart-focus');
+      const wide = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(wide));
+      button.title = wide ? 'Restore chart' : 'Expand chart';
+      button.setAttribute('aria-label', button.title);
+      $('world').classList.toggle('expanded', wide);
     };
     $('follow-markets').onclick = () => {
       setFollow(!follow);
@@ -483,7 +529,14 @@ window.worldUI = (() => {
       const button = e.target.closest('button');
       if (!data || !button) return;
       const d = button.dataset;
-      if (d.group) {
+      if (d.kind) {
+        kind = d.kind;
+        document.querySelectorAll('[data-kind]').forEach((tab) =>
+          tab.setAttribute('aria-pressed', String(tab.dataset.kind === kind)));
+        $('decisions').scrollTop = 0;
+        focusLatest();
+        draw();
+      } else if (d.group) {
         group = d.group;
         scanner();
       } else if (d.interval) {

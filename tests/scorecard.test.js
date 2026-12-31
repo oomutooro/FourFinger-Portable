@@ -17,6 +17,94 @@ const summaryApi = {
   stamp: String,
   esc: String,
 };
+test('sizing separates open margin and earlier positions from matched net comparisons', () => {
+  const sizing = {
+    gross: 250,
+    margin: 250,
+    free: 9750,
+    level: 4000,
+    risk: 1.4,
+    riskLimit: 50,
+    drawdown: 0.005,
+    brake: 0.5,
+    classes: { Metals: { gross: 200 } },
+    gold: [
+      {
+        agent: 'MACD',
+        side: -1,
+        tier: 'Starter',
+        samples: 8,
+        days: 2,
+        marginCap: 50,
+        why: 'Building a sample',
+      },
+    ],
+  };
+  const fill = (size, pnl) => ({
+    entry_time: start,
+    exit_time: start + 90,
+    symbol: 'XAUUSD',
+    frame: 'M5',
+    side: -1,
+    pnl,
+    sizing: {
+      tier: 'Starter',
+      nav: 10000,
+      size,
+      margin: size,
+      reference: 100,
+      leverage: 1,
+      stopRisk: 1.4,
+      riskBudget: 2.5,
+      lots: 0.0007,
+      binding: 'Stake ceiling',
+      why: 'Sample',
+    },
+  });
+  const account = {
+    sizing,
+    nav: 10000,
+    pos: { XAUUSD: { ...fill(250, 60), exit_time: null } },
+    closed: [fill(100, -1), fill(500, 10), { pnl: 200 }],
+  };
+  const draw = window.scorecard.sizingReport;
+  assert.equal(draw(summaryApi, null, [['M1', { pos: {}, closed: [] }]]), '');
+  const html = draw(summaryApi, account, []);
+  assert.match(html, /Markets\|\$10,000.00\|\$250.00\|\$250.00\|\$9,750.00\|4000%/);
+  assert.match(html, /Markets\|2\|\$300.00\|1\|3\|9\|6/);
+  assert.match(html, /MACD\|Sell\|Starter\|8\|2\|\$50.00/);
+  assert.match(html, /Gold is already held/);
+  assert.match(draw(summaryApi, { ...account, pos: {} }, []), /No room for a starter gold entry/);
+  assert.match(html, /0.000700.*Stake ceiling.*Open/);
+});
+test('entry report separates estimates from realized net and rejected plans', () => {
+  const plan = {
+    passed: true,
+    gross: 1.8,
+    net: 1.5,
+    cost: 0.3,
+    ratio: 1.5,
+    risk: 1,
+    reserve: 0.02,
+  };
+  const t = { symbol: 'ETH', agent: 'trend', frame: 'M5', side: -1, entry_time: start, plan };
+  const rejected = { ...t, plan: { passed: false, reason: 'Net plan unavailable' } };
+  const html = window.scorecard.netReport(
+    summaryApi,
+    { netReview: { start, counts: { Qualified: 3 }, recent: [rejected] } },
+    [
+      { ...t, exit_time: start + 30, pnl: 0.31 },
+      { ...t, exit_time: start + 60, pnl: 0.6 },
+      { pnl: -10 },
+    ],
+    [{ ...t, protectNet: 0.35 }],
+    'Crypto',
+  );
+  assert.match(html, /2 exits .* 2 net wins .* 1 wins exceeded/);
+  assert.match(html, /Net plan unavailable/);
+  assert.match(html, /\$0\.350/);
+  assert.doesNotMatch(html, /NaN/);
+});
 test('gold study compares only forward-tagged gold, split by direction and session', () => {
   const p = { symbol: 'XAUUSD', side: -1, rule: 'cross', opened: start, pnl: 2 };
   const html = window.scorecard.goldReport(

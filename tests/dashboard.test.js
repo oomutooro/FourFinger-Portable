@@ -220,6 +220,37 @@ function dashboard(data, markets, backtestData, experimentData) {
   };
 }
 
+test('chart cost previews include both directions and the net veto', () => {
+  const crypto = fixture();
+  const check = {
+    passed: true,
+    room: 85,
+    breakEven: 32,
+    minimum: 64,
+    plan: {
+      passed: false,
+      reason: 'Net reward below stop risk',
+      multiple: 3,
+      gross: 1,
+      cost: 0.32,
+      net: 0.68,
+      risk: 1,
+      ratio: 0.68,
+      objective: 101,
+      limit: 'resistance',
+    },
+  };
+  crypto.monitor.markets.M1.BTC.costCheck = check;
+  crypto.monitor.markets.M1.BTC.shortCost = {
+    ...check,
+    plan: { ...check.plan, passed: true, net: 1.12, ratio: 1.12 },
+  };
+  const html = dashboard(crypto).nodes['crypto-cost'].innerHTML;
+  assert.match(html, /Net reward below stop risk/);
+  assert.match(html, /Short · Passes cost check/);
+  assert.match(html, /Net reward\/risk 1\.12/);
+});
+
 test('the freeze remains visible while strategy inspection and filter resets work', () => {
   const crypto = fixture();
   crypto.frozen = ['M1'];
@@ -558,6 +589,8 @@ test('gold is the initial chart, stock CFD and FX data are separated from crypto
   assert.match(ui.nodes['world-chart-ema'].innerHTML, /Show lines/);
   assert.match(ui.nodes['world-strategies'].innerHTML, /2\/3/);
   assert.match(ui.nodes.overview.innerHTML, /2 \/ 3/);
+  assert.match(ui.nodes.overview.innerHTML, /67% fresh/);
+  assert.doesNotMatch(ui.nodes.overview.innerHTML, /NaN|Infinity|<polyline/);
   assert.match(ui.nodes.decisions.innerHTML, /One condition remaining/);
   ui.market({ group: 'Stock CFDs' });
   assert.match(ui.nodes.universe.innerHTML, /AAPL/);
@@ -597,6 +630,51 @@ test('gold is the initial chart, stock CFD and FX data are separated from crypto
   assert.doesNotMatch(ui.nodes['exp-output'].innerHTML, /data-frame="M1"/);
   ui.click({ pair: 'BTC', frame: 'M5' });
   assert.match(ui.nodes.chart.innerHTML, /BTC M5/);
+});
+
+test('market cards, activity filters, chart focus and marker visibility use the recorded data', () => {
+  const original = fixture();
+  const candles = original.monitor.markets.M1.BTC.candles.map((r,i) =>
+    [at - 6 - 300 * (64 - i), ...r.slice(1)]);
+  const bar = { end: at - 6, close: 102, candles, checks: { Pullback: [false, false, false] } };
+  const data = {
+    book: {
+      at, start: at - 3600, end: at + 600, nav: 10001, pos: {}, closed: [],
+      counts: { Pullback: 2 }, checks: 2,
+      scans: [{ nav: 10000, checks: 0 }, { nav: 10001, checks: 2 }],
+      events: [
+        { s: 'XAUUSD', f: 'M5', agent: 'Pullback', kind: 'buy', at: at - 550, reason: 'Entry accepted' },
+        { s: 'XAUUSD', f: 'M5', agent: 'Pullback', kind: 'skip', at: at - 90, reason: 'Position held' },
+      ],
+    },
+    assets: { XAUUSD: { group: 'Metals', status: 'Fresh', mark: 102, ts: at, bid: 101.9, ask: 102.1, bars: { M5: bar }, errors: {} } },
+    rules: { Pullback: ['one', 'two', 'three'] }, frames: { M5: 5 }, newChecks: 2,
+  };
+  const serialized = JSON.stringify(data);
+  const ui = dashboard(original, data), n = ui.nodes;
+  assert.match(n.overview.innerHTML, /Equity over recent scans/);
+  assert.match(n.overview.innerHTML, /New checks per recent scan/);
+  assert.match(n.overview.innerHTML, /100% fresh/);
+  assert.doesNotMatch(n.overview.innerHTML, /NaN|Infinity/);
+  assert.match(n['world-chart'].innerHTML, />×<\/text>/);
+  n['world-chart-blocks'].onclick();
+  assert.doesNotMatch(n['world-chart'].innerHTML, />×<\/text>/);
+  assert.match(n['world-chart'].innerHTML, />B<\/text>/);
+  ui.market({ kind: 'trades' });
+  assert.match(n.decisions.innerHTML, /Entry accepted/);
+  assert.doesNotMatch(n.decisions.innerHTML, /Position held/);
+  ui.market({ kind: 'skip' });
+  assert.doesNotMatch(n.decisions.innerHTML, /Entry accepted/);
+  assert.match(n.decisions.innerHTML, /Position held/);
+  ui.market({ kind: 'all' });
+  assert.match(n.decisions.innerHTML, /Entry accepted/);
+  assert.doesNotMatch(n['world-chart'].innerHTML, />×<\/text>/);
+  n['chart-focus']['aria-pressed'] = 'false';
+  n['chart-focus'].onclick();
+  assert.equal(n['chart-focus']['aria-label'], 'Restore chart');
+  n['chart-focus'].onclick();
+  assert.equal(n['chart-focus']['aria-label'], 'Expand chart');
+  assert.equal(JSON.stringify(data), serialized);
 });
 
 test('parallel studies show both sides, price checks and independent records without stale or M1 fills', () => {

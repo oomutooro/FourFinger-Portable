@@ -2,7 +2,13 @@
 
 Windows x64 paper-trading dashboard, strategy research and a portable checkpoint. All account values, positions and results are simulations. No broker order routing is enabled.
 
-**This repository is public.** Anyone can download the published strategy code, simulated positions, signals, reports and market observations. Updates are snapshots taken at publication. GitHub does not run the scanners, monitor open positions or stream new prices.
+**This repository is public.** Anyone can download the published strategy code, simulated positions, signals, reports and market observations. Only the office PC runs the scanners. The main branch contains periodic full checkpoints.
+
+## Monitor from anywhere
+
+**[Open Four Finger on your phone](https://oomutooro.github.io/FourFinger-Portable/)** in Chrome. Choose **Install** if offered, or use the browser menu and **Add to Home screen**. The read-only app needs no broker login, GitHub account, or local worker. [Setup, troubleshooting and January 4 review](MOBILE.md).
+
+The office task sends **public numeric paper summaries** every five minutes to the separate [monitor-data branch](https://github.com/oomutooro/FourFinger-Portable/tree/monitor-data). Inspect both scanner times in the app. The full dashboard, trade logs and studies on main update only when a checkpoint is published. Leave the office PC powered, online, awake and signed in through the trial. Locking Windows is fine.
 
 ## View the work computer's data at home
 
@@ -24,16 +30,22 @@ Without Git, use **Code → Download ZIP**, extract the entire ZIP to a new fold
 
 Use **PublishCheckpoint.cmd** on the computer collecting data. You need Git and write access to this repository. Confirm only when the data is suitable for public release. An active worker can continue scanning while a copy is captured. The script checks the saved data, stages only the approved checkpoint files and dated daily reports, commits and pushes main. It does not package new code or arbitrary local files. The two scanners save independently, so their times may differ. Look for both timestamps and the published commit ID.
 
-The initial push is a point-in-time snapshot. There is no automatic upload. If a push fails, the local commit may still exist. Inspect `git status` and `git log -1`. Resolve access or divergence before trying again. Never force-push over an independent run. Use only `git push origin main:main` for this project. Do not push all branches, local history, logs, credentials or OneDrive conflict copies.
+Full checkpoints are manual. If a push fails, the local commit may still exist. Inspect `git status` and `git log -1`. Resolve access or divergence before trying again. Never force-push over an independent run. Use `git push origin main:main` for the main project. The phone publisher handles its own isolated branch. Do not push all branches, local history, logs, credentials or OneDrive conflict copies.
 
 ## Move the worker to the other computer
 
-1. On the active computer run Stop.cmd, verify the task is paused, then run Check.cmd and PublishCheckpoint.cmd. Confirm the push succeeded. Leave that worker paused.
+1. On the active computer run `.\PhoneMonitor.ps1 Stop` from PowerShell if publishing. Run Stop.cmd, verify the task is paused, then run Check.cmd and PublishCheckpoint.cmd. Confirm the push succeeded. Leave that worker paused.
 2. At the destination refresh the clean clone or extract a new ZIP. Compare the two timestamps printed by `runtime\python.exe -B checkpoint.py` with the source. Check.cmd validates the paper ledgers. The dashboard may be stale until the new worker starts.
 3. Only after the previous worker has stopped, use Install.cmd on the destination. Pair Telegram separately if desired. The pairing file is Windows-user-specific and excluded. A historical delivery status in a snapshot is not a local pairing.
 4. Before switching back, repeat the pause, publish and refresh process in reverse. A machine-local process lock cannot prevent a second PC from running another copy. The trial retains its original expiry, **3 January 2027 at 19:48:51 EAT**. Time offline counts. No missed signals are replayed.
 
 ## Included data and documentation
+
+The [dashboard guide](UI_SOURCES.md) covers the chart controls, activity filters, mobile navigation, component sources and bundled licenses.
+
+Use **Scorecard → Position sizing** to see how much equity each trade uses, how much it could lose at its stop, and whether adaptive sizing beat an equal-dollar comparison. The [sizing guide and replay](POSITION_SIZING.md) cover gold, the other Markets instruments and all five crypto accounts.
+
+Use **Scorecard → Net profit after costs** for the [entry calculation and profit protection rules](NET_PROFIT.md). The charts show buy and sell estimates per $100. The Scorecard uses the proposed trade size.
 
 The [gold priority and capital protection guide](GOLD_PRIORITY.md) explains the 30 December paper-worker changes, the remaining experiments and how to evaluate new entries separately.
 

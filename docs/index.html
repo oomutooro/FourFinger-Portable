@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0e19" />
+    <meta
+      name="description"
+      content="Follow the Four Finger office paper trial. Read-only Markets, Gold and Crypto results."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Four Finger · Paper monitor</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./monitor.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="./icon-192.png" alt="" width="41" height="41" />
+        <h1>Four Finger<small>Office monitor</small></h1>
+        <button id="install" hidden>Install</button>
+        <button id="refresh" aria-label="Refresh summary" title="Refresh summary">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 11a8 8 0 1 0-2.1 6.5M20 4v7h-7" />
+          </svg>
+        </button>
+      </header>
+      <div class="status">
+        <span id="state" role="status">Connecting…</span><span>Paper only</span>
+      </div>
+      <div id="warning" role="alert" hidden></div>
+      <section id="dashboard" hidden>
+        <nav aria-label="Account group">
+          <button data-tab="markets" aria-pressed="true">Markets</button>
+          <button data-tab="crypto" aria-pressed="false">Crypto</button>
+        </nav>
+        <div id="frames" role="group" aria-label="Independent crypto account" hidden>
+          <button>M1</button><button>M5</button><button>M15</button><button>M30</button
+          ><button>H1</button>
+        </div>
+        <div class="layout">
+          <div>
+            <article class="hero">
+              <div class="row">
+                <h2 id="title">Markets equity</h2>
+                <span class="badge" id="gate"></span>
+              </div>
+              <strong id="equity"></strong>
+              <div class="return"><b id="change"></b> since start</div>
+              <div class="plot">
+                <div class="row"><span>Closed P&amp;L</span><b id="net"></b></div>
+                <svg id="chart" role="img" viewBox="0 0 320 94" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#9587ff" stop-opacity=".38" />
+                      <stop offset="100%" stop-color="#9587ff" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path id="fill" fill="url(#shade)" />
+                  <path id="baseline" stroke="#636688" stroke-width="1" stroke-dasharray="4 4" />
+                  <path
+                    id="line"
+                    stroke="#aa9bff"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                  <circle id="tip" r="3.5" fill="#d7cdff" cx="315" />
+                </svg>
+                <div class="row axis"><span>Start · $0</span><span id="last"></span></div>
+              </div>
+              <div class="stats">
+                <div>Open<b id="open"></b></div>
+                <div>Closed<b id="closed"></b></div>
+                <div>Win rate<b id="rate"></b></div>
+              </div>
+            </article>
+            <article class="row exposure">
+              <h2>Open positions</h2>
+              <span id="buys"></span><span id="sells"></span>
+            </article>
+          </div>
+          <div>
+            <article id="gold">
+              <div class="row">
+                <div class="gold-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 24" fill="currentColor">
+                    <path d="m9 3-3 7h16l-3-7zM3 12l-3 8h13l-2-8zm13 0-1 8h13l-3-8z" />
+                  </svg>
+                </div>
+                <h2>Gold <small>XAUUSD</small></h2>
+                <b id="goldPnl"></b>
+              </div>
+              <div class="row detail"><span id="goldStatus"></span><span>Closed P&amp;L</span></div>
+              <div class="row trade">
+                <span class="up">Long</span><span id="longCount"></span><b id="longNet"></b>
+              </div>
+              <div class="row trade">
+                <span class="down">Short</span><span id="shortCount"></span><b id="shortNet"></b>
+              </div>
+              <div class="detail" id="ema"></div>
+            </article>
+            <article id="accounts" hidden>
+              <h2>Crypto accounts</h2>
+              <p>Independent trials · select a row for details</p>
+              <div id="comparison"></div>
+            </article>
+            <article id="health">
+              <div class="row">
+                <h2>Scanner updates</h2>
+                <span class="muted">Kampala · EAT</span>
+              </div>
+              <div class="row feed">
+                <span>Markets<small id="marketFeeds"></small></span><span id="marketTime"></span>
+              </div>
+              <div class="row feed">
+                <span>Crypto<small id="cryptoFeeds"></small></span><span id="cryptoTime"></span>
+              </div>
+              <p id="checks"></p>
+            </article>
+          </div>
+        </div>
+        <footer>
+          <p id="end"></p>
+          <p>
+            Read-only · Updates every 5 minutes while open.<br />Each paper account started at
+            $10,000. Equity includes open P&amp;L. Win rates use closed trades.
+          </p>
+        </footer>
+      </section>
+      <noscript>Enable JavaScript to load the paper summaries.</noscript>
+    </main>
+  </body>
+</html>

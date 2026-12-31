@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Four Finger Paper Monitor",
+  "short_name": "Four Finger",
+  "description": "Read-only results from the office paper trial",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e19",
+  "theme_color": "#0b0e19",
+  "icons": [
+    {"src": "./icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "./icon-512.png", "type": "image/png", "sizes": "512x512"},
+    {"src": "./icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable"}
+  ]
+}

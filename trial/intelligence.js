@@ -70,9 +70,7 @@ window.strategyUI = (() => {
     populate(
       'agent',
       unique(
-        universe.flatMap((x) =>
-          x.group === 'Crypto' ? stats.strategies.crypto : stats.strategies.markets,
-        ),
+        universe.flatMap(stats.agentsFor),
       ),
     );
   }

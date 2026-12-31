@@ -191,6 +191,13 @@ window.worldUI = (() => {
       <span>Quote ${stamp(q.ts)}</span>`
       : 'No quote received';
     const holding = b.pos[chosen];
+    if (chosen === 'XAUUSD' && b.goldEMA) {
+      const last = b.goldEMA.last;
+      const note = last
+        ? `${stamp(last.at)} · ${esc(last.frame)} ${last.side === 1 ? 'buy' : 'sell'} · ${esc(last.outcome)}`
+        : 'Waiting for a new crossover';
+      $('market-status').innerHTML += `<div class="row open-trade"><b>Gold EMA 5/8 · Last cross across all frames</b><span>${note}</span></div>`;
+    }
     window.costPreview(
       'market-cost',
       series?.costCheck,
@@ -220,6 +227,8 @@ window.worldUI = (() => {
         if (position?.agent === agent && position.frame === interval)
           note = `<small>Holding ${position.side === -1 ? 'short' : 'long'} · ${pnl(position.pnl)}</small>`;
         else if (last) note = `<small>${esc(last.reason)}</small>`;
+        if (chosen === 'XAUUSD' && interval === 'M5' && agent === 'Range reversal' && b.goldEMA)
+          note += '<small>New M5 entries paused</small>';
         return `<article class="strategy">
         <div class="row"><h3>${esc(agent)}</h3>Long ${flags ? score(flags) : '—'}</div>
         <div class="checks">${criteria.map((c, i) => `<div class="check"><i class="${flags?.[i] ? 'up' : 'muted'}">${!flags ? '–' : flags[i] ? '✓' : '○'}</i>${esc(c)}</div>`).join('')}</div>

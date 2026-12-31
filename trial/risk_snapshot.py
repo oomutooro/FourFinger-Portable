@@ -8,7 +8,11 @@ FIELDS = ("symbol", "frame", "rule", "agent", "side", "opened", "closed", "pnl")
 
 
 def risk_tape(book):
-    return [{k: p.get(k) for k in FIELDS} for p in book["closed"]]
+    return [
+        {k: p.get(k) for k in FIELDS}
+        | ({"emaAligned": p["emaAligned"]} if "emaAligned" in p else {})
+        for p in book["closed"]
+    ]
 
 
 def export(root):

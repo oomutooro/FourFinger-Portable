@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import discipline
 import pandas as pd
 import requests
 from conditions import condition
@@ -230,6 +231,12 @@ def short_pnl(position, fill):
     return position["qty"] * (position["entry"] * (1 - fee) - fill * (1 + fee))
 
 
+def exit_net(p, price):
+    if p.get("side", 1) < 0:
+        return short_pnl(p, price * (1 + slip))
+    return p["qty"] * price * (1 - slip) * (1 - fee) - p["cost"]
+
+
 def reported_trade(trade):
     """Leave old fills and recorded P&L intact. Correct one-sided fees in derived reports."""
     if trade.get("side") != -1 or "entry_fee" in trade:
@@ -340,6 +347,8 @@ def cycle(st, quotes, t, finish, scans=None):
                         )
                 elif risk or x.get("pending"):
                     why = "Risk"
+                elif not finish and discipline.giveback(x, exit_net(x, price)):
+                    why = "Profit retracement"
                 elif (side > 0 and b["sell" + str(x["i"])]) or (
                     side < 0 and b["short_sell" + str(x["i"])]
                 ):
@@ -427,6 +436,10 @@ def cycle(st, quotes, t, finish, scans=None):
                         reason = "Cap"
                     elif side > 0 and not 0 < stop < price or side < 0 and not 0 < entry < stop:
                         reason = "Stop invalid"
+                    elif st.get("policy") == discipline.VERSION and (
+                        block := discipline.crypto_gate(st, quotes, f, s, names[i], side, t, atr)
+                    ):
+                        reason = discipline.blocked(st, block)
                     else:
                         reason = "Enter"
                     a["signals"].append([t, s, names[i], reason, side])
@@ -458,6 +471,8 @@ def cycle(st, quotes, t, finish, scans=None):
                         "allocation": allocation,
                         "evidence": evidence,
                     }
+                    if st.get("policy") == discipline.VERSION:
+                        pos[s].update(policy=discipline.VERSION, initialRisk=-exit_net(pos[s], stop))
                     messages.append(f"{f} {action} {s} {names[i]} @ {entry:.6g} stop {stop:.6g}")
         a["curve"].append([t, round(equity(a), 4)])
     return messages
@@ -783,6 +798,7 @@ def crypto_loop():
             if t - now > 45:
                 q = {}
             scans = {}
+            discipline.activate(st, t)
             msgs = cycle(st, q, t, end, scans)
             if (
                 msgs

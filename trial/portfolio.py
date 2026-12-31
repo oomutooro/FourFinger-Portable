@@ -2,9 +2,10 @@
 
 from datetime import datetime
 from math import isfinite
-from typing import Any, TypedDict
+from typing import Any, NotRequired, TypedDict
 from zoneinfo import ZoneInfo
 
+import discipline
 from conditions import condition
 from entry_costs import MARKET_SLIP, VERSION, market_check
 from market_rules import RULES, epoch
@@ -51,6 +52,10 @@ START = 10000.0
 
 
 class Book(TypedDict):
+    policy: NotRequired[str]
+    policyStart: NotRequired[int]
+    policyBlocks: NotRequired[dict[str, int]]
+    goldEMA: NotRequired[dict[str, Any]]
     start: int
     end: int
     at: int
@@ -182,11 +187,17 @@ def manage_positions(b, quotes, bars):
             why = "Risk limit"
         elif side > 0 and p["mark"] >= p["target"] or side < 0 and p["mark"] <= p["target"]:
             why = "Target"
+        elif not b["done"] and discipline.giveback(p, p["pnl"]):
+            why = "Profit retracement"
         else:
             if data and data["end"] > p["entry_time"]:
                 exit_rules = data.get("short_exits" if side < 0 else "exits", {})
                 if exit_rules.get(p["agent"]):
                     why = "Strategy exit"
+                if p["agent"] == discipline.GOLD_EMA:
+                    _, bias = discipline.gold_cross(data, p["frame"], b["at"])
+                    if bias == -side:
+                        why = "EMA 5/8 reversal"
             if not why and b["at"] - p["entry_time"] >= 12 * FRAMES[p["frame"]] * 60:
                 why = "Time limit"
         if not why:
@@ -276,6 +287,9 @@ def try_entry(b, q, s, frame, agent, data, exited, side=1):
         "entry_check": costs,
     }
     p["pnl"] = usd_pnl(p, p["mark"] * (1 - side * SLIP), bid, ask)
+    if b.get("policy") == discipline.VERSION:
+        stop_fill = stop * (1 - side * SLIP)
+        p.update(policy=discipline.VERSION, initialRisk=-usd_pnl(p, stop_fill, stop, stop))
     b["pos"][s] = p
     record(
         b,
@@ -317,11 +331,21 @@ def advance(b, quotes, bars, now, finish=False):
         return 0
     before = b["checks"]
     candidates = []
+    protected = b.get("policy") == discipline.VERSION
+    gold = b.setdefault("goldEMA", {"start": now, "checks": 0, "signals": 0, "blocks": {}}) if protected else None
     for (s, f), data in valid.items():
         key = s + ":" + f
         if b["seen"].get(key, 0) >= data["end"]:
             continue
         b["seen"][key] = data["end"]
+        if gold is not None and s == "XAUUSD":
+            gold["checks"] += 1
+            cross, _ = discipline.gold_cross(data, f, now)
+            if cross:
+                gold["signals"] += 1
+                q = quotes[s]
+                cost = (q["ask"] - q["bid"] + 2 * SLIP * q["mark"]) / data["atr"]
+                candidates.append((cost, s, f, discipline.GOLD_EMA, cross))
         for name, flags in data["checks"].items():
             b["checks"] += 1
             b["counts"][name] += 1
@@ -337,16 +361,40 @@ def advance(b, quotes, bars, now, finish=False):
                 relative_cost = (q["ask"] - q["bid"] + 2 * SLIP * q["mark"]) / data["atr"]
                 candidates.append((relative_cost, s, f, name, -1))
 
-    # Lower friction wins. Rotate ties on each candle across strategies.
+    # Prioritize gold, then lower friction. Rotate ties across strategies.
+    confirmed = {
+        (f, side)
+        for _, s, f, name, side in candidates
+        if protected and s == "XAUUSD" and name != "Range reversal"
+        and discipline.confirmed_gold(valid, f, side, now)
+    }
+
     def priority(item):
-        cost, s, f, name, _side = item
+        cost, s, f, name, side = item
         rotation = now // (FRAMES[f] * 60)
-        return cost, s, f, (list(RULES).index(name) + rotation) % len(RULES)
+        preferred = s == "XAUUSD" and name != "Range reversal" and (f, side) in confirmed
+        return (
+            protected and s != "XAUUSD", name != discipline.GOLD_EMA, not preferred, cost, s, f,
+            0 if name == discipline.GOLD_EMA else (list(RULES).index(name) + rotation) % len(RULES),
+        )
 
     for _, s, f, name, side in sorted(candidates, key=priority):
-        why = try_entry(b, quotes[s], s, f, name, valid[s, f], exited, side)
+        why = ""
+        if protected and s == "XAUUSD" and s not in b["pos"] and s not in exited:
+            why = discipline.gold_gate(valid, f, name, side, now)
+            if why:
+                discipline.blocked(b, why)
+        if not why:
+            why = try_entry(b, quotes[s], s, f, name, valid[s, f], exited, side)
+            if not why and protected and s == "XAUUSD":
+                b["pos"][s]["confirmedTrend"] = (f, side) in confirmed and name != "Range reversal"
         if why:
             record(b, s, f, name, "skip", why, side=side, action="skip")
+        if gold is not None and name == discipline.GOLD_EMA:
+            gold["last"] = {"at": now, "frame": f, "side": side, "outcome": why or "Entered"}
+            if why:
+                reason = "Costs" if why.startswith("Costs:") else why
+                gold["blocks"][reason] = gold["blocks"].get(reason, 0) + 1
     return b["checks"] - before
 
 

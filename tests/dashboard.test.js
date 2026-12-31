@@ -335,7 +335,8 @@ test('the freeze remains visible while strategy inspection and filter resets wor
   assert.equal(n['lab-agent'].value, 'MACD');
   assert.doesNotMatch(n['exp-output'].innerHTML, /EMA 5\/8 cross/);
   assert.match(n['exp-detail'].innerHTML, /All strategies/);
-  assert.equal(n['lab-agent'].options.length, 5);
+  assert.equal(n['lab-agent'].options.length, 6);
+  assert.ok(Array.from(n['lab-agent'].options).some(o=>o.value==='Gold EMA 5/8'));
   n['lab-group'].onchange({ target: { value: 'Crypto' } });
   assert.equal(n['lab-symbol'].value, '');
   assert.equal(n['lab-agent'].value, '');

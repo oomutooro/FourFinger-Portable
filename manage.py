@@ -51,6 +51,7 @@ def fresh_checkpoint(path, since, now):
 
 
 def check_markets(s):
+    from discipline import GOLD_EMA
     from portfolio import ASSETS, FRAMES, RULES, equity
 
     path = base / "trial/markets.json"
@@ -64,7 +65,8 @@ def check_markets(s):
     for symbol, p in book["pos"].items():
         assert symbol in ASSETS and symbol == p["symbol"] and p["frame"] in FRAMES
         side = p.get("side", 1)
-        assert p["agent"] in RULES and side in (-1, 1)
+        assert p["agent"] in RULES or (symbol == "XAUUSD" and p["agent"] == GOLD_EMA)
+        assert side in (-1, 1)
         assert min(p["stop"], p["target"]) > 0
         assert side * (p["entry"] - p["stop"]) > 0 and side * (p["target"] - p["entry"]) > 0
     print(

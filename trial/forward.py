@@ -11,9 +11,10 @@ from math import isfinite
 import entry_costs
 import entry_lab
 from diagnostics import worker_log
+from discipline import ema_aligned
 from portfolio import ASSETS, FRAMES, stock_session
-from rules import names
 from risk_snapshot import risk_tape
+from rules import names
 from timeframe_review import LOWER, review_bar
 
 VERSION = 1
@@ -399,6 +400,8 @@ def observe(book, series, tick, data, risk=False, gate="", btc=0, other=None):
                 candidates.append((variant, variant, signal["signals"]["stack"]))
     candidates.extend((rule, name, 1) for name in buys for rule in ("current", "trail"))
     for rule, agent, side in candidates:
+        if rule in book.get("pausedStudies", {}):
+            continue
         slot = rule + ":" + agent
         if slot in series["pos"]:
             if rule in QUALITY:
@@ -430,6 +433,8 @@ def observe(book, series, tick, data, risk=False, gate="", btc=0, other=None):
             event(series, now, rule, side, "skip", reason)
         else:
             open_trade(series, slot, rule, agent, side, tick, atr, now)
+            if symbol == "XAUUSD" and rule == "cross":
+                series["pos"][slot]["emaAligned"] = ema_aligned(rows, side)
             if rule == "stack" and end >= book.get("reviewStart", book["start"]):
                 series["pos"][slot]["scaleTest"] = {"pnl": 0.0}
         if rule == "stack":
@@ -578,6 +583,8 @@ def attach(view, path, *, crypto):
     """Atomic per-source checkpoints. The existing accounts are read-only here."""
     primary = view if crypto else view["book"]
     book = json.loads(path.read_text("utf8")) if path.exists() else new_book(primary)
+    if primary.get("policy"):
+        book.setdefault("pausedStudies", {}).setdefault("crossTrail", primary["at"])
     advance(book, view, crypto)
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(book, allow_nan=False, separators=(",", ":")), encoding="utf8")

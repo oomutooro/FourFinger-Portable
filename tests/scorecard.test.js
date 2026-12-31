@@ -10,6 +10,91 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../trial/scorecard.js')
 });
 const { audit, match, health, verdict } = window.scorecard;
 const start = Date.parse('2026-12-29T13:00:00Z') / 1000;
+const summaryApi = {
+  row: (...v) => v.join('|'),
+  table: (_, rows) => rows.join('\n'),
+  pnl: String,
+  stamp: String,
+  esc: String,
+};
+test('gold study compares only forward-tagged gold, split by direction and session', () => {
+  const p = { symbol: 'XAUUSD', side: -1, rule: 'cross', opened: start, pnl: 2 };
+  const html = window.scorecard.goldReport(
+    summaryApi,
+    { goldEMA: { start, checks: 4, signals: 2, blocks: {} }, pos: {}, closed: [] },
+    [
+      p,
+      { ...p, emaAligned: true },
+      { ...p, pnl: -1, emaAligned: false },
+      { ...p, emaAligned: true, opened: start - 1 },
+    ],
+  );
+  assert.match(html, /Sell · Study, all\|2\|1\|1/);
+  assert.match(html, /Sell · Study, aligned\|1\|1\|2/);
+  assert.match(html, /2026-12-29 · Overlap\|2\|1\|1/);
+});
+test('crypto matched comparison separates exits and open marks', () => {
+  const t = {
+    symbol: 'BTC',
+    frame: 'M5',
+    agent: 'trend',
+    side: 1,
+    rule: 'trail',
+    opened: start,
+    pnl: 2,
+  };
+  const html = window.scorecard.trailReport(
+    summaryApi,
+    [t, { ...t, rule: 'current', pnl: 1 }, { ...t, opened: start + 60 }],
+    start,
+    [{ ...t, opened: start + 60, rule: 'current', pnl: 6 }],
+  );
+  assert.match(html, /All matched\|1\|1\|2\|1/);
+  assert.match(html, /Including open marks\|2\|7\|4\|-3/);
+});
+test('scorecard separates gold directions, old fills and paused research', () => {
+  const meta = { at: start, end: start + 300 };
+  const book = {
+    ...meta,
+    start: start - 60,
+    policy: 'direction-v1',
+    policyStart: start - 20,
+    policyBlocks: { 'EMA 5/8 disagrees': 3 },
+    pos: {},
+    closed: [
+      {
+        symbol: 'XAUUSD',
+        side: -1,
+        agent: 'MACD',
+        policy: 'direction-v1',
+        confirmedTrend: true,
+        pnl: 2,
+      },
+      { symbol: 'XAUUSD', side: -1, agent: 'MACD', pnl: -4 },
+    ],
+  };
+  const parallel = {
+    ...meta,
+    trial: book.start,
+    version: 1,
+    series: {},
+    pausedStudies: { crossTrail: start },
+  };
+  const html = window.scorecard.draw(
+    {
+      esc: String,
+      pnl: String,
+      stamp: String,
+      row: (...x) => x.join('|'),
+      table: (_, rows) => rows.join(' '),
+    },
+    null,
+    { book, parallel },
+  );
+  assert.match(html, /Sell\|1\|1\|2\|1\|2/);
+  assert.match(html, /EMA 5\/8 disagrees\|3/);
+  assert.match(html, /Entries paused/);
+});
 test('crypto reconciliation handles both directions and separates modeled costs', () => {
   const rows = [1, -1].map((side) => {
     const entry = 100 * (1 + side * 0.0005),

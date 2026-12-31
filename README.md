@@ -35,6 +35,8 @@ The initial push is a point-in-time snapshot. There is no automatic upload. If a
 
 ## Included data and documentation
 
+The [gold priority and capital protection guide](GOLD_PRIORITY.md) explains the 30 December paper-worker changes, the remaining experiments and how to evaluate new entries separately.
+
 Use **Dashboard.cmd → Scorecard** for the [strategy performance audit](STRATEGY_AUDIT.md). It separates main account results, independent simulations, forecast comparisons and decisions that need review.
 
 Open **Dashboard.cmd → Strategy experiments → Parallel tests → Quant risk replay** to compare original, adaptive and fixed simulated sizes. See [the method and first results](QUANT_REPLAY.md).

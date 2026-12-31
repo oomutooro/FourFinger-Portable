@@ -64,6 +64,9 @@ window.forwardUI = (() => {
       if (run.qualityStart) {
         headers.push(`<span>${name} · Entry studies from ${api.stamp(run.qualityStart)}</span>`);
       }
+      if (run.pausedStudies?.crossTrail) {
+        headers.push(`<span>${name} · EMA 5/8 + trail entries paused · Existing exits tracked</span>`);
+      }
       if (run.reviewStart) {
         headers.push(`<span>${name} · Forecasts from ${api.stamp(run.reviewStart)}</span>`);
       }

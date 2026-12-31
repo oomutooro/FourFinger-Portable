@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 from typing import Any
 
+import discipline
 import requests
 from diagnostics import worker_log
 from entry_costs import VERSION, market_check
@@ -242,6 +243,7 @@ def run_scanner(end, finished, research):
                 for q in ticks.values():
                     if q["status"] == "Fresh" and now - q["ts"] > 75:
                         q["status"] = "Stale"
+                discipline.activate(b, now)
                 checks = advance(b, ticks, scanner.series, now, finished.is_set())
                 try:
                     scanner.context = research.collect(now)

@@ -205,6 +205,10 @@ window.strategyStats = (() => {
           b.h.count - a.h.count,
       );
   }
+  function agentsFor(x) {
+    if (x.group === 'Crypto') return strategies.crypto;
+    return x.symbol === 'XAUUSD' ? [...strategies.markets, 'Gold EMA 5/8'] : strategies.markets;
+  }
   function select(data, filters) {
     const accepts = (t, keys) => keys.every((k) => !filters[k] || filters[k] === t[k]);
     const dimensions = ['group', 'symbol', 'frame'];
@@ -214,7 +218,7 @@ window.strategyStats = (() => {
       result[name] = data[name].filter((t) => accepts(t, [...dimensions, 'agent', 'condition']));
     const applicable = [
       ...new Set(
-        catalog.flatMap((x) => (x.group === 'Crypto' ? strategies.crypto : strategies.markets)),
+        catalog.flatMap(agentsFor),
       ),
     ];
     result.available = applicable;
@@ -223,5 +227,5 @@ window.strategyStats = (() => {
     result.cells = byMatch({ history: result.history, paper: result.forward }, data.limits);
     return result;
   }
-  return { dataset, metrics, select, minimum, strategies };
+  return { dataset, metrics, select, minimum, strategies, agentsFor };
 })();

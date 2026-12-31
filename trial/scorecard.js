@@ -91,6 +91,117 @@ window.scorecard = (() => {
       result.action = 'Review promotion';
     return result;
   }
+  const dateEAT = (t) => new Date(day(t) * 86400000).toISOString().slice(0, 10);
+  const localHour = (zone) =>
+    new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: zone });
+  const london = localHour('Europe/London'),
+    ny = localHour('America/New_York');
+  function session(t) {
+    const active = (fmt) => {
+      const h = Number(fmt.format(t * 1000));
+      return h >= 8 && h < 17;
+    };
+    return active(london) ? (active(ny) ? 'Overlap' : 'London') : active(ny) ? 'New York' : 'Other';
+  }
+  function goldReport(api, book, tape) {
+    const { row, table, pnl, stamp, esc } = api;
+    const info = book.goldEMA;
+    if (!info) return '';
+    const last = info.last;
+    const fills = book.closed.filter(
+      (p) => p.symbol === 'XAUUSD' && p.agent === 'Gold EMA 5/8' && p.entry_time >= info.start,
+    );
+    const live = book.pos.XAUUSD;
+    const tagged = tape.filter(
+      (p) =>
+        p.symbol === 'XAUUSD' &&
+        p.rule === 'cross' &&
+        p.opened >= info.start &&
+        typeof p.emaAligned === 'boolean',
+    );
+    const line = (label, t) =>
+      row(
+        label,
+        t.length,
+        t.filter((p) => p.pnl > 0).length,
+        t.length ? pnl(total(t)) : '—',
+        t.length ? pnl(total(t) / t.length) : '—',
+      );
+    const report = [];
+    for (const side of [1, -1]) {
+      const label = side === 1 ? 'Buy' : 'Sell';
+      const test = tagged.filter((p) => p.side === side);
+      report.push(
+        line(
+          label + ' · Main',
+          fills.filter((p) => p.side === side),
+        ),
+        line(label + ' · Study, all', test),
+        line(
+          label + ' · Study, aligned',
+          test.filter((p) => p.emaAligned),
+        ),
+        line(
+          label + ' · Study, opposed or flat',
+          test.filter((p) => !p.emaAligned),
+        ),
+      );
+    }
+    const sells = tagged.filter((p) => p.side === -1);
+    const sessions = [
+      ...new Set(sells.map((p) => dateEAT(p.opened) + ' · ' + session(p.opened))),
+    ].sort();
+    return `<h3>Gold EMA 5/8 · Since ${stamp(info.start)}</h3>
+      <p>${info.checks} completed bars checked · ${info.signals} crosses · ${live?.agent === 'Gold EMA 5/8' ? 'Open ' + (live.side === 1 ? 'buy' : 'sell') + ' ' + pnl(live.pnl) : 'No open crossover trade'}.
+      M5 range reversals paused. ${last ? 'Last cross · ' + stamp(last.at) + ' · ' + esc(last.frame) + ' ' + (last.side === 1 ? 'buy' : 'sell') + ' · ' + esc(last.outcome) : 'Waiting for a fresh cross.'}</p>
+      ${table('After costs|Exits|Wins|Net|Mean', report, '')}
+      <p>Main entries require EMA 20/50 alignment and portfolio approval. Aligned and opposed rows split the same independent study. Its positions can overlap. A dash means no completed trades.</p>
+      ${table(
+        'Study sells by entry date (EAT) and session|Exits|Wins|Net|Mean',
+        sessions.map((k) =>
+          line(
+            k,
+            sells.filter((p) => dateEAT(p.opened) + ' · ' + session(p.opened) === k),
+          ),
+        ),
+        'Waiting for new gold sell exits.',
+      )}
+      ${table(
+        'Gold crossover blocks|Count',
+        Object.entries(info.blocks).map(([reason, n]) => row(esc(reason), n)),
+        'No crossover blocks yet.',
+      )}`;
+  }
+  function trailReport(api, tape, start, positions) {
+    const { row, table, pnl, stamp } = api;
+    const trades = tape.filter((p) => p.opened >= start && p.agent);
+    const trail = trades.filter((p) => p.rule === 'trail');
+    const pairs = match(trail, trades);
+    const dates = [...new Set(pairs.map(([p]) => dateEAT(p.opened)))].sort();
+    const line = (label, ps) => {
+      const a = total(ps.map((x) => x[0])),
+        b = total(ps.map((x) => x[1]));
+      return row(label, ps.length, pnl(b), pnl(a), pnl(a - b));
+    };
+    const rows = dates.map((k) =>
+      line(
+        k,
+        pairs.filter(([p]) => dateEAT(p.opened) === k),
+      ),
+    );
+    if (pairs.length) rows.push(line('All matched', pairs));
+    if (positions) {
+      const all = trades.concat(positions.filter((p) => p.opened >= start && p.agent));
+      const marked = match(
+        all.filter((p) => p.rule === 'trail'),
+        all,
+      );
+      if (marked.length) rows.push(line('Including open marks', marked));
+    }
+    return `<h3>Crypto · Does trailing help?</h3>
+      <p>Since ${stamp(start)} · Same instrument, frame, strategy, direction and entry second. Dated rows require two closed exits. ${trail.length - pairs.length} trailing exits lack a closed match. The last comparison includes open P&amp;L when snapshots agree.</p>
+      ${table('Entry date (EAT)|Pairs|Original|Trailing|Difference', rows, 'Waiting for paired exits.')}`;
+  }
   function draw(api, crypto, markets, saved) {
     const { pnl, stamp, row, table, esc } = api;
     const main = markets?.book;
@@ -170,6 +281,52 @@ window.scorecard = (() => {
         '</article>';
     }
 
+    if (crypto?.policy || main?.policy) {
+      html += '<article class="section"><h2>Entry and capital protection</h2>';
+      for (const [name, book, trades] of [
+        ['Gold', main, assets.filter((p) => p.symbol === 'XAUUSD')],
+        ['Crypto', crypto, coins],
+      ]) {
+        if (!book?.policy) continue;
+        const current = trades.filter((p) => p.policy === book.policy);
+        const held =
+          name === 'Gold'
+            ? [main.pos.XAUUSD].filter(Boolean)
+            : books.flatMap(([, b]) => Object.values(b.pos));
+        const tracked = held.filter((p) => p.policy === book.policy);
+        const blocks = Object.entries(book.policyBlocks || {}).sort((a, b) => b[1] - a[1]);
+        html += `<h3>${name} · ${esc(book.policy)} since ${stamp(book.policyStart)}</h3>
+          <p>${current.length} new-policy exits · ${pnl(total(current))} realized · ${current.filter((p) => p.exit_reason === 'Profit retracement').length} profit retracement exits. Earlier positions keep their original rules.</p>`;
+        if (held.length) {
+          html += `<p>${tracked.length} of ${held.length} open positions use the new protection. After net profit reaches the initial stop risk, a fall to half the observed peak triggers an exit at the next sampled price.</p>`;
+        }
+        if (name === 'Gold') {
+          const focus = [1, -1].map((side) => {
+            const group = current.filter((p) => p.side === side);
+            const confirmed = group.filter((p) => p.confirmedTrend);
+            return row(
+              side === 1 ? 'Buy' : 'Sell',
+              group.length,
+              wins(group),
+              pnl(total(group)),
+              confirmed.length,
+              pnl(total(confirmed)),
+            );
+          });
+          html += table(
+            'Gold direction|Exits|Wins|Net|Confirmed trend exits|Confirmed net',
+            focus,
+            '',
+          );
+        }
+        html += table(
+          'Additional entry checks|Blocked signals',
+          blocks.map(([k, n]) => row(esc(k), n)),
+          'No additional blocks recorded.',
+        );
+      }
+      html += '</article>';
+    }
     html +=
       '<article class="section"><h2>Parallel studies · Decision log</h2><p>Each study is a separate simulation. The worker never promotes or retires a strategy automatically. Review uses new entries from 29 Dec 2026 at 16:00 EAT. The last columns exclude the current Kampala day.</p>';
     for (const [source, snap, book] of [
@@ -203,34 +360,45 @@ window.scorecard = (() => {
           ? backup
           : null;
       const tape = data?.riskTape ?? [];
+      if (source === 'markets') html += goldReport(api, book, tape);
+      if (source === 'crypto' && data && book.policyStart)
+        html += trailReport(
+          api,
+          tape,
+          book.policyStart,
+          data.at === book.at ? series.flatMap((s) => Object.values(s.pos)) : null,
+        );
       const baseline = tape.filter((p) => p.rule === 'current');
       const positions = series.flatMap((s) => Object.values(s.pos));
-      const rows = Object.entries(labels).map(([key, label]) => {
-        const stats = series.map((s) => s.results[key]).filter(Boolean);
-        const open = positions.filter((p) => p.rule === key);
-        const n = total(stats, 'n'),
-          net = total(stats, 'net');
-        const t = tape.filter((p) => p.rule === key);
-        const review = verdict(t, baseline, data?.at ?? 0);
-        const mismatch =
-          data && data.at === book.at && (t.length !== n || Math.abs(total(t) - net) > 0.00001);
-        let action = review.action;
-        if (action === 'Observe' && n >= 30 && net < 0) action = 'Investigate losses';
-        if (!data) action = 'Awaiting fills';
-        else if (mismatch) action = 'Investigate ledger';
-        else if (data.at !== book.at && action.startsWith('Review')) action = 'Refresh fills';
-        return row(
-          label,
-          n,
-          total(stats, 'wins'),
-          pnl(net),
-          open.length,
-          pnl(total(open)),
-          data ? review.n : '—',
-          review.n ? pnl(review.net) : '—',
-          action,
-        );
-      });
+      const rows = Object.entries(labels)
+        .sort(([a], [b]) => Number(b === 'confirmed') - Number(a === 'confirmed'))
+        .map(([key, label]) => {
+          const stats = series.map((s) => s.results[key]).filter(Boolean);
+          const open = positions.filter((p) => p.rule === key);
+          const n = total(stats, 'n'),
+            net = total(stats, 'net');
+          const t = tape.filter((p) => p.rule === key);
+          const review = verdict(t, baseline, data?.at ?? 0);
+          const mismatch =
+            data && data.at === book.at && (t.length !== n || Math.abs(total(t) - net) > 0.00001);
+          let action = review.action;
+          if (action === 'Observe' && n >= 30 && net < 0) action = 'Investigate losses';
+          if (!data) action = 'Awaiting fills';
+          else if (mismatch) action = 'Investigate ledger';
+          else if (data.at !== book.at && action.startsWith('Review')) action = 'Refresh fills';
+          if (run.pausedStudies?.[key] && !mismatch) action = 'Entries paused';
+          return row(
+            label,
+            n,
+            total(stats, 'wins'),
+            pnl(net),
+            open.length,
+            pnl(total(open)),
+            data ? review.n : '—',
+            review.n ? pnl(review.net) : '—',
+            action,
+          );
+        });
       html += table(
         'Independent study|Exits|Wins|Net|Open|Open P&L|Review exits|Review net|Decision',
         rows,
@@ -254,16 +422,18 @@ window.scorecard = (() => {
         <p>Other main exits since the study started · ${others.length} for ${pnl(total(others))}, including ${others.filter((p) => p.side === -1).length} shorts. The main portfolio limits exposure and holds one position per instrument. Unmatched trades can also reflect different close times.</p>`;
       }
       if (source === 'markets' && data) {
-        const focus = ['current', 'trail', 'slow'].map((k) => {
-          const gold = tape.filter((p) => p.symbol === 'XAUUSD' && p.rule === k);
-          return row(
-            labels[k],
-            gold.length,
-            wins(gold),
-            pnl(total(gold)),
-            pnl(total(gold.filter((p) => p.opened >= cutoff))),
-          );
-        });
+        const focus = ['cross', 'slow', 'confirmed', 'stack', 'momentum', 'current', 'trail'].map(
+          (k) => {
+            const gold = tape.filter((p) => p.symbol === 'XAUUSD' && p.rule === k);
+            return row(
+              labels[k],
+              gold.length,
+              wins(gold),
+              pnl(total(gold)),
+              pnl(total(gold.filter((p) => p.opened >= cutoff))),
+            );
+          },
+        );
         html +=
           '<h3>Gold · Priority studies</h3>' +
           table('Study|Exits|Wins|Net|Net since review start', focus, 'No gold study fills');
@@ -300,13 +470,23 @@ window.scorecard = (() => {
           ),
         );
       }
-      const paired = series.map((s) => s.lab?.scores).filter(
-        (s) => s?.sameEntry?.n && s.sameEntry.n === s.pairedExit?.n,
-      );
-      for (const [label, key] of [['Matched · one bar', 'sameEntry'], ['Matched · chosen exit', 'pairedExit']]) {
-        const values = paired.map(s => s[key]);
-        tests.push(row(label, total(values, 'n'), total(values, 'wins'), '—',
-          values.length ? pnl(total(values, 'net')) : '—'));
+      const paired = series
+        .map((s) => s.lab?.scores)
+        .filter((s) => s?.sameEntry?.n && s.sameEntry.n === s.pairedExit?.n);
+      for (const [label, key] of [
+        ['Matched · one bar', 'sameEntry'],
+        ['Matched · chosen exit', 'pairedExit'],
+      ]) {
+        const values = paired.map((s) => s[key]);
+        tests.push(
+          row(
+            label,
+            total(values, 'n'),
+            total(values, 'wins'),
+            '—',
+            values.length ? pnl(total(values, 'net')) : '—',
+          ),
+        );
       }
       if (valid(learn)) {
         const chosen = learn.resolved.filter(
@@ -336,5 +516,5 @@ window.scorecard = (() => {
       '<p>Review requires 30 exits over at least three past entry dates. Retirement review requires losses on every such date. Promotion review requires a profit and higher average net per trade than original signals each date, with 30 control exits overall. Check exposure and drawdown before any change. These thresholds are screening choices, not proof of an edge.</p></article>'
     );
   }
-  return { draw, health, audit, match, verdict };
+  return { draw, health, audit, match, verdict, goldReport, trailReport, session };
 })();
